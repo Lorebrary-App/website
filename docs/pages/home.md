@@ -21,8 +21,7 @@ Scrolling landing page (D-15, owner 2026-12-17; replaces the earlier one-screen 
 
 ## Form behaviour
 - Validate on submit: `That email doesn’t look right.` (replaces the note, error rule, `aria-invalid`, focus back).
-- No endpoint set (D-16): a valid submit shows `Sign-ups open soon. Please check back shortly.` in the note slot and sends nothing.
-- Endpoint set: `Joining…` while sending; success `Almost there. Check your inbox to confirm your email.` (`role="status"`); error `Something went wrong on our side. Try again in a moment.` keeping the email; `?confirmed=1` shows `You’re on the list. We’ll write when Lorebrary opens.`
+- POSTs to `/api/waitlist` (Brevo double opt-in, D-16). `Joining…` while sending; success `Almost there. Check your inbox to confirm your email.` (`role="status"`); error `Something went wrong on our side. Try again in a moment.` keeping the email; `?confirmed=1` shows `You’re on the list. We’ll write when Lorebrary opens.`
 
 ## Acceptance
 - [x] H1, email field and button visible without scrolling at 390×844.

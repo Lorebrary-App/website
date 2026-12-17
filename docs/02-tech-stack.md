@@ -1,6 +1,6 @@
 # 02 — Tech Stack
 
-> **Update 2026-12-17 (D-15, owner): frontend only.** This repo no longer contains Pages Functions, Brevo calls, wrangler, Vitest, Lighthouse CI or the sharp art pipeline. Forms POST JSON to `NEXT_PUBLIC_WAITLIST_ENDPOINT` / `NEXT_PUBLIC_CONTACT_ENDPOINT` (build-time) once a form service is chosen (D-16); until then they say they open soon. The API contract below is kept as the spec that service must meet. Scripts now: `dev`, `build`, `start` (`npx serve out`), `lint`, `typecheck`, `format`, `format:check`, `test:e2e`, `check:copy`, `check:todo`, `verify`.
+> **Update 2026-12-17 (D-15, D-16, owner):** lean tooling. Lighthouse CI and the sharp art pipeline were removed; the Brevo Pages Functions, wrangler and Vitest stay. Scripts: `dev`, `build`, `start` (`wrangler pages dev out`), `lint`, `typecheck`, `format`, `format:check`, `test`, `test:e2e`, `check:copy`, `check:todo`, `verify`.
 
 ## Summary
 

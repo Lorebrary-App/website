@@ -16,10 +16,11 @@ The import above is the canonical rule set. Everything below is Claude Code–sp
 pnpm dev            # local dev, http://localhost:3000
 pnpm lint           # eslint
 pnpm typecheck      # tsc --noEmit
-pnpm verify         # lint, typecheck, format, copy check, build, TODO check
-pnpm test:e2e       # playwright smoke (Chromium 390 + 1440, WebKit 1440)
+pnpm test           # vitest (Pages Functions, validation)
+pnpm verify         # lint, typecheck, format, unit tests, copy check, build, TODO check
+pnpm test:e2e       # playwright (Chromium 390 + 1440, WebKit 1440) on wrangler pages dev
 pnpm build          # next build, static export to /out
-pnpm start          # serve /out locally (npx serve)
+pnpm start          # /out + functions via wrangler pages dev, http://localhost:8788 (mock Brevo)
 ```
 
 ## Claude Code habits for this repo

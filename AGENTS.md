@@ -7,7 +7,7 @@ Canonical instructions for every AI coding agent working in this repo (Claude Co
 
 The public marketing website for **Lorebrary** — a gamified reading app for iPhone. Every word you read grows a hand-drawn library-city and unlocks talent paths called **Inklings**.
 
-The site is **pre-launch** and **frontend only** (owner decision 2026-12-17, D-15): a scrolling landing page (Home: hero + waitlist, why, features, how it works, genres, who it's for, FAQ, closing waitlist), Contact, Legal & privacy, and a 404. Its job: make a reader feel the idea, then join the waitlist. The forms post to an endpoint that is wired later (D-16).
+The site is **pre-launch** and reads like a commercial website (owner decision 2026-12-17, D-15): a scrolling landing page (Home: hero + waitlist, why, features, how it works, genres, who it's for, FAQ, closing waitlist), Contact, Legal & privacy, and a 404. Its job: make a reader feel the idea, then join the waitlist. The only backend is two Pages Functions for the forms (D-16).
 
 Visual reference: the Lorebrary website design canvas (link in `docs/03-sitemap.md`). Layout and copy come from the canvas + page specs; behaviour from the specs.
 
@@ -18,9 +18,9 @@ This is **not** the app. The app lives in a separate repo (`jsarkanjac/Lorebrary
 - Next.js (latest stable), App Router, TypeScript strict
 - Tailwind CSS v4 (CSS-first `@theme` tokens)
 - Static export (`output: 'export'`) to Cloudflare Pages
-- No backend in this repo. Forms POST JSON to `NEXT_PUBLIC_WAITLIST_ENDPOINT` / `NEXT_PUBLIC_CONTACT_ENDPOINT` once a form service is chosen (D-16)
-- Cloudflare Web Analytics (cookieless), env-gated
-- ESLint, Prettier, Playwright smoke tests
+- Two Cloudflare Pages Functions: `/api/waitlist` and `/api/contact`, both calling the Brevo API (D-16)
+- Brevo (email + contacts), Cloudflare Web Analytics (cookieless, env-gated)
+- ESLint, Prettier, Vitest (function units), Playwright (browser)
 
 Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file without asking.
 
@@ -75,7 +75,7 @@ Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file 
 
 ## Out of scope (v1)
 
-Pages beyond Home, Contact, Legal and 404 (How it works, Genres and FAQ live as Home sections), a form backend in this repo, blog, pricing, accounts/login, app download links, localization, CMS, dark mode.
+Pages beyond Home, Contact, Legal and 404 (How it works, Genres and FAQ live as Home sections), backend beyond the two form functions, blog, pricing, accounts/login, app download links, localization, CMS, dark mode.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
