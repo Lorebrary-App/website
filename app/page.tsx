@@ -1,4 +1,6 @@
 // Temporary component sheet for Phase 2 review. Replaced by Home in task 3.1.
+import { ContactForm } from "@/components/forms/ContactForm";
+import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { ArtPlaceholder } from "@/components/ink/ArtPlaceholder";
 import { InkButton } from "@/components/ink/InkButton";
 import { InkSplat } from "@/components/ink/InkSplat";
@@ -31,9 +33,13 @@ export default function Home() {
           <InkSplat size={24} />
           <InkSplat size={40} />
           <InkSplat size={96} className="text-ink-horror" />
-          <InkButton>Notify me</InkButton>
-          <InkButton size="sm">Join the waitlist</InkButton>
-          <InkButton disabled>Joining…</InkButton>
+          <InkButton>Ink button md</InkButton>
+          <InkButton size="sm">Ink button sm</InkButton>
+          <InkButton disabled>Disabled</InkButton>
+        </div>
+        <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <WaitlistForm />
+          <ContactForm />
         </div>
         <div className="mt-10 aspect-[3/2] max-w-xl">
           <ArtPlaceholder />

@@ -19,7 +19,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 ## Phase 2 — Components
 - [x] 2.1 `SkipLink`, `SiteHeader`, `SiteFooter`, `HomeChrome`, `Prose`.
 - [x] 2.2 `InkSplat`, `InkButton`.
-- [ ] 2.3 `lib/validate.ts` + tests; `TextField`, `WaitlistForm`, `ContactForm` (mock API in dev).
+- [x] 2.3 `lib/validate.ts` + tests; `TextField`, `WaitlistForm`, `ContactForm` (mock API in dev).
 
 ## Phase 3 — Pages
 - [ ] 3.1 Home — one screen, no scroll (check all listed viewports).

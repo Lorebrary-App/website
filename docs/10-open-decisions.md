@@ -14,6 +14,8 @@ Agents: when you hit an unknown, add a row (status `proposed`) with your recomme
 | D-08 | P2 | Next.js pinned to 16.5.2: 16.5.3 (released 2026-12-17) is inside pnpm's minimum-release-age window | Bump to the newest release once it passes the policy; never add `minimumReleaseAgeExclude` entries | proposed |
 | D-09 | P2 | `next lint` no longer exists in Next 16 (doc 02 script) | `"lint": "eslint ."` with `eslint.config.mjs` | proposed |
 | D-10 | P0 | The frontispiece named in doc 07 (`world-from-a-book-*`) and probably the share image were made with an image-generation tool (app repo `assets/teaser/README.md`). AGENTS.md rule 6 forbids AI-generated art | Owner chose 2026-12-17: Home shows `ArtPlaceholder`, OG image is wordmark-only. Hand-made art goes to `art-src/frontispiece.png`, then `pnpm assets` | decided (interim) |
+| D-11 | P2 | Link hover: design system asks for the underline to "redraw left→right 200ms" | v1 fades colour and underline from graphite-900 to ink over 200ms (the two are near-identical darks); revisit if the canvas shows a visible redraw | proposed |
+| D-12 | P2 | Dev forms: `next dev` has no Pages Functions, so forms there get a 404 → server-error message | Use `pnpm build && pnpm start` (wrangler pages dev, mock Brevo adapter) to try forms locally; e2e mocks `/api/*` | proposed |
 
 ## Resolved
 
