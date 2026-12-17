@@ -10,6 +10,9 @@ Agents: when you hit an unknown, add a row (status `proposed`) with your recomme
 | D-04 | P2 | Legal review by a North Macedonian lawyer | Before app launch | planned |
 | D-05 | P2 | Brevo double opt-in expiry — confirm unconfirmed contacts are removed after 30 days | Verify in Brevo; else scheduled cleanup | open |
 | D-06 | P2 | Parked pages (How it works, Genres, FAQ, About) — bring back later? | Not in v1 | parked |
+| D-07 | P1 | JS budget "< 110 KB gzip first load" (doc 06) is below the framework floor: the blank Next 16.5 + React 19 scaffold already ships ~145 KB (Lighthouse, 2026-12-17) | Keep 110 KB as an lhci **warning**; set the hard budget to the measured v1 total + 10%, or accept | proposed |
+| D-08 | P2 | Next.js pinned to 16.5.2: 16.5.3 (released 2026-12-17) is inside pnpm's minimum-release-age window | Bump to the newest release once it passes the policy; never add `minimumReleaseAgeExclude` entries | proposed |
+| D-09 | P2 | `next lint` no longer exists in Next 16 (doc 02 script) | `"lint": "eslint ."` with `eslint.config.mjs` | proposed |
 
 ## Resolved
 
