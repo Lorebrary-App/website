@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# test + local Cloudflare runtime
+/test-results/
+/playwright-report/
+/.wrangler/
+/.lighthouseci/
