@@ -14,26 +14,32 @@ export const hero = {
 export const screens = {
   world: {
     caption: "The World",
+    note: "Every genre is a building in your library-city.",
     alt: "The World map in Lorebrary: hand-drawn genre buildings around the Grand Library, joined by dotted paths.",
   },
   building: {
     caption: "A genre building",
+    note: "Each building rises through five stages as you read its genre.",
     alt: "A genre building at its first stage, with the five stages it can grow through shown below it.",
   },
   inklings: {
     caption: "Inklings",
+    note: "Spend a genre’s K to learn talents on its Inklings path.",
     alt: "An Inklings path: talents drawn as ink splats, each with its K cost.",
   },
   "grand-library": {
     caption: "The Grand Library",
+    note: "Your personal library grows as you finish books.",
     alt: "The Grand Library: an engraved reading room above the books read and reading time.",
   },
   reader: {
     caption: "The reader",
+    note: "Read your own EPUB and PDF books in the built-in reader.",
     alt: "The built-in reader showing a page of a public-domain novel.",
   },
   welcome: {
     caption: "Welcome",
+    note: "Every word you read builds a world.",
     alt: "Lorebrary’s opening screen: the open-book crest, the name and the tagline.",
   },
 } as const;
@@ -45,6 +51,9 @@ export const inside = {
   title: "Engraved, inked and yours to grow.",
   lead: "Real screens from the app in development.",
   shots: ["world", "building", "inklings", "grand-library", "reader"] as const,
+  // Page-turn controls (components/motion/PageBook.tsx).
+  prev: "Previous screen",
+  next: "Next screen",
 };
 
 export const why = {
@@ -104,12 +113,28 @@ export const features = {
   ],
 };
 
+/** Grand Library section: the app's ten engravings (public/art/library/level-<n>.webp, 960×639). Brief facts only. */
+export const library = {
+  eyebrow: "The Grand Library",
+  title: "Finish books. Watch your library grow.",
+  lead: "Your Grand Library keeps your reading statistics and grows as you finish books, from a single writing desk to a hall of shelves.",
+  // Shown when the scene can't play (no JS, reduced motion): three steps with captions.
+  steps: [
+    { level: 1, caption: "A writing desk under a tall window" },
+    { level: 5, caption: "Shelves climb the walls" },
+    { level: 10, caption: "A great hall of books" },
+  ],
+  description:
+    "Ten pencil drawings of the Grand Library: a single desk and two bookcases grow into a vaulted hall lined with galleries of books.",
+};
+
 export const howItWorks = {
   eyebrow: "How it works",
   title: "From first page to Masterwork.",
   diagramLabel:
     "Diagram of an Inklings talent path: learned talents drawn in ink, the rest still faint.",
-  caption: "An Inklings path: learned talents in ink, the rest still faint.",
+  hint: "Tap a faint talent next to an inked one to ink it in.",
+  reset: "Start over",
   steps: [
     {
       title: "Bring your books",

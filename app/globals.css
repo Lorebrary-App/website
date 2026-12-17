@@ -89,13 +89,16 @@
 }
 
 @layer base {
+  :root {
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.32 0 0 0 0 0.26 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
   html {
     scroll-behavior: smooth; /* reset to auto under prefers-reduced-motion below */
     scroll-padding-top: 5.5rem; /* anchors and focused fields clear the sticky header */
     /* App paper: colour + two-layer grain tile (prototype .paper, app Paper.kt) */
     background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.32 0 0 0 0 0.26 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E")
-        repeat,
+      var(--paper-grain) repeat,
       var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
@@ -161,14 +164,25 @@
   [data-js] [data-reveal="fade"]:not([data-revealed]) {
     opacity: 0;
   }
+  /* Longhands, so delay utilities on specks are not reset by a shorthand. */
   [data-js] [data-reveal="ink"] {
-    transition:
-      opacity 600ms var(--ease-ink),
-      scale 600ms var(--ease-ink);
+    transition-property: opacity, scale;
+    transition-duration: 600ms;
+    transition-timing-function: var(--ease-ink);
   }
   [data-js] [data-reveal="ink"]:not([data-revealed]) {
     opacity: 0;
-    scale: 0.6;
+    scale: 0.4;
+  }
+  /* Ink bleed: headings soak into the paper, blurred to sharp. */
+  [data-js] [data-reveal="bleed"] {
+    transition-property: opacity, filter;
+    transition-duration: 700ms, 900ms;
+    transition-timing-function: var(--ease-ink);
+  }
+  [data-js] [data-reveal="bleed"]:not([data-revealed]) {
+    opacity: 0;
+    filter: blur(4px);
   }
   [data-js] [data-reveal="draw"] path {
     stroke-dasharray: 1;
@@ -219,6 +233,39 @@
     animation-timing-function: var(--ease-ink);
     animation-fill-mode: both;
   }
+  /* Held on their first frame until the diagram scrolls into view (InkReveal). */
+  [data-js] .inklings:not([data-revealed]) :is(.inkling-node, .inkling-line) {
+    animation-play-state: paused;
+  }
+  /* A talent the reader just inked: swells past full size, then settles. */
+  .inklings .inkling-node.inkling-pop {
+    animation-name: ink-pop;
+    animation-duration: 520ms;
+  }
+}
+@keyframes ink-pop {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  60% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+/* Playable talents: a firmer outline that inks on hover and focus. */
+.inklings .inkling-hit {
+  cursor: pointer;
+  outline: none;
+}
+.inklings .inkling-hit path {
+  transition: color 160ms var(--ease-ink);
+}
+.inklings .inkling-hit:is(:hover, :focus-visible) path {
+  color: var(--color-ink);
+}
+.inklings .inkling-hit:focus-visible path {
+  stroke-width: 6;
 }
 
 /* Text link (design system §8): ink, sepia 1px underline offset 3px; hover inks the underline. */
@@ -250,4 +297,272 @@
   background-color: var(--color-card);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-card);
+}
+
+/*
+ * Ink hover (docs/01 §8): an ink layer inside [data-ink-hover] grows from the pointer
+ * (--ink-x/--ink-y, set by components/motion/InkHover.tsx) and soaks back towards where it left.
+ * Under reduced motion the global rule makes it instant; on touch screens there is no hover.
+ */
+.ink-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--ink-hover, var(--color-sepia));
+  clip-path: circle(0 at var(--ink-x, 50%) var(--ink-y, 50%));
+  transition: clip-path 320ms var(--ease-ink);
+}
+@media (hover: hover) {
+  [data-ink-hover]:not(:disabled):hover > .ink-layer {
+    clip-path: circle(150% at var(--ink-x, 50%) var(--ink-y, 50%));
+  }
+}
+
+/* Hero ink-drop intro (components/motion/HeroIntro.tsx). The head script sets
+   html[data-intro="pending"] before paint only when the intro will run; a 3s failsafe clears it. */
+[data-intro="pending"] [data-intro] {
+  opacity: 0;
+}
+
+/*
+ * Library grows on scroll (components/motion/LibraryGrows.tsx). Default (no JS, reduced motion,
+ * or [data-static]): levels 1, 5, 10 side by side with captions. With JS and motion allowed: a
+ * tall track with a pinned frame; the ten levels stack and scroll() sets each one's opacity.
+ */
+.lib-stage {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  padding-bottom: 6rem;
+}
+@media (min-width: 768px) {
+  .lib-stage {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* The engravings are pencil on white: multiply them into the paper (on the figure, since its
+   opacity makes it a group of its own). */
+.lib-level {
+  mix-blend-mode: multiply;
+  /* Whiten the drawing paper and warm the pencil, as the app shows its engravings. */
+  img {
+    filter: sepia(0.22) brightness(1.07) contrast(1.12);
+  }
+}
+.lib-level:not([data-step]),
+.lib-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .lib:not([data-static]) {
+    .lib-track {
+      height: 220vh;
+    }
+    .lib-frame {
+      /* Sticky makes the frame an isolated group, so the engravings multiply into this paper. */
+      background:
+        var(--paper-grain) repeat,
+        var(--color-paper);
+      position: sticky;
+      top: 4rem;
+      display: flex;
+      min-height: calc(100svh - 4rem);
+      flex-direction: column;
+      padding-bottom: 2rem;
+    }
+    .lib-stage {
+      position: relative;
+      display: block;
+      flex: 1;
+      min-height: 14rem;
+      margin-top: 2rem;
+      padding-bottom: 0;
+    }
+    .lib-level {
+      display: block;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      img {
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+    .lib-level:first-child {
+      opacity: 1;
+    }
+    .lib-caption {
+      display: none;
+    }
+    .lib-progress {
+      display: block;
+      height: 2px;
+      margin-top: 1.25rem;
+      background-color: var(--color-rule);
+      span {
+        display: block;
+        height: 100%;
+        background-color: var(--color-ink);
+        scale: 0 1;
+        transform-origin: left;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  [data-js] .lib:not([data-static]) {
+    .lib-track {
+      height: 320vh;
+    }
+    .lib-frame {
+      top: 72px;
+      min-height: calc(100svh - 72px);
+    }
+  }
+}
+
+/* Building rises by stage (components/motion/StagesRise.tsx): unbuilt until scroll draws them. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] [data-stages]:not([data-static]) {
+    [data-stage] {
+      clip-path: inset(100% 0 0 0);
+    }
+    /* Readable while unbuilt (ink-3 is 5.1:1); inks to sepia with a small pop once built. */
+    [data-stage-num] {
+      transition-property: color, scale;
+      transition-duration: 300ms;
+      transform-origin: left bottom;
+    }
+    [data-stage-num]:not([data-built]) {
+      color: var(--color-ink-3);
+      scale: 0.85;
+    }
+  }
+}
+
+/*
+ * Page-turn gallery (components/motion/PageBook.tsx). Without JS: a scroll-snap strip of captioned
+ * screens, controls hidden. With JS: an open book, text page left of the spine, screenshot pages
+ * stacked right; a turned page swings over the spine and fades.
+ */
+.book {
+  margin-top: 3.5rem;
+}
+.book-text {
+  display: none;
+}
+.book-pages {
+  display: flex;
+  gap: 1.25rem;
+  margin-inline: -1.5rem;
+  padding: 0 1.5rem 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.book-page {
+  width: min(62vw, 15rem);
+  flex-shrink: 0;
+  scroll-snap-align: center;
+}
+[data-js] {
+  .book {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: 2rem;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+  .book-text {
+    display: block;
+  }
+  .book-caption {
+    display: none;
+  }
+  .book-pages {
+    position: relative;
+    display: block;
+    width: min(16rem, 70vw);
+    aspect-ratio: 540 / 1175;
+    margin: 0 auto;
+    padding: 0;
+    overflow: visible;
+    perspective: 1800px;
+    touch-action: pan-y;
+  }
+  .book-page {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition:
+      transform 720ms var(--ease-pencil),
+      opacity 0ms;
+  }
+  .book-page[data-turned] {
+    transform: rotateY(-178deg);
+    opacity: 0;
+    transition:
+      transform 720ms var(--ease-pencil),
+      opacity 120ms linear 640ms;
+  }
+  .book-page:nth-child(1) {
+    z-index: 6;
+  }
+  .book-page:nth-child(2) {
+    z-index: 5;
+  }
+  .book-page:nth-child(3) {
+    z-index: 4;
+  }
+  .book-page:nth-child(4) {
+    z-index: 3;
+  }
+  .book-page:nth-child(5) {
+    z-index: 2;
+  }
+  .book-page:nth-child(6) {
+    z-index: 1;
+  }
+  .book-turn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    transition: scale 120ms var(--ease-ink);
+  }
+  .book-turn:active {
+    scale: 0.97;
+  }
+  .book-turn:disabled {
+    border-style: dashed;
+    border-color: var(--color-rule-2);
+    color: var(--color-ink-3);
+  }
+}
+@media (min-width: 768px) {
+  [data-js] .book {
+    position: relative;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    padding: 3rem;
+  }
+  /* The spine: a rule down the middle of the open book, between its two pages. */
+  [data-js] .book::before {
+    content: "";
+    position: absolute;
+    inset-block: 1.5rem;
+    left: 50%;
+    width: 1px;
+    background-color: var(--color-rule);
+  }
 }

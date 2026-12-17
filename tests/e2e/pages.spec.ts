@@ -72,13 +72,13 @@ test.describe("home", () => {
     ).toBeHidden();
   });
 
-  test("How it works shows the Inklings diagram as a labelled image", async ({
+  test("How it works shows the Inklings diagram as a labelled group", async ({
     page,
   }) => {
     await page.goto("/");
     const diagram = page
       .locator("#how-it-works")
-      .getByRole("img", { name: /Inklings talent path/ });
+      .getByRole("group", { name: /Inklings talent path/ });
     await diagram.scrollIntoViewIfNeeded();
     await expect(diagram).toBeVisible();
   });
@@ -91,7 +91,7 @@ test.describe("home", () => {
       page.getByRole("img", { name: /The World map in Lorebrary/ }).first(),
     ).toBeVisible();
     await expect(page.locator("#inside figure")).toHaveCount(5);
-    for (const img of await page.locator("#inside img").all())
+    for (const img of await page.locator("#inside figure img").all())
       await expect(img).toHaveAttribute("alt", /\S/);
   });
 

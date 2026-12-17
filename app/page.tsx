@@ -4,6 +4,10 @@ import { Art } from "@/components/ink/Art";
 import { InklingsPath } from "@/components/ink/InklingsPath";
 import { InkSplat } from "@/components/ink/InkSplat";
 import { Rule } from "@/components/ink/Rule";
+import { HeroIntro } from "@/components/motion/HeroIntro";
+import { LibraryGrows } from "@/components/motion/LibraryGrows";
+import { PageBook } from "@/components/motion/PageBook";
+import { StagesRise } from "@/components/motion/StagesRise";
 import { ActiveSection } from "@/components/layout/ActiveSection";
 import { Section } from "@/components/layout/Section";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -59,6 +63,8 @@ export default function Home() {
         ids={[
           "why",
           "features",
+          "inside",
+          "grand-library",
           "how-it-works",
           "genres",
           "for",
@@ -68,7 +74,7 @@ export default function Home() {
       />
       <main id="main">
         {/* Hero, inside the spec's 14px hairline paper frame (docs/01 §4) */}
-        <div className="relative">
+        <div className="relative" data-intro-root>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-[14px] hidden border border-rule md:block"
@@ -83,22 +89,57 @@ export default function Home() {
                 height={95}
                 alt=""
                 loading="eager"
+                data-intro="crest"
                 className="mb-5 hidden size-20 md:block"
               />
-              <p className="font-caps text-eyebrow text-ink-3">
+              <p
+                data-intro="eyebrow"
+                className="font-caps text-eyebrow text-ink-3"
+              >
                 {hero.eyebrow}
               </p>
               <h1 className="mt-6 font-display text-[clamp(46px,6vw,112px)] leading-[0.96] tracking-display text-ink">
-                Every word
+                <Words text="Every word" />
                 <br />
-                you read
+                <Words text="you read" />
                 <br />
-                <em className="text-ink-2">builds a world.</em>
+                {/* The ink drop lands here; its splat stays behind the line as a faint stain. */}
+                <span className="relative inline-block">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 left-[58%] -z-10 w-[1.9em] -translate-x-1/2 -translate-y-1/2 opacity-[0.13]"
+                  >
+                    <Art
+                      src="/art/ink/splat.webp"
+                      width={320}
+                      height={320}
+                      alt=""
+                      loading="eager"
+                      data-intro="splat"
+                      className="w-full"
+                    />
+                  </span>
+                  <Art
+                    src="/art/ink/drop.webp"
+                    width={66}
+                    height={96}
+                    alt=""
+                    loading="eager"
+                    data-intro-drop
+                    className="pointer-events-none absolute top-[10%] left-[58%] w-[0.22em] -translate-x-1/2 opacity-0"
+                  />
+                  <em className="text-ink-2">
+                    <Words text="builds a world." />
+                  </em>
+                </span>
               </h1>
-              <p className="mt-6 max-w-[22em] text-[clamp(18px,1.3vw,22px)] leading-[1.5] text-ink-2">
+              <p
+                data-intro="lead"
+                className="mt-6 max-w-[22em] text-[clamp(18px,1.3vw,22px)] leading-[1.5] text-ink-2"
+              >
                 {hero.lead}
               </p>
-              <div className="mt-8">
+              <div data-intro="form" className="mt-8">
                 <WaitlistForm id="waitlist" />
               </div>
               <a
@@ -110,9 +151,10 @@ export default function Home() {
             </div>
             {/* Two app screens, the second tucked behind and to the right */}
             <div className="relative mx-auto grid w-full max-w-[30rem] grid-cols-[1fr_0.82fr] items-start lg:max-w-none">
-              <Shot id={hero.shots[0]} eager className="relative z-10" />
-              <Shot id={hero.shots[1]} className="mt-[18%] -ml-[30%]" />
+              <Shot id={hero.shots[0]} eager intro className="relative z-10" />
+              <Shot id={hero.shots[1]} intro className="mt-[18%] -ml-[30%]" />
             </div>
+            <HeroIntro />
           </div>
         </div>
 
@@ -174,28 +216,20 @@ export default function Home() {
             title={inside.title}
             lead={inside.lead}
           >
-            {/* Scroll-snap strip on small screens, a row on large ones. Focusable so keyboard users can scroll it. */}
-            <ul
-              tabIndex={0}
-              aria-label="App screens"
-              className="-mx-6 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:-mx-12 md:px-12 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0"
-            >
-              {inside.shots.map((id) => (
-                <li
-                  key={id}
-                  data-reveal="fade"
-                  className="w-[62vw] max-w-[15rem] shrink-0 snap-center lg:w-auto lg:max-w-none"
-                >
-                  <figure>
-                    <Shot id={id} />
-                    <figcaption className="mt-3 text-center font-caps text-eyebrow text-ink-3">
-                      {screens[id].caption}
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <PageBook
+              label="App screens"
+              prevLabel={inside.prev}
+              nextLabel={inside.next}
+              pages={inside.shots.map((id) => ({
+                id,
+                caption: screens[id].caption,
+                note: screens[id].note,
+                shot: <Shot id={id} />,
+              }))}
+            />
           </Section>
+
+          <LibraryGrows />
 
           <Section
             id="how-it-works"
@@ -224,12 +258,13 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <figure className="mx-auto mt-16 max-w-[40rem] card p-6 md:p-10">
-              <InklingsPath label={howItWorks.diagramLabel} />
-              <figcaption className="mt-4 text-center text-small text-ink-3 italic">
-                {howItWorks.caption}
-              </figcaption>
-            </figure>
+            <div className="mx-auto mt-16 max-w-[40rem] card p-6 md:p-10">
+              <InklingsPath
+                label={howItWorks.diagramLabel}
+                hint={howItWorks.hint}
+                resetLabel={howItWorks.reset}
+              />
+            </div>
           </Section>
 
           <Section
@@ -261,7 +296,10 @@ export default function Home() {
             <h3 className="mt-20 font-caps text-eyebrow text-ink-3">
               {genres.stagesLabel}
             </h3>
-            <ol className="mt-6 grid gap-6 sm:grid-cols-5 sm:items-end">
+            <ol
+              data-stages
+              className="mt-6 grid gap-6 sm:grid-cols-5 sm:items-end"
+            >
               {genres.stages.map((stage, i) => (
                 <li
                   key={stage}
@@ -273,11 +311,15 @@ export default function Home() {
                       width={stageSizes[i][0]}
                       height={stageSizes[i][1]}
                       alt={`${genres.stagesAlt} ${i + 1}`}
+                      data-stage
                       className="h-24 w-auto object-contain sm:h-full"
                     />
                   </span>
                   <span>
-                    <span className="block font-display text-small text-sepia">
+                    <span
+                      data-stage-num
+                      className="block font-display text-small text-sepia"
+                    >
                       {["I", "II", "III", "IV", "V"][i]}
                     </span>
                     <span className="font-display text-[1.75rem] leading-tight text-ink">
@@ -287,6 +329,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <StagesRise />
           </Section>
 
           <Section id="for" eyebrow={audience.eyebrow} title={audience.title}>
@@ -378,14 +421,29 @@ const stageSizes = [
   [360, 345],
 ] as const;
 
+/** One span per word, so the hero intro can ink the headline in word by word. */
+function Words({ text }: { text: string }) {
+  return text.split(" ").map((w, i, all) => (
+    <span key={i}>
+      <span data-intro="word" className="inline-block">
+        {w}
+      </span>
+      {i < all.length - 1 && " "}
+    </span>
+  ));
+}
+
 /** An app screenshot in a thin ink frame with the phone's rounded corners. */
 function Shot({
   id,
   eager = false,
+  intro = false,
   className = "",
 }: {
   id: ScreenId;
   eager?: boolean;
+  /** Part of the hero intro (rises in after the headline). */
+  intro?: boolean;
   className?: string;
 }) {
   return (
@@ -395,6 +453,7 @@ function Shot({
       height={1175}
       alt={screens[id].alt}
       loading={eager ? "eager" : undefined}
+      data-intro={intro ? "shot" : undefined}
       fetchPriority={eager ? "high" : undefined}
       className={`block h-auto w-full rounded-[1.75rem] border-[1.5px] border-ink bg-card ${className}`}
     />

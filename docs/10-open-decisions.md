@@ -24,6 +24,7 @@ Agents: when you hit an unknown, add a row (status `proposed`) with your recomme
 | D-18 | P0 | Owner, 2026-12-17: the website takes the app's whole design system (colours, IM Fell English / EB Garamond / Caveat, LbButton/LbCard/LbInput shapes, paper grain) and may use all app art and screenshots; the app now runs on iPhone and Android | Done (docs/09 Phase 8). Supersedes D-10 and AGENTS.md rules 6 and 8 as they were. Web deviation: inputs use an `ink-3` border (app `rule-2` is 2.2:1, below WCAG 1.4.11) | decided |
 | D-19 | P2 | Stage names differ: the site (product brief) says Idea → Structure → Established → Institution → Masterwork; the app names stages per building (Romance: The Parlour, The House of Romance, …) and shows them as I–V | Keep the brief's names on the site with I–V numerals; owner to confirm which names are canonical before launch | proposed |
 | D-20 | P2 | OG/share image is still wordmark-only (D-10) though app art is now allowed | Make a 1200×630 share image from the crest and wordmark on paper | proposed |
+| D-21 | P1 | Owner, 2026-12-17: richer ink/paper/book motion (signature moments: hero ink-drop intro, library grows on scroll, buildings rise by stage, playable Inklings, page-turn gallery, ink hover, specks) and an animation library is allowed | Done (docs/09 Phase 9). **Motion**, vanilla API only and lazily loaded; `motion/react` is out because its server-rendered `style=""` breaks the CSP. Reduced motion and no-JS fallbacks for all | decided |
 
 ## Resolved
 

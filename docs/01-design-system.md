@@ -128,12 +128,29 @@ App tokens (`LbMotion`): quick 120ms, page 220ms, settle 600ms, draw 1600ms; eas
 
 | Motion | Spec |
 |---|---|
-| Ink in (default reveal) | Opacity (and scale for splats) once on entering the viewport, 600–700ms |
+| Ink in (default reveal) | Opacity (and scale for splats and specks) once on entering the viewport, 600ms |
+| Ink bleed (section heads) | Blur 4px → 0 with opacity, 700–900ms: ink soaking into paper |
+| Ink specks | Three app specks per eyebrow pop in after its splat (220–400ms delays) |
 | Rule draw | `stroke-dashoffset` on the hand-drawn rule, 1200ms |
+| Button hover | Ink spreads from the pointer inside the button (`.ink-layer`, `clip-path: circle()`, 320ms) and soaks back towards where it left; sepia under primary, ink under secondary. Mouse only |
 | Button press | Scale 0.97, 120ms (app LbButton) |
-| Hover | Primary darkens to `ink-2`, secondary fills `paper-2`; links thicken the underline, 200ms |
+| Links | Underline thickens to 2px `ink`, 200ms |
 
-`prefers-reduced-motion: reduce` → everything appears at once. No parallax, scroll-jacking or auto-playing carousels. No animation library.
+### Showpieces (D-21)
+
+| Showpiece | Spec |
+|---|---|
+| Hero ink-drop intro | On load (Home, no `#hash`): crest rises, an ink drop falls onto the headline's last line and splashes into a faint splat (13% opacity, stays as a stain), words ink in one by one (blur → sharp, 70ms stagger), lead and form rise 8px, app screens rise 28px. ≤ 1.6s; H1 complete by ~1.2s. The form is never blocked. Held before paint by `html[data-intro="pending"]` with a 3s failsafe |
+| Library grows on scroll | `#grand-library`: 320vh track (220vh on phones), sticky frame; the ten Grand Library engravings ink in with scroll, the previous one lingering like pencil under ink; a thin progress rule fills. Engravings are multiplied into the paper (`sepia(.22) brightness(1.07) contrast(1.12)`) |
+| Building rises by stage | Genres: each stage engraving is drawn from the ground up (`clip-path` + blur) in turn as the row scrolls up; its numeral inks to sepia with a small pop. Reversible |
+| Playable Inklings | Faint talents whose parent is inked are buttons; click, tap, Enter or Space inks them (pop to 115%, three specks, line draws from the parent). "Start over" resets |
+| Page-turn gallery | "Inside the app" is an open book: text page, spine, screenshot pages. Next/Previous, arrow keys and swipe turn a page over the spine (`rotateY`, 720ms `--ease-pencil`). No autoplay |
+
+Rules:
+- Built with **Motion, vanilla API only** (`animate`, `scroll`, `stagger`; D-21), loaded lazily by `components/motion/load.ts`. Never `motion/react`: its components render `style=""` into the HTML, which the CSP blocks. CSS keyframes/transitions where they suffice (ink hover, Inklings, page turn).
+- Initial hidden states live in CSS, gated on `[data-js]` and `prefers-reduced-motion: no-preference`; every showpiece has a static fallback.
+- `prefers-reduced-motion: reduce` or no JS → everything appears at once: no intro, no pin (library shows three captioned levels), buildings whole, gallery turns instantly (no JS: a scroll strip).
+- No parallax, no scroll-jacking (the library pin scrolls at normal speed), no auto-playing carousels.
 
 ## 9. Components — visual rules
 

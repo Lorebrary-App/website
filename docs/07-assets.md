@@ -13,7 +13,10 @@ supersedes the no-AI-art rule of D-10). Source: app repo `Lorebrary/LorebraryMob
 | `genres/<slug>.webp` (16) | one `t30_<genre>_*.webp` talent icon per genre | Genre tags |
 | `icons/books, knowledge, building, inklings, choice, time, title.webp` | `gl_stat_books`, `kico`, `bd_horror_3`, `ink_splat_0`, `seal_kindle_on`, `gl_stat_time`, `t30_biography_memoir_cameo_portrait` | Feature cards |
 
-Resize with ImageMagick: icons 128px, stages max 360px, quality 80–85. Keep each file under 60 KB (the crest master 100 KB).
+| `library/level-1…10.webp` (960×639) | `gl_level_1…10.webp` (Grand Library, writing desk to great hall) | Library grows on scroll |
+| `ink/drop.webp`, `ink/splat.webp`, `ink/speck-1…5.webp` | `ib_drop`, `ink_splat_4`, `ink_speck_3/20/36/41/57` | Hero intro, eyebrow specks |
+
+Resize with ImageMagick: icons 128px, stages max 360px, quality 80–85. Keep each file under 60 KB (the crest master 100 KB; library levels up to 110 KB, ~520 KB for all ten, lazy-loaded).
 
 ## App screenshots in `public/screens/`
 

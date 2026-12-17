@@ -21,12 +21,13 @@
 | Perf budgets | **Lighthouse CI** | Already used in the app repo |
 | Images | `sharp` script → responsive WebP/AVIF in `public/art/` | `next/image` optimisation is unavailable in static export |
 | Analytics | **Cloudflare Web Analytics** (cookieless beacon) | No consent banner needed; promised on the legal page |
+| Animation | **Motion** (`motion`), vanilla `animate`/`scroll`/`stagger` only (D-21) | Loaded lazily in its own chunk after hydration; `motion/react` is not allowed (inline styles break the CSP) |
 
 Before installing, check current stable versions (`npm view next version`, `npm view tailwindcss version`) and read each tool's current install docs. Do not rely on remembered setup steps — Next.js and Tailwind setup changes between majors.
 
 ## Not allowed without asking
 
-UI kits (shadcn, MUI, Chakra), icon libraries, animation libraries, CSS-in-JS, state managers, CMS, i18n libs, cookie banners, Google Analytics/Tag Manager, any tracking pixel.
+UI kits (shadcn, MUI, Chakra), icon libraries, animation libraries other than Motion (D-21: vanilla API only), CSS-in-JS, state managers, CMS, i18n libs, cookie banners, Google Analytics/Tag Manager, any tracking pixel.
 
 ## Folder structure
 

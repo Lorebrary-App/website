@@ -60,6 +60,13 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] A4 Home: crest + two app screens in the hero, icon cards, new "Inside the app" section, diagram moved to How it works, real stage art, platform copy (iPhone and Android).
 - [x] A5 Docs (01, 04, 07, 10, pages/home, brief, AGENTS) and tests.
 
+## Phase 9 — Ink, paper and book motion (owner, 2026-12-17, D-21)
+- [x] M1 Motion (vanilla API, lazy chunk); ink bleed headings, eyebrow specks, ink hover on buttons.
+- [x] M2 Hero ink-drop intro with a pre-paint hold and 3s failsafe.
+- [x] M3 Library grows on scroll (`#grand-library`, ten engravings); buildings rise by stage.
+- [x] M4 Playable Inklings; page-turn "Inside the app" gallery.
+- [x] M5 e2e: showpieces with motion, CSP/console check, reduced-motion and no-JS fallbacks; docs.
+
 ## Phase 5 — Human gates (not agent work)
 - [ ] Brevo account: list, DOI template, verified sender, API key, 2FA on (RELEASE.md section 2)
 - [ ] Cloudflare: 2FA on; Web Analytics site token

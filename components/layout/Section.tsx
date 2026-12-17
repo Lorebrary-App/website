@@ -25,7 +25,7 @@ export function Section({
     <section id={id} aria-labelledby={`${id}-title`}>
       <Rule />
       <div className="py-24 md:py-32">
-        <div data-reveal="fade" className={center ? "text-center" : undefined}>
+        <div data-reveal="bleed" className={center ? "text-center" : undefined}>
           <Eyebrow className={center ? "justify-center" : ""}>
             {eyebrow}
           </Eyebrow>

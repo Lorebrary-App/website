@@ -1,8 +1,12 @@
+"use client";
+
+import { useState, type KeyboardEvent } from "react";
 import { splatPath } from "./splat";
 
 // One Inklings talent path (docs/01 §6, brief "Inklings"): learned talents are solid ink joined by
 // ink lines; unlearned ones are faint graphite outlines joined by pencil lines. Built only from the
-// canvas splat, rotated and scaled; it is a diagram, not artwork (D-10).
+// canvas splat, rotated and scaled. Playable (D-21): a faint talent whose parent is inked can be
+// inked in by click, tap, Enter or Space, like learning a talent in the app.
 type Node = { x: number; y: number; s: number; r: number; learned: boolean };
 
 const nodes: Node[] = [
@@ -52,67 +56,146 @@ function curve(a: Node, b: Node) {
   return `M${a.x} ${a.y}Q${mx} ${my} ${b.x} ${b.y}`;
 }
 
-export function InklingsPath({ label }: { label: string }) {
+// Each talent's parent (the edge leading to it).
+const parent = new Map(edges.map(([from, to]) => [to, from]));
+const initial = new Set(nodes.flatMap((n, i) => (n.learned ? [i] : [])));
+
+// Specks spattered around a talent when it is inked in, as offsets from its centre.
+const burst = [
+  { dx: 0.62, dy: -0.38, r: 4 },
+  { dx: -0.58, dy: -0.5, r: 3 },
+  { dx: 0.2, dy: 0.7, r: 2.6 },
+];
+
+export function InklingsPath({
+  label,
+  hint,
+  resetLabel,
+}: {
+  label: string;
+  hint: string;
+  resetLabel: string;
+}) {
+  const [learned, setLearned] = useState(initial);
+  const [fresh, setFresh] = useState<number | null>(null);
+  const learn = (i: number) => {
+    setLearned((prev) => new Set(prev).add(i));
+    setFresh(i);
+  };
+  const reset = () => {
+    setLearned(initial);
+    setFresh(null);
+  };
+  const available = (i: number) =>
+    !learned.has(i) && learned.has(parent.get(i) ?? -1);
+
   return (
-    <svg
-      viewBox="0 30 600 400"
-      role="img"
-      aria-label={label}
-      className="inklings h-auto w-full"
-    >
-      {edges.map(([from, to]) => {
-        const ink = nodes[from].learned && nodes[to].learned;
-        return (
-          <path
-            key={`${from}-${to}`}
-            d={curve(nodes[from], nodes[to])}
-            fill="none"
-            pathLength={1}
-            className={
-              ink
-                ? `inkling-line text-ink ${lineDelay[to]}`
-                : "text-rule-2 [stroke-dasharray:4_5]"
-            }
-            stroke="currentColor"
-            strokeWidth={ink ? 4 : 1.5}
-            strokeLinecap="round"
+    <div>
+      <svg
+        viewBox="0 30 600 400"
+        role="group"
+        aria-label={label}
+        data-reveal="inklings"
+        className="inklings h-auto w-full"
+      >
+        {edges.map(([from, to]) => {
+          const ink = learned.has(from) && learned.has(to);
+          return (
+            <path
+              key={`${from}-${to}`}
+              d={curve(nodes[from], nodes[to])}
+              fill="none"
+              pathLength={1}
+              className={
+                ink
+                  ? `inkling-line text-ink ${initial.has(to) ? lineDelay[to] : ""}`
+                  : "text-rule-2 [stroke-dasharray:4_5]"
+              }
+              stroke="currentColor"
+              strokeWidth={ink ? 4 : 1.5}
+              strokeLinecap="round"
+            />
+          );
+        })}
+        {nodes.map((n, i) => {
+          const isLearned = learned.has(i);
+          const canLearn = available(i);
+          return (
+            // Position on the <g>; the animated path inside scales around its own centre.
+            <g
+              key={i}
+              transform={`translate(${n.x - n.s / 2} ${n.y - n.s / 2}) scale(${n.s / 100}) rotate(${n.r} 50 50)`}
+              {...(canLearn && {
+                role: "button",
+                tabIndex: 0,
+                "aria-label": `Faint talent ${i + 1} of ${nodes.length}: ink it in`,
+                className: "inkling-hit",
+                onClick: () => learn(i),
+                onKeyDown: (e: KeyboardEvent) => {
+                  if (e.key !== "Enter" && e.key !== " ") return;
+                  e.preventDefault();
+                  learn(i);
+                },
+              })}
+            >
+              <path
+                d={splatPath}
+                className={
+                  isLearned
+                    ? `inkling-node text-ink ${initial.has(i) ? nodeDelay[i] : "inkling-pop"}`
+                    : canLearn
+                      ? "text-ink-3"
+                      : "text-rule-2"
+                }
+                fill={isLearned ? "currentColor" : "var(--color-paper)"}
+                stroke={isLearned ? undefined : "currentColor"}
+                strokeWidth={
+                  isLearned ? undefined : (canLearn ? 220 : 150) / n.s
+                }
+              />
+            </g>
+          );
+        })}
+        {/* Ink trail: specks leading from the last learned talent towards the next one. */}
+        {[
+          { x: 168, y: 80, r: 4.6 },
+          { x: 192, y: 77, r: 3.4 },
+          { x: 212, y: 76, r: 2.4 },
+        ].map((d, i) => (
+          <circle
+            key={i}
+            cx={d.x}
+            cy={d.y}
+            r={d.r}
+            className={`inkling-node text-ink ${speckDelay[i]}`}
+            fill="currentColor"
           />
-        );
-      })}
-      {nodes.map((n, i) => (
-        // Position on the <g>; the animated path inside scales around its own centre.
-        <g
-          key={i}
-          transform={`translate(${n.x - n.s / 2} ${n.y - n.s / 2}) scale(${n.s / 100}) rotate(${n.r} 50 50)`}
-        >
-          <path
-            d={splatPath}
-            className={
-              n.learned
-                ? `inkling-node text-ink ${nodeDelay[i]}`
-                : "text-rule-2"
-            }
-            fill={n.learned ? "currentColor" : "var(--color-paper)"}
-            stroke={n.learned ? undefined : "currentColor"}
-            strokeWidth={n.learned ? undefined : 150 / n.s} // ≈1.5px at full size
-          />
-        </g>
-      ))}
-      {/* Ink trail: specks leading from the last learned talent towards the next one. */}
-      {[
-        { x: 168, y: 80, r: 4.6 },
-        { x: 192, y: 77, r: 3.4 },
-        { x: 212, y: 76, r: 2.4 },
-      ].map((d, i) => (
-        <circle
-          key={i}
-          cx={d.x}
-          cy={d.y}
-          r={d.r}
-          className={`inkling-node text-ink ${speckDelay[i]}`}
-          fill="currentColor"
-        />
-      ))}
-    </svg>
+        ))}
+        {/* Splash around the talent just inked in. */}
+        {fresh !== null &&
+          burst.map((b, i) => (
+            <circle
+              key={`${fresh}-${i}`}
+              cx={nodes[fresh].x + b.dx * nodes[fresh].s}
+              cy={nodes[fresh].y + b.dy * nodes[fresh].s}
+              r={b.r}
+              className={`inkling-node text-ink ${["[animation-delay:120ms]", "[animation-delay:200ms]", "[animation-delay:280ms]"][i]}`}
+              fill="currentColor"
+            />
+          ))}
+      </svg>
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-small text-ink-3">
+        <p className="italic">{hint}</p>
+        {learned.size > initial.size && (
+          <button type="button" onClick={reset} className="min-h-11 link">
+            {resetLabel}
+          </button>
+        )}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {fresh !== null &&
+          `Talent inked. ${learned.size} of ${nodes.length} talents learned.`}
+      </p>
+    </div>
   );
 }
