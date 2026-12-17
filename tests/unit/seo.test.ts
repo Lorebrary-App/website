@@ -22,10 +22,4 @@ describe("buildMetadata", () => {
     });
     expect(m.robots).toBeUndefined();
   });
-
-  it("marks pages noindex on request", () => {
-    expect(
-      buildMetadata({ title: "t", description: "d", noindex: true }).robots,
-    ).toEqual({ index: false, follow: true });
-  });
 });

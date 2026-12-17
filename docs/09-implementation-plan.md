@@ -25,7 +25,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 3.1 Home — one screen, no scroll (check all listed viewports).
 - [x] 3.2 Contact.
 - [x] 3.3 Legal & privacy — verbatim text, anchors, operator email from one constant.
-- [ ] 3.4 404.
+- [x] 3.4 404.
 
 ## Phase 4 — Backend + hardening
 - [ ] 4.1 `functions/api/waitlist.ts` (Brevo double opt-in) + tests with mocked fetch.

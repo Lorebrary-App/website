@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
-type Input = {
-  title: string;
-  description: string;
-  path?: string;
-  noindex?: boolean;
-};
+type Input = { title: string; description: string; path?: string };
 
 /** Per-page metadata (docs/06). URLs are relative to metadataBase set in app/layout.tsx. */
-export function buildMetadata({
-  title,
-  description,
-  path,
-  noindex,
-}: Input): Metadata {
+export function buildMetadata({ title, description, path }: Input): Metadata {
   return {
     title,
     description,
@@ -28,6 +18,5 @@ export function buildMetadata({
       locale: "en",
     },
     twitter: { card: "summary_large_image", title, description },
-    ...(noindex && { robots: { index: false, follow: true } }),
   };
 }

@@ -14,4 +14,4 @@ Turn a dead end into a smile and a way back.
 
 ## Acceptance
 - [ ] `/does-not-exist` shows this page with HTTP 404 on Cloudflare Pages preview.
-- [ ] `SiteHeader` and `SiteFooter` present.
+- [x] `SiteHeader` and `SiteFooter` present.

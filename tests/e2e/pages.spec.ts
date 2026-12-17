@@ -152,3 +152,46 @@ test.describe("legal", () => {
     ).toHaveAttribute("aria-current", "page");
   });
 });
+
+test.describe("404", () => {
+  test("unknown paths get the 404 page with status 404, header, footer and noindex", async ({
+    page,
+  }) => {
+    const response = await page.goto("/does-not-exist");
+    expect(response?.status()).toBe(404);
+    await expect(page).toHaveTitle("Page not found — Lorebrary");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "This page was never written.",
+    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+    await expect(page.getByRole("banner")).toBeVisible();
+    await expect(page.getByRole("contentinfo")).toBeVisible();
+    const main = page.getByRole("main");
+    for (const name of ["Home", "Contact", "Legal & privacy"])
+      await expect(main.getByRole("link", { name })).toBeVisible();
+  });
+});
+
+test.describe("reflow", () => {
+  // 320 CSS px = 1280px at 400% zoom (WCAG 1.4.10); covers the 200% check in docs/08 too.
+  for (const route of ["/", "/contact", "/legal", "/does-not-exist"]) {
+    test(`${route} has no horizontal scroll at 320px`, async ({
+      page,
+    }, info) => {
+      test.skip(
+        !info.project.name.endsWith("-1440"),
+        "viewport set inside the test; run once per browser",
+      );
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(route);
+      const { scroll, client } = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+      }));
+      expect(scroll).toBeLessThanOrEqual(client);
+    });
+  }
+});
