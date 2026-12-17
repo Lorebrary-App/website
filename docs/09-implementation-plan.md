@@ -28,8 +28,8 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 3.4 404.
 
 ## Phase 4 — Backend + hardening
-- [ ] 4.1 `functions/api/waitlist.ts` (Brevo double opt-in) + tests with mocked fetch.
-- [ ] 4.2 `functions/api/contact.ts` (Brevo transactional) + tests.
+- [x] 4.1 `functions/api/waitlist.ts` (Brevo double opt-in) + tests with mocked fetch.
+- [x] 4.2 `functions/api/contact.ts` (Brevo transactional) + tests.
 - [ ] 4.3 Cloudflare Web Analytics beacon (no other third-party scripts).
 - [ ] 4.4 `public/_headers`: CSP (self + Cloudflare analytics beacon + Google Fonts not needed since self-hosted), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`; caching rules. `_redirects` per D-01.
 - [ ] 4.5 "Before a release candidate" checks (doc 08).

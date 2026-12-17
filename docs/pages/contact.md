@@ -33,5 +33,5 @@ POST `/api/contact` → Cloudflare Pages Function → sends the message by Brevo
 
 ## Acceptance
 - [x] Works with keyboard only; errors linked via `aria-describedby`.
-- [ ] Honeypot submissions return success silently and send nothing.
+- [x] Honeypot submissions return success silently and send nothing.
 - [x] No address or personal email visible anywhere in the page HTML.

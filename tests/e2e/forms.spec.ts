@@ -168,3 +168,26 @@ test.describe("contact form", () => {
     expect(order).toEqual(["contact-email", "contact-message", "Send message"]);
   });
 });
+
+test.describe("real Pages Functions (mock Brevo adapter, no API key)", () => {
+  // Not mocked: proves the functions bundle and boot in the Workers runtime. One browser only (rate limit 5/min).
+  test("both forms reach their function and succeed", async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== "chromium-1440", "runs once");
+    await page.goto(waitlistRoute);
+    await page.getByLabel("Join the waitlist").fill("reader@example.com");
+    await page.getByRole("button", { name: "Notify me" }).click();
+    await expect(page.getByRole("status")).toHaveText(
+      "Almost there. Check your inbox to confirm your email.",
+    );
+
+    await page.goto(contactRoute);
+    await page.getByLabel("Email", { exact: true }).fill("ada@example.com");
+    await page.getByLabel("Message").fill("Hello there.");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Thank you." }),
+    ).toBeVisible();
+  });
+});
