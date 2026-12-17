@@ -51,6 +51,9 @@ importers:
       prettier-plugin-tailwindcss:
         specifier: ^0.8.1
         version: 0.8.1(prettier@3.10.3)
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@24.19.5)
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
@@ -6870,7 +6873,6 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
       '@types/node': 24.19.5
-    optional: true
 
   shebang-command@2.0.0:
     dependencies:

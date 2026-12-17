@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "lhci": "pnpm build && lhci autorun",
     "check:copy": "node scripts/check.mjs copy",
-    "check:todo": "node scripts/check.mjs todo"
+    "check:todo": "node scripts/check.mjs todo",
+    "assets": "node scripts/export-art.mjs"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -33,6 +34,7 @@
     "eslint-config-next": "16.5.2",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "^5",
     "vitest": "^5.1.2",

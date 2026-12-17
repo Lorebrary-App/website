@@ -14,7 +14,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 1.1 Tokens in `app/globals.css`, fonts via `next/font`, base type, focus ring.
 - [x] 1.2 `content/site.ts` (incl. `operatorEmail`), `content/legal.md` copied verbatim from `docs/pages/legal.md`.
 - [ ] 1.3 `lib/seo.ts`, `sitemap.ts`, `robots.ts`, OG image.
-- [ ] 1.4 Art export pipeline; frontispiece variants.
+- [x] 1.4 Art export pipeline; frontispiece variants.
 
 ## Phase 2 — Components
 - [ ] 2.1 `SkipLink`, `SiteHeader`, `SiteFooter`, `HomeChrome`, `Prose`.
