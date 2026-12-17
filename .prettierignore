@@ -6,8 +6,5 @@ pnpm-lock.yaml
 out/
 .next/
 public/
-art-src/
-.wrangler/
 test-results/
 playwright-report/
-.lighthouseci/

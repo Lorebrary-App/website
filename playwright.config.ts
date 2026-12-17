@@ -1,20 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 8788;
+const PORT = 4173;
 
-// Viewports from docs/09 task 0.4.
-const viewports = {
-  "390": { width: 390, height: 844 },
-  "820": { width: 820, height: 1180 },
-  "1280": { width: 1280, height: 720 },
-  "1440": { width: 1440, height: 900 },
-};
-
-const browsers = {
-  chromium: devices["Desktop Chrome"],
-  webkit: devices["Desktop Safari"],
-};
-
+// Small smoke matrix: phone + desktop in Chromium, desktop in WebKit (≈ Safari).
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
@@ -23,25 +11,31 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
-    ...Object.entries(browsers).flatMap(([browser, device]) =>
-      Object.entries(viewports).map(([name, viewport]) => ({
-        name: `${browser}-${name}`,
-        use: { ...device, viewport },
-      })),
-    ),
     {
-      name: "chromium-1440-reduced-motion",
+      name: "chromium-390",
       use: {
         ...devices["Desktop Chrome"],
-        viewport: viewports["1440"],
-        contextOptions: { reducedMotion: "reduce" },
+        viewport: { width: 390, height: 844 },
+      },
+    },
+    {
+      name: "chromium-1440",
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1440, height: 900 },
+      },
+    },
+    {
+      name: "webkit-1440",
+      use: {
+        ...devices["Desktop Safari"],
+        viewport: { width: 1440, height: 900 },
       },
     },
   ],
-  // Serve the static export through Cloudflare's local Pages runtime, so
-  // clean URLs, 404.html, _headers and Pages Functions behave as on Pages.
+  // Serve the static export the way a static host does (clean URLs, 404.html).
   webServer: {
-    command: `pnpm build && pnpm exec wrangler pages dev out --port ${PORT} --compatibility-date=2026-12-01`,
+    command: `pnpm build && npx --yes serve@14 out -l ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

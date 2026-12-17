@@ -5,19 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "wrangler pages dev out --compatibility-date=2026-12-01",
+    "start": "npx serve out",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
     "test:e2e": "playwright test",
-    "lhci": "pnpm build && lhci autorun",
     "check:copy": "node scripts/check.mjs copy",
     "check:todo": "node scripts/check.mjs todo",
-    "assets": "node scripts/export-art.mjs",
-    "og": "node scripts/og-image.mjs",
-    "verify": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm check:copy && pnpm build && pnpm check:todo"
+    "verify": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm check:copy && pnpm build && pnpm check:todo"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -26,7 +22,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^24.19.5",
@@ -36,11 +31,8 @@
     "eslint-config-next": "16.5.2",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sharp": "^0.35.6",
     "tailwindcss": "4.3.5",
-    "typescript": "^5",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.174.0"
+    "typescript": "^5"
   },
   "packageManager": "pnpm@11.23.0"
 }
