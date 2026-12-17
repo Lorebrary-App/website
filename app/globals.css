@@ -176,15 +176,22 @@
   transform-origin: center;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Longhands, so the per-node animation-delay classes are not reset by a shorthand. */
   .inklings .inkling-node {
-    animation: ink-in 600ms var(--ease-ink) both;
+    animation-name: ink-in;
+    animation-duration: 600ms;
+    animation-timing-function: var(--ease-ink);
+    animation-fill-mode: both;
   }
   details[open] > .faq-answer {
     animation: ink-fade 200ms var(--ease-ink);
   }
   .inklings .inkling-line {
     stroke-dasharray: 1;
-    animation: ink-draw 500ms var(--ease-ink) both;
+    animation-name: ink-draw;
+    animation-duration: 500ms;
+    animation-timing-function: var(--ease-ink);
+    animation-fill-mode: both;
   }
 }
 

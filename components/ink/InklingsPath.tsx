@@ -27,9 +27,24 @@ const edges: [number, number][] = [
   [3, 7],
 ];
 
-// Order the learned path inks in on load (ms), node then the line to the next.
-const nodeDelay: Record<number, number> = { 0: 0, 1: 350, 2: 700, 4: 1050 };
-const lineDelay = (to: number) => (nodeDelay[to] ?? 0) - 200;
+// Order the learned path inks in on load: node, then the line to the next. Classes, not style
+// attributes: the CSP (public/_headers) has style-src 'self', which blocks inline styles.
+const nodeDelay: Record<number, string> = {
+  0: "",
+  1: "[animation-delay:350ms]",
+  2: "[animation-delay:700ms]",
+  4: "[animation-delay:1050ms]",
+};
+const lineDelay: Record<number, string> = {
+  1: "[animation-delay:150ms]",
+  2: "[animation-delay:500ms]",
+  4: "[animation-delay:850ms]",
+};
+const speckDelay = [
+  "[animation-delay:1300ms]",
+  "[animation-delay:1420ms]",
+  "[animation-delay:1540ms]",
+];
 
 function curve(a: Node, b: Node) {
   const mx = (a.x + b.x) / 2 + (b.x > a.x ? -14 : b.x < a.x ? 14 : 10);
@@ -55,13 +70,12 @@ export function InklingsPath({ label }: { label: string }) {
             pathLength={1}
             className={
               ink
-                ? "inkling-line text-ink"
+                ? `inkling-line text-ink ${lineDelay[to]}`
                 : "text-graphite-300 [stroke-dasharray:4_5]"
             }
             stroke="currentColor"
             strokeWidth={ink ? 4 : 1.5}
             strokeLinecap="round"
-            style={ink ? { animationDelay: `${lineDelay(to)}ms` } : undefined}
           />
         );
       })}
@@ -74,14 +88,13 @@ export function InklingsPath({ label }: { label: string }) {
           <path
             d={splatPath}
             className={
-              n.learned ? "inkling-node text-ink" : "text-graphite-300"
+              n.learned
+                ? `inkling-node text-ink ${nodeDelay[i]}`
+                : "text-graphite-300"
             }
             fill={n.learned ? "currentColor" : "var(--color-paper)"}
             stroke={n.learned ? undefined : "currentColor"}
             strokeWidth={n.learned ? undefined : 150 / n.s} // ≈1.5px at full size
-            style={
-              n.learned ? { animationDelay: `${nodeDelay[i]}ms` } : undefined
-            }
           />
         </g>
       ))}
@@ -96,9 +109,8 @@ export function InklingsPath({ label }: { label: string }) {
           cx={d.x}
           cy={d.y}
           r={d.r}
-          className="inkling-node text-ink"
+          className={`inkling-node text-ink ${speckDelay[i]}`}
           fill="currentColor"
-          style={{ animationDelay: `${1300 + i * 120}ms` }}
         />
       ))}
     </svg>
