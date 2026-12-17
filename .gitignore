@@ -45,3 +45,6 @@ next-env.d.ts
 /playwright-report/
 /.wrangler/
 /.lighthouseci/
+
+# local Pages Function secrets (wrangler pages dev)
+.dev.vars*
