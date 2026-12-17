@@ -1,3 +1,4 @@
+import { ActiveSection } from "@/components/layout/ActiveSection";
 import { Eyebrow } from "@/components/layout/Eyebrow";
 import { Prose } from "@/components/layout/Prose";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -36,7 +37,11 @@ export default function Legal() {
           {lastUpdated.text}
         </p>
         <div className="mt-14 grid gap-12 md:grid-cols-[14rem_minmax(0,760px)] md:gap-16 lg:gap-24">
-          <nav aria-labelledby="on-this-page">
+          <nav
+            aria-labelledby="on-this-page"
+            data-spy
+            className="md:sticky md:top-28 md:self-start"
+          >
             <p
               id="on-this-page"
               className="text-eyebrow text-graphite-600 uppercase"
@@ -61,6 +66,7 @@ export default function Legal() {
           </div>
         </div>
       </main>
+      <ActiveSection ids={sections.map((s) => s.id)} />
       <SiteFooter />
     </>
   );

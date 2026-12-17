@@ -26,4 +26,6 @@ export const contactCopy = {
   successHeading: "Thank you.",
   success: "Your message is on its way. We’ll write back soon.",
   sendAnother: "Send another",
+  faqPrefix: "Many questions are already answered in the",
+  faqLink: "FAQ",
 };

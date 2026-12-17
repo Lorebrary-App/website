@@ -22,7 +22,7 @@ export default function NotFound() {
         id="main"
         className="mx-auto max-w-[1200px] px-6 pt-20 md:px-12 md:pt-32 lg:px-16"
       >
-        <InkSplat size={64} />
+        <InkSplat size={64} reveal />
         <h1 className="mt-8 max-w-[14em] text-h1 text-graphite-900">
           This page was never written.
         </h1>
