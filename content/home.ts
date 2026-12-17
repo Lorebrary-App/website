@@ -16,8 +16,9 @@ export const why = {
   title: "Games made progress visible. Reading can do it too.",
   paragraphs: [
     "For two years our founder barely read. Video games took the evenings instead, and not by accident: games are very good at one thing books aren’t. They make progress visible, and they make it feel rewarding.",
-    "Lorebrary borrows the satisfaction of video-game talent trees and gives it to reading. Every word you read becomes something you can watch grow.",
+    "Lorebrary borrows the satisfaction of video-game talent trees and gives it to reading.",
   ],
+  pull: "Every word you read becomes something you can watch grow.",
 };
 
 export const features = {
@@ -115,16 +116,20 @@ export const genres = {
 export const audience = {
   eyebrow: "Who it’s for",
   title: "For anyone who wants their reading to show.",
+  // Genre inks only as accents (docs/01): one muted ink per group.
   groups: [
     {
+      ink: "text-ink-romance",
       title: "Readers coming back",
       text: "You used to read a lot and want the habit back.",
     },
     {
+      ink: "text-ink-fantasy",
       title: "Gamers",
       text: "You love progression, collecting and building. Here, the progress comes from books.",
     },
     {
+      ink: "text-ink-science-nature",
       title: "Readers who already read",
       text: "You read plenty and want your reading to show. Now it builds something.",
     },

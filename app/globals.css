@@ -161,6 +161,11 @@
     scale: 0.4;
   }
 }
+@keyframes ink-fade {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes ink-draw {
   from {
     stroke-dashoffset: 1;
@@ -173,6 +178,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .inklings .inkling-node {
     animation: ink-in 600ms var(--ease-ink) both;
+  }
+  details[open] > .faq-answer {
+    animation: ink-fade 200ms var(--ease-ink);
   }
   .inklings .inkling-line {
     stroke-dasharray: 1;
