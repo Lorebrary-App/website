@@ -32,7 +32,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 4.2 `functions/api/contact.ts` (Brevo transactional) + tests.
 - [x] 4.3 Cloudflare Web Analytics beacon (no other third-party scripts).
 - [x] 4.4 `public/_headers`: CSP (self + Cloudflare analytics beacon + Google Fonts not needed since self-hosted), HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`; caching rules. `_redirects` per D-01.
-- [ ] 4.5 "Before a release candidate" checks (doc 08).
+- [x] 4.5 "Before a release candidate" checks (doc 08).
 - [ ] 4.6 `RELEASE.md`: env vars, Brevo setup (list, DOI template, sender, 30-day cleanup), preview deploy, checks, rollback.
 
 ## Phase 5 — Human gates (not agent work)

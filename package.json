@@ -16,7 +16,8 @@
     "check:copy": "node scripts/check.mjs copy",
     "check:todo": "node scripts/check.mjs todo",
     "assets": "node scripts/export-art.mjs",
-    "og": "node scripts/og-image.mjs"
+    "og": "node scripts/og-image.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm check:copy && pnpm build && pnpm check:todo"
   },
   "dependencies": {
     "next": "16.5.2",

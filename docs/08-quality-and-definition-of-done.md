@@ -23,14 +23,14 @@ A task is done only when **all** of these hold. If a check cannot run in your en
 
 ## Before a release candidate
 
-- [ ] `pnpm lhci` meets budgets in `06-seo-a11y-performance.md` on every route
-- [ ] WebKit Playwright project passes (closest to iPhone Safari)
-- [ ] All 3 pages + 404 render; sitemap lists `/`, `/contact`, `/legal`
-- [ ] Home has no vertical scroll at 1440×900, 1280×720, 1024×768, 820×1180
-- [ ] Legal page text matches `docs/pages/legal.md` word for word (test diffs rendered text against the source)
-- [ ] Both functions tested against a local Wrangler / Pages dev server with a Brevo test key
-- [ ] `/prototype` decision resolved and verified (see D-01)
-- [ ] Operator email on Legal page and `CONTACT_TO` are correct
+- [ ] `pnpm lhci` meets budgets in `06-seo-a11y-performance.md` on every route — all pass (100/100/100/100, LCP ≈ 0.76 s) except JS size ≈ 162 KB vs 110 KB: owner decision D-07
+- [x] WebKit Playwright project passes (closest to iPhone Safari)
+- [x] All 3 pages + 404 render; sitemap lists `/`, `/contact`, `/legal`
+- [x] Home has no vertical scroll at 1440×900, 1280×720, 1024×768, 820×1180
+- [x] Legal page text matches `docs/pages/legal.md` word for word (test diffs rendered text against the source)
+- [ ] Both functions tested against a local Wrangler / Pages dev server with a Brevo test key — done with the mock adapter (no key); a real-key run is a human step in RELEASE.md (Brevo has no sandbox keys)
+- [ ] `/prototype` decision resolved and verified (see D-01) — human
+- [ ] Operator email on Legal page and `CONTACT_TO` are correct — human (D-02)
 - [ ] Human checks on a real iPhone (Safari) — owner: {{TODO}}
 
 ## Scripts to add

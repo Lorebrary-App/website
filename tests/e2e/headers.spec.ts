@@ -33,3 +33,20 @@ for (const route of [...routes, "/does-not-exist"]) {
     expect(await context.cookies()).toEqual([]);
   });
 }
+
+test("sitemap lists exactly /, /contact, /legal and robots points to it", async ({
+  request,
+}, info) => {
+  test.skip(info.project.name !== "chromium-1440", "runs once");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(
+    [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
+  ).toEqual([
+    "https://www.lorebrary.app",
+    "https://www.lorebrary.app/contact",
+    "https://www.lorebrary.app/legal",
+  ]);
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://www.lorebrary.app/sitemap.xml");
+  expect(robots).toMatch(/Allow: \//);
+});
