@@ -1,14 +1,50 @@
 // Home copy (docs/pages/home.md). Facts only from docs/00-product-brief.md "Core concepts (safe to say)",
-// "Who it's for" and the founder story. No prices, dates, economy numbers, other platforms or the banned words in AGENTS.md.
+// "Who it's for" and the founder story. No prices, dates, economy numbers or the banned words in AGENTS.md.
+// Art and screenshots come from the app (D-18): public/art, public/screens.
 
 export const hero = {
-  eyebrow: "A reading app for iPhone · In development",
+  eyebrow: "A reading app for iPhone and Android · In development",
   lead: "Lorebrary turns your reading into a hand-drawn library-city. Every genre grows its own building, and every book you finish leaves its mark.",
-  diagramLabel:
-    "Diagram of an Inklings talent path: learned talents drawn in ink, the rest still in faint graphite.",
-  caption:
-    "An Inklings path: learned talents in ink, the rest still in graphite.",
   secondary: "See how it works",
+  // Two app screens, front one first.
+  shots: ["world", "inklings"] as const,
+};
+
+/** App screenshots (public/screens/<id>.webp, 540×1175, iPhone simulator, 2026-12-17). */
+export const screens = {
+  world: {
+    caption: "The World",
+    alt: "The World map in Lorebrary: hand-drawn genre buildings around the Grand Library, joined by dotted paths.",
+  },
+  building: {
+    caption: "A genre building",
+    alt: "A genre building at its first stage, with the five stages it can grow through shown below it.",
+  },
+  inklings: {
+    caption: "Inklings",
+    alt: "An Inklings path: talents drawn as ink splats, each with its K cost.",
+  },
+  "grand-library": {
+    caption: "The Grand Library",
+    alt: "The Grand Library: an engraved reading room above the books read and reading time.",
+  },
+  reader: {
+    caption: "The reader",
+    alt: "The built-in reader showing a page of a public-domain novel.",
+  },
+  welcome: {
+    caption: "Welcome",
+    alt: "Lorebrary’s opening screen: the open-book crest, the name and the tagline.",
+  },
+} as const;
+
+export type ScreenId = keyof typeof screens;
+
+export const inside = {
+  eyebrow: "Inside the app",
+  title: "Engraved, inked and yours to grow.",
+  lead: "Real screens from the app in development.",
+  shots: ["world", "building", "inklings", "grand-library", "reader"] as const,
 };
 
 export const why = {
@@ -26,34 +62,42 @@ export const features = {
   title: "A world that grows with every book.",
   items: [
     {
+      icon: "books",
       title: "Your books",
       text: "Import your own EPUB and PDF books and read them in Lorebrary’s built-in reader.",
     },
     {
+      icon: "knowledge",
       title: "Knowledge",
       text: "Reading earns Knowledge, or K. Each genre keeps its own: Horror reading grows Horror K.",
     },
     {
+      icon: "building",
       title: "16 genre buildings",
       text: "Every genre is a building in your library-city, rising through five architectural stages as you read it.",
     },
     {
+      icon: "inklings",
       title: "Inklings",
       text: "Each genre has its own talent path, drawn in ink. Spend that genre’s K to learn talents, including mechanics no other genre has.",
     },
     {
+      icon: "choice",
       title: "Permanent choices",
       text: "Some talents are this or that. Pick one side, and choose carefully.",
     },
     {
+      icon: "crest",
       title: "The Grand Library",
       text: "Your personal library grows as you finish books and keeps your reading statistics.",
     },
     {
+      icon: "time",
       title: "Rested Reading",
       text: "Take a break and your next session earns bonus K. Time away is rewarded, not punished.",
     },
     {
+      icon: "title",
       title: "Reader titles",
       text: "Your profile earns a title from how and what you read, like “Night owl ghost hunter”.",
     },
@@ -63,6 +107,9 @@ export const features = {
 export const howItWorks = {
   eyebrow: "How it works",
   title: "From first page to Masterwork.",
+  diagramLabel:
+    "Diagram of an Inklings talent path: learned talents drawn in ink, the rest still faint.",
+  caption: "An Inklings path: learned talents in ink, the rest still faint.",
   steps: [
     {
       title: "Bring your books",
@@ -83,33 +130,64 @@ export const howItWorks = {
   ],
 };
 
-// Genre names as in the app; ink classes from the reserved genre inks (docs/01).
+// Genre names as in the app; ink classes from the app's genre inks (docs/01); icon =
+// public/art/genres/<slug>.webp, one of that genre's talent icons.
 export const genres = {
   eyebrow: "Genres",
   title: "Sixteen genres, sixteen buildings.",
   lead: "Each genre is its own building in your library-city. Read it, and watch it grow through five stages.",
   list: [
-    { name: "Horror", ink: "text-ink-horror" },
-    { name: "History", ink: "text-ink-history" },
-    { name: "Fantasy", ink: "text-ink-fantasy" },
-    { name: "Mythology", ink: "text-ink-mythology" },
-    { name: "Science Fiction", ink: "text-ink-science-fiction" },
-    { name: "Mystery", ink: "text-ink-mystery" },
-    { name: "Romance", ink: "text-ink-romance" },
-    { name: "Thriller & Suspense", ink: "text-ink-thriller-suspense" },
+    { name: "Horror", ink: "text-ink-horror", slug: "horror" },
+    { name: "History", ink: "text-ink-history", slug: "history" },
+    { name: "Fantasy", ink: "text-ink-fantasy", slug: "fantasy" },
+    { name: "Mythology", ink: "text-ink-mythology", slug: "mythology" },
+    {
+      name: "Science Fiction",
+      ink: "text-ink-science-fiction",
+      slug: "science-fiction",
+    },
+    { name: "Mystery", ink: "text-ink-mystery", slug: "mystery" },
+    { name: "Romance", ink: "text-ink-romance", slug: "romance" },
+    {
+      name: "Thriller & Suspense",
+      ink: "text-ink-thriller-suspense",
+      slug: "thriller-suspense",
+    },
     {
       name: "Literary & General Fiction",
       ink: "text-ink-literary-general-fiction",
+      slug: "literary-general-fiction",
     },
-    { name: "Biography & Memoir", ink: "text-ink-biography-memoir" },
-    { name: "Self-Help & Personal Development", ink: "text-ink-self-help" },
-    { name: "Science & Nature", ink: "text-ink-science-nature" },
-    { name: "Philosophy", ink: "text-ink-philosophy" },
-    { name: "Religion & Spirituality", ink: "text-ink-religion-spirituality" },
-    { name: "Business & Economics", ink: "text-ink-business-economics" },
-    { name: "True Crime", ink: "text-ink-true-crime" },
+    {
+      name: "Biography & Memoir",
+      ink: "text-ink-biography-memoir",
+      slug: "biography-memoir",
+    },
+    {
+      name: "Self-Help & Personal Development",
+      ink: "text-ink-self-help",
+      slug: "self-help",
+    },
+    {
+      name: "Science & Nature",
+      ink: "text-ink-science-nature",
+      slug: "science-nature",
+    },
+    { name: "Philosophy", ink: "text-ink-philosophy", slug: "philosophy" },
+    {
+      name: "Religion & Spirituality",
+      ink: "text-ink-religion-spirituality",
+      slug: "religion-spirituality",
+    },
+    {
+      name: "Business & Economics",
+      ink: "text-ink-business-economics",
+      slug: "business-economics",
+    },
+    { name: "True Crime", ink: "text-ink-true-crime", slug: "true-crime" },
   ],
   stagesLabel: "Every building grows through five stages",
+  stagesAlt: "The Horror building at stage",
   stages: ["Idea", "Structure", "Established", "Institution", "Masterwork"],
 };
 
@@ -142,7 +220,7 @@ export const faq = {
   items: [
     {
       q: "Which devices will Lorebrary run on?",
-      a: "Lorebrary is an app for iPhone. It’s in development and not out yet.",
+      a: "Lorebrary is an app for iPhone and Android. It’s in development and not out yet.",
     },
     {
       q: "Can I read my own books?",

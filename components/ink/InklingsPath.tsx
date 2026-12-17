@@ -71,7 +71,7 @@ export function InklingsPath({ label }: { label: string }) {
             className={
               ink
                 ? `inkling-line text-ink ${lineDelay[to]}`
-                : "text-graphite-300 [stroke-dasharray:4_5]"
+                : "text-rule-2 [stroke-dasharray:4_5]"
             }
             stroke="currentColor"
             strokeWidth={ink ? 4 : 1.5}
@@ -90,7 +90,7 @@ export function InklingsPath({ label }: { label: string }) {
             className={
               n.learned
                 ? `inkling-node text-ink ${nodeDelay[i]}`
-                : "text-graphite-300"
+                : "text-rule-2"
             }
             fill={n.learned ? "currentColor" : "var(--color-paper)"}
             stroke={n.learned ? undefined : "currentColor"}

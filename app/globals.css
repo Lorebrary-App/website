@@ -1,39 +1,53 @@
 @import "tailwindcss";
 
-/* Design tokens: docs/01-design-system.md. Default palette, radii and shadows are
-   cleared so only paper/graphite/ink tokens exist. */
+/* Design tokens: docs/01-design-system.md, taken from the app (LorebraryMobile
+   core/designsystem/Theme.kt LbColors). Default palette, radii and shadows are cleared so
+   only the app's paper/ink tokens exist. */
 @theme {
   --color-*: initial;
-  --color-paper: #f7f4eb;
-  --color-paper-2: #f3eee4;
-  --color-paper-3: #ebe5d6;
-  --color-ink: #16171b;
-  --color-graphite-900: #37392f;
-  --color-graphite-700: #57564a;
-  --color-graphite-600: #646451;
-  --color-graphite-500: #746e5d;
-  --color-graphite-300: #a09b87;
-  --color-hairline: #a09b8738;
-  --color-error: #7d4f52; /* = ink-romance, used for form errors (pages/home.md) */
+  --color-paper: #ece3cf;
+  --color-paper-2: #e2d6ba;
+  --color-paper-3: #d9cba9;
+  --color-card: #f4eedf;
+  --color-ink: #24201c;
+  --color-ink-2: #5a554d;
+  --color-ink-3: #655d50;
+  --color-rule: #c8b892;
+  --color-rule-2: #a8976e;
+  --color-sepia: #6e5119;
+  --color-sepia-bg: #e6d5a8;
+  --color-gilt: #94712c;
+  --color-warn: #6c2a22; /* form errors */
+  --color-ok: #4c6a22;
+  --color-on-ink: #f4eedf;
 
-  --color-ink-horror: #4a3b45;
-  --color-ink-history: #6b5a44;
-  --color-ink-fantasy: #4c5a6e;
-  --color-ink-mythology: #7a6440;
-  --color-ink-science-fiction: #3f5f66;
-  --color-ink-mystery: #4b4f3a;
-  --color-ink-romance: #7d4f52;
-  --color-ink-thriller-suspense: #5a3a3a;
-  --color-ink-literary-general-fiction: #4f4a5e;
-  --color-ink-biography-memoir: #6a5848;
-  --color-ink-self-help: #5c6b4a;
-  --color-ink-science-nature: #456650;
-  --color-ink-philosophy: #5a5f6b;
-  --color-ink-religion-spirituality: #6e6440;
-  --color-ink-business-economics: #44535e;
-  --color-ink-true-crime: #3d3f45;
+  /* Genre inks: app core/data/Genres.kt */
+  --color-ink-horror: #5c1515;
+  --color-ink-history: #73311a;
+  --color-ink-fantasy: #1d4527;
+  --color-ink-mythology: #6a5216;
+  --color-ink-science-fiction: #0e4544;
+  --color-ink-mystery: #26285a;
+  --color-ink-romance: #6b1f3d;
+  --color-ink-thriller-suspense: #22374a;
+  --color-ink-literary-general-fiction: #46352a;
+  --color-ink-biography-memoir: #5a4a5c;
+  --color-ink-self-help: #2f5a4c;
+  --color-ink-science-nature: #3d4d1a;
+  --color-ink-philosophy: #173a5e;
+  --color-ink-religion-spirituality: #3f2466;
+  --color-ink-business-economics: #5e3a1c;
+  --color-ink-true-crime: #2e3338;
 
+  /* App shapes: LbButton 12, LbCard 14, chips 22, genre tags 4 */
   --radius-*: initial;
+  --radius-tag: 4px;
+  --radius-btn-sm: 10px;
+  --radius-btn: 12px;
+  --radius-card: 14px;
+  --radius-pill: 22px;
+  --radius-full: 9999px;
+
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
@@ -47,33 +61,43 @@
   --text-h2--line-height: 1.05;
   --text-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
   --text-h3--line-height: 1.2;
-  --text-h3--font-weight: 500;
   --text-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
   --text-lead--line-height: 1.5;
   --text-body: 1.1875rem;
   --text-body--line-height: 1.55;
   --text-small: 1rem;
   --text-small--line-height: 1.5;
-  --text-eyebrow: 0.8125rem;
-  --text-eyebrow--line-height: 1.4;
-  --text-eyebrow--letter-spacing: 0.12em;
-  --text-eyebrow--font-weight: 500;
+  /* App "cap" style: IM Fell English SC, mixed case, light tracking */
+  --text-eyebrow: 1rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.04em;
+  --text-eyebrow--font-weight: 400;
+  --text-hand: 1.375rem;
+  --text-hand--line-height: 1.2;
 
-  --tracking-display: -0.045em;
-  --ease-ink: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --tracking-display: -0.01em;
+  /* App LbMotion.easeOut / pencil */
+  --ease-ink: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pencil: cubic-bezier(0.45, 0, 0.2, 1);
 }
 
 @theme inline {
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-body: var(--font-crimson), Georgia, serif;
+  --font-display: var(--font-fell), Georgia, serif;
+  --font-caps: var(--font-fell-sc), Georgia, serif;
+  --font-body: var(--font-garamond), Georgia, serif;
+  --font-hand: var(--font-caveat), cursive;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth; /* reset to auto under prefers-reduced-motion below */
     scroll-padding-top: 5.5rem; /* anchors and focused fields clear the sticky header */
-    background-color: var(--color-paper);
-    color: var(--color-graphite-900);
+    /* App paper: colour + two-layer grain tile (prototype .paper, app Paper.kt) */
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.32 0 0 0 0 0.26 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E")
+        repeat,
+      var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
@@ -86,23 +110,25 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* App headings: IM Fell English at weight 400 (LbType.display/h1/h2/h3) */
   h1,
-  h2 {
+  h2,
+  h3 {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
   }
 
-  h3,
   h4,
   h5,
   h6 {
     font-family: var(--font-body);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   ::selection {
-    background-color: var(--color-paper-3);
+    background-color: var(--color-sepia-bg);
     color: var(--color-ink);
   }
 
@@ -195,13 +221,13 @@
   }
 }
 
-/* Text link (design system §8): graphite, 1px underline offset 3px; hover inks it. */
+/* Text link (design system §8): ink, sepia 1px underline offset 3px; hover inks the underline. */
 @utility link {
-  color: var(--color-graphite-900);
+  color: var(--color-ink);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-graphite-900);
+  text-decoration-color: var(--color-rule-2);
   transition:
     color 200ms var(--ease-ink),
     text-decoration-color 200ms var(--ease-ink),
@@ -217,4 +243,11 @@
     text-decoration-color: var(--color-ink);
     text-decoration-thickness: 2px;
   }
+}
+
+/* App LbCard (core/designsystem/Components.kt): card fill, 1px rule border, radius 14. */
+@utility card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
 }

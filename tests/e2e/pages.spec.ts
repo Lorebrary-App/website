@@ -41,6 +41,7 @@ test.describe("home", () => {
     for (const id of [
       "why",
       "features",
+      "inside",
       "how-it-works",
       "genres",
       "for",
@@ -71,13 +72,27 @@ test.describe("home", () => {
     ).toBeHidden();
   });
 
-  test("hero shows the Inklings diagram as a labelled image", async ({
+  test("How it works shows the Inklings diagram as a labelled image", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const diagram = page
+      .locator("#how-it-works")
+      .getByRole("img", { name: /Inklings talent path/ });
+    await diagram.scrollIntoViewIfNeeded();
+    await expect(diagram).toBeVisible();
+  });
+
+  test("hero and Inside the app show labelled app screenshots", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("img", { name: /Inklings talent path/ }),
+      page.getByRole("img", { name: /The World map in Lorebrary/ }).first(),
     ).toBeVisible();
+    await expect(page.locator("#inside figure")).toHaveCount(5);
+    for (const img of await page.locator("#inside img").all())
+      await expect(img).toHaveAttribute("alt", /\S/);
   });
 
   test("header button focuses the hero email field", async ({

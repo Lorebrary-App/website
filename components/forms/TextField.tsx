@@ -21,10 +21,12 @@ type AreaProps = Common & { as: "textarea" } & Omit<
     "id" | "className"
   >;
 
+// App LbInput: card fill, radius 12; ink border on focus, warn when invalid. Border is ink-3, not
+// the app's rule-2 (2.2:1), so the field edge meets WCAG 1.4.11 (3:1) on paper.
 const control =
-  "block w-full min-h-12 border-0 border-b border-graphite-600 bg-paper-2 px-3 py-2.5 pb-[calc(0.625rem+1px)] text-body text-graphite-900 transition-[border-color] duration-200 focus:border-b-2 focus:border-ink focus:pb-2.5 aria-invalid:border-b-2 aria-invalid:border-error aria-invalid:pb-2.5 aria-invalid:focus:border-error";
+  "block w-full min-h-12 rounded-btn border-[1.5px] border-ink-3 bg-card px-4 py-2.5 text-body text-ink transition-[border-color] duration-200 placeholder:text-ink-3 focus:border-ink aria-invalid:border-warn aria-invalid:focus:border-warn";
 
-/** Label above, bottom-rule control on paper-2, message below linked by aria-describedby (docs/04). */
+/** Label above, bordered card-coloured control, message below linked by aria-describedby (docs/04). */
 export function TextField(props: InputProps | AreaProps) {
   const {
     id,
@@ -49,7 +51,7 @@ export function TextField(props: InputProps | AreaProps) {
     <div className={className}>
       <label
         htmlFor={id}
-        className="mb-2 block text-small font-medium text-graphite-900"
+        className="mb-2 block text-small font-medium text-ink"
       >
         {label}
       </label>
@@ -75,7 +77,7 @@ export function TextField(props: InputProps | AreaProps) {
         <p
           id={msgId}
           aria-live="polite"
-          className={`mt-2 text-small ${error || alert ? "text-error" : "text-graphite-600"}`}
+          className={`mt-2 text-small ${error || alert ? "text-warn" : "text-ink-3"}`}
         >
           {message}
         </p>

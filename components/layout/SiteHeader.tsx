@@ -16,7 +16,7 @@ export function SiteHeader({ active }: { active?: string }) {
   ));
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-hairline bg-paper">
+      <header className="sticky top-0 z-20 border-b border-rule bg-paper">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-8 px-6 md:h-[72px] md:px-12 lg:px-16">
           <Wordmark />
           <nav

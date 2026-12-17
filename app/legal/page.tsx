@@ -29,10 +29,10 @@ export default function Legal() {
         className="mx-auto max-w-[1200px] px-6 pt-16 md:px-12 md:pt-24 lg:px-16"
       >
         <Eyebrow>Legal</Eyebrow>
-        <h1 className="mt-6 text-h1 text-graphite-900">Legal &amp; privacy</h1>
+        <h1 className="mt-6 text-h1 text-ink">Legal &amp; privacy</h1>
         <p
           data-legal-text
-          className="mt-6 max-w-[40em] text-[17px] leading-[1.55] text-graphite-600"
+          className="mt-6 max-w-[40em] text-[17px] leading-[1.55] text-ink-3"
         >
           {lastUpdated.text}
         </p>
@@ -42,10 +42,7 @@ export default function Legal() {
             data-spy
             className="md:sticky md:top-28 md:self-start"
           >
-            <p
-              id="on-this-page"
-              className="text-eyebrow text-graphite-600 uppercase"
-            >
+            <p id="on-this-page" className="font-caps text-eyebrow text-ink-3">
               On this page
             </p>
             <ul className="mt-3">

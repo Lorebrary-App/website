@@ -13,6 +13,9 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Art file names are not hashed (pnpm assets overwrites them), so cache for a week only.
+# Art and app screenshot file names are not hashed, so cache for a week only.
 /art/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/screens/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400

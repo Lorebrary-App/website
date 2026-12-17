@@ -16,17 +16,17 @@ function withEmailLinks(text: string): ReactNode[] {
   );
 }
 
-/** Legal typography (docs/04): H2 Cormorant 40px with a hairline above, H3 21px Crimson 500, body 18px/1.65. */
+/** Legal typography (docs/04): H2 IM Fell English 40px with a rule above, H3 IM Fell English 21px, body 18px/1.65. */
 export function Prose({ blocks }: { blocks: Block[] }) {
   return (
-    <div className="text-[1.125rem] leading-[1.65] text-graphite-700">
+    <div className="text-[1.125rem] leading-[1.65] text-ink-2">
       {blocks.map((b, i) => {
         if (b.type === "h2")
           return (
             <h2
               key={i}
               id={b.id}
-              className="mt-16 scroll-mt-8 border-t border-hairline pt-10 text-[2.5rem] leading-[1.05] text-graphite-900 first:mt-0"
+              className="mt-16 scroll-mt-8 border-t border-rule pt-10 text-[2.5rem] leading-[1.05] text-ink first:mt-0"
             >
               {b.text}
             </h2>
@@ -35,7 +35,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
           return (
             <h3
               key={i}
-              className="mt-10 text-[1.3125rem] leading-[1.3] text-graphite-900"
+              className="mt-10 text-[1.3125rem] leading-[1.3] text-ink"
             >
               {b.text}
             </h3>

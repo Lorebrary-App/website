@@ -7,7 +7,7 @@ export function Rule({ className = "" }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
       data-reveal="draw"
-      className={`block h-1.5 w-full text-graphite-300 ${className}`}
+      className={`block h-1.5 w-full text-rule-2 ${className}`}
     >
       <path
         d="M0 3.4C120 2.2 240 4.3 380 3.1S640 2.4 780 3.6 930 2.8 1000 3.2"

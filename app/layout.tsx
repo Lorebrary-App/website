@@ -1,21 +1,42 @@
-import { Cormorant_Garamond, Crimson_Pro } from "next/font/google";
+import {
+  Caveat,
+  EB_Garamond,
+  IM_Fell_English,
+  IM_Fell_English_SC,
+} from "next/font/google";
 import type { Metadata } from "next";
 import { InkReveal } from "@/components/ink/InkReveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
-// Both are variable Google fonts: 3 woff2 files in total (Cormorant normal + italic, Crimson normal).
-const cormorant = Cormorant_Garamond({
+// The app's typefaces (LorebraryMobile Theme.kt LbFonts), all SIL OFL: IM Fell English for
+// display, its SC cut for eyebrows, EB Garamond (variable) for body, Caveat for hand notes.
+const fell = IM_Fell_English({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fell",
+});
+
+const fellSc = IM_Fell_English_SC({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-fell-sc",
+});
+
+const garamond = EB_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-cormorant",
+  variable: "--font-garamond",
 });
 
-const crimson = Crimson_Pro({
+const caveat = Caveat({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-crimson",
+  variable: "--font-caveat",
 });
 
 export const metadata: Metadata = { metadataBase: new URL(site.url) };
@@ -28,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${crimson.variable}`}
+      className={`${fell.variable} ${fellSc.variable} ${garamond.variable} ${caveat.variable}`}
       suppressHydrationWarning // data-js is set by the inline script below before React loads
     >
       <head>

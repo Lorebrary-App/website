@@ -72,11 +72,7 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
     return (
       <div id={id} role="status" className="flex items-center gap-4">
         <InkSplat size={36} />
-        <p
-          ref={done}
-          tabIndex={-1}
-          className="text-lead text-graphite-900 outline-none"
-        >
+        <p ref={done} tabIndex={-1} className="text-lead text-ink outline-none">
           {status === "success" ? copy.success : copy.confirmed}
         </p>
       </div>

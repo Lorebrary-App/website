@@ -12,7 +12,7 @@ export function ArtPlaceholder({ className = "" }: Props) {
       aria-hidden="true"
       focusable="false"
       data-art-placeholder=""
-      className={`block h-full w-full text-graphite-300 ${className}`}
+      className={`block h-full w-full text-rule-2 ${className}`}
     >
       <g
         fill="none"

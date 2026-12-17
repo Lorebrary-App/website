@@ -79,11 +79,11 @@ export function ContactForm() {
         <h2
           ref={thanks}
           tabIndex={-1}
-          className="mt-6 text-h2 text-graphite-900 outline-none"
+          className="mt-6 text-h2 text-ink outline-none"
         >
           {copy.successHeading}
         </h2>
-        <p className="mt-4 text-lead text-graphite-700">{copy.success}</p>
+        <p className="mt-4 text-lead text-ink-2">{copy.success}</p>
         <button
           type="button"
           onClick={() => {
@@ -100,7 +100,7 @@ export function ContactForm() {
 
   return (
     <div>
-      <h2 className="text-h2 text-graphite-900">{copy.heading}</h2>
+      <h2 className="text-h2 text-ink">{copy.heading}</h2>
       <form
         ref={form}
         noValidate
@@ -115,7 +115,7 @@ export function ContactForm() {
           label={
             <>
               {copy.name}{" "}
-              <span className="font-normal text-graphite-600">
+              <span className="font-normal text-ink-3">
                 ({copy.nameHint.toLowerCase()})
               </span>
             </>
@@ -146,7 +146,7 @@ export function ContactForm() {
           <InkButton type="submit" disabled={submitting}>
             {submitting ? copy.submitting : copy.button}
           </InkButton>
-          <p className="text-small text-graphite-600">
+          <p className="text-small text-ink-3">
             {copy.notePrefix}{" "}
             <Link href="/legal#privacy" className="link">
               {copy.noteLink}
@@ -154,7 +154,7 @@ export function ContactForm() {
           </p>
         </div>
         {serverError && (
-          <p role="alert" className="text-small text-error">
+          <p role="alert" className="text-small text-warn">
             {copy.serverError}
           </p>
         )}

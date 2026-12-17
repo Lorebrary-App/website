@@ -18,16 +18,11 @@ export function Section({ id, eyebrow, title, lead, children }: Props) {
       <div className="py-24 md:py-32">
         <div data-reveal="fade">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2
-            id={`${id}-title`}
-            className="mt-5 max-w-[16em] text-h2 text-graphite-900"
-          >
+          <h2 id={`${id}-title`} className="mt-5 max-w-[16em] text-h2 text-ink">
             {title}
           </h2>
           {lead && (
-            <p className="mt-5 max-w-[34em] text-lead text-graphite-700">
-              {lead}
-            </p>
+            <p className="mt-5 max-w-[34em] text-lead text-ink-2">{lead}</p>
           )}
         </div>
         {children}

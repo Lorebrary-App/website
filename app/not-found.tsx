@@ -23,10 +23,10 @@ export default function NotFound() {
         className="mx-auto max-w-[1200px] px-6 pt-20 md:px-12 md:pt-32 lg:px-16"
       >
         <InkSplat size={64} reveal />
-        <h1 className="mt-8 max-w-[14em] text-h1 text-graphite-900">
+        <h1 className="mt-8 max-w-[14em] text-h1 text-ink">
           This page was never written.
         </h1>
-        <p className="mt-6 text-lead text-graphite-700">
+        <p className="mt-6 text-lead text-ink-2">
           Maybe it’s still an idea. Try one of these instead:
         </p>
         <ul className="mt-6">

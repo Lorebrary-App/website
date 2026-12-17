@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
+import { Art } from "@/components/ink/Art";
 import { InklingsPath } from "@/components/ink/InklingsPath";
 import { InkSplat } from "@/components/ink/InkSplat";
 import { Rule } from "@/components/ink/Rule";
-import { StageMark } from "@/components/ink/StageMark";
 import { ActiveSection } from "@/components/layout/ActiveSection";
 import { Section } from "@/components/layout/Section";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -17,13 +17,16 @@ import {
   genres,
   hero,
   howItWorks,
+  inside,
+  screens,
+  type ScreenId,
   why,
 } from "@/content/home";
 import { site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 
 const description =
-  "A reading app for iPhone, in development. Your reading grows a hand-drawn library-city. Join the waitlist.";
+  "A reading app for iPhone and Android, in development. Your reading grows a hand-drawn library-city. Join the waitlist.";
 
 export const metadata = buildMetadata({
   title: "Lorebrary — Every word you read builds a world",
@@ -68,23 +71,31 @@ export default function Home() {
         <div className="relative">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-[14px] hidden border border-hairline md:block"
+            className="pointer-events-none absolute inset-[14px] hidden border border-rule md:block"
           />
           <div
             className={`${container} grid items-center gap-x-16 gap-y-14 pt-16 pb-20 md:pt-20 md:pb-24 lg:grid-cols-[5fr_6fr] lg:pt-24 lg:pb-28`}
           >
             <div>
-              <p className="text-eyebrow text-graphite-600 uppercase">
+              <Art
+                src="/art/crest-96.webp"
+                width={96}
+                height={95}
+                alt=""
+                loading="eager"
+                className="mb-5 hidden size-20 md:block"
+              />
+              <p className="font-caps text-eyebrow text-ink-3">
                 {hero.eyebrow}
               </p>
-              <h1 className="mt-6 font-display text-[clamp(46px,6vw,112px)] leading-[0.96] tracking-[-0.045em] text-graphite-900">
+              <h1 className="mt-6 font-display text-[clamp(46px,6vw,112px)] leading-[0.96] tracking-display text-ink">
                 Every word
                 <br />
                 you read
                 <br />
-                <em className="text-graphite-700">builds a world.</em>
+                <em className="text-ink-2">builds a world.</em>
               </h1>
-              <p className="mt-6 max-w-[22em] text-[clamp(18px,1.3vw,22px)] leading-[1.5] text-graphite-700">
+              <p className="mt-6 max-w-[22em] text-[clamp(18px,1.3vw,22px)] leading-[1.5] text-ink-2">
                 {hero.lead}
               </p>
               <div className="mt-8">
@@ -97,12 +108,11 @@ export default function Home() {
                 {hero.secondary}
               </a>
             </div>
-            <figure className="mx-auto w-full max-w-[34rem] lg:max-w-none">
-              <InklingsPath label={hero.diagramLabel} />
-              <figcaption className="mt-4 text-center text-small text-graphite-600 italic">
-                {hero.caption}
-              </figcaption>
-            </figure>
+            {/* Two app screens, the second tucked behind and to the right */}
+            <div className="relative mx-auto grid w-full max-w-[30rem] grid-cols-[1fr_0.82fr] items-start lg:max-w-none">
+              <Shot id={hero.shots[0]} eager className="relative z-10" />
+              <Shot id={hero.shots[1]} className="mt-[18%] -ml-[30%]" />
+            </div>
           </div>
         </div>
 
@@ -111,7 +121,7 @@ export default function Home() {
             <div className="mt-10 grid items-end gap-12 lg:grid-cols-[3fr_2fr] lg:gap-20">
               <div
                 data-reveal="fade"
-                className="max-w-[34em] space-y-6 text-lead text-graphite-700"
+                className="max-w-[34em] space-y-6 text-lead text-ink-2"
               >
                 {why.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
@@ -119,7 +129,7 @@ export default function Home() {
               </div>
               <p
                 data-reveal="fade"
-                className="max-w-[16em] border-l-2 border-ink pl-6 font-display text-[clamp(30px,3vw,46px)] leading-[1.1] tracking-[-0.02em] text-graphite-900 italic"
+                className="max-w-[16em] border-l-2 border-ink pl-6 font-display text-[clamp(30px,3vw,46px)] leading-[1.1] tracking-display text-ink italic"
               >
                 {why.pull}
               </p>
@@ -131,16 +141,57 @@ export default function Home() {
             eyebrow={features.eyebrow}
             title={features.title}
           >
-            <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-              {features.items.map((f, i) => (
+            <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {features.items.map((f) => (
                 <li
                   key={f.title}
                   data-reveal="fade"
-                  className="border-t border-hairline pt-6"
+                  className="flex gap-4 card p-5 sm:block sm:p-6"
                 >
-                  <InkSplat size={30} rotate={(i * 47) % 360} reveal />
-                  <h3 className="mt-4 text-h3 text-graphite-900">{f.title}</h3>
-                  <p className="mt-2 text-body text-graphite-700">{f.text}</p>
+                  <Art
+                    src={
+                      f.icon === "crest"
+                        ? "/art/crest-96.webp"
+                        : `/art/icons/${f.icon}.webp`
+                    }
+                    width={128}
+                    height={128}
+                    alt=""
+                    className="size-12 shrink-0 sm:size-14"
+                  />
+                  <div>
+                    <h3 className="text-h3 text-ink sm:mt-4">{f.title}</h3>
+                    <p className="mt-2 text-body text-ink-2">{f.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section
+            id="inside"
+            eyebrow={inside.eyebrow}
+            title={inside.title}
+            lead={inside.lead}
+          >
+            {/* Scroll-snap strip on small screens, a row on large ones. Focusable so keyboard users can scroll it. */}
+            <ul
+              tabIndex={0}
+              aria-label="App screens"
+              className="-mx-6 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:-mx-12 md:px-12 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0"
+            >
+              {inside.shots.map((id) => (
+                <li
+                  key={id}
+                  data-reveal="fade"
+                  className="w-[62vw] max-w-[15rem] shrink-0 snap-center lg:w-auto lg:max-w-none"
+                >
+                  <figure>
+                    <Shot id={id} />
+                    <figcaption className="mt-3 text-center font-caps text-eyebrow text-ink-3">
+                      {screens[id].caption}
+                    </figcaption>
+                  </figure>
                 </li>
               ))}
             </ul>
@@ -168,11 +219,17 @@ export default function Home() {
                     </span>
                     {i < all.length - 1 && <InkTrail />}
                   </div>
-                  <h3 className="mt-5 text-h3 text-graphite-900">{s.title}</h3>
-                  <p className="mt-2 text-body text-graphite-700">{s.text}</p>
+                  <h3 className="mt-5 text-h3 text-ink">{s.title}</h3>
+                  <p className="mt-2 text-body text-ink-2">{s.text}</p>
                 </li>
               ))}
             </ol>
+            <figure className="mx-auto mt-16 max-w-[40rem] card p-6 md:p-10">
+              <InklingsPath label={howItWorks.diagramLabel} />
+              <figcaption className="mt-4 text-center text-small text-ink-3 italic">
+                {howItWorks.caption}
+              </figcaption>
+            </figure>
           </Section>
 
           <Section
@@ -183,23 +240,25 @@ export default function Home() {
           >
             <ul
               data-reveal="fade"
-              className="mt-14 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4"
+              className="mt-14 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"
             >
-              {genres.list.map((g, i) => (
+              {genres.list.map((g) => (
                 <li
                   key={g.name}
-                  className="flex items-center gap-3 text-body text-graphite-900"
+                  className={`flex min-h-16 items-center gap-2 rounded-tag border border-rule bg-card px-2 py-2 text-small leading-snug sm:gap-3 sm:px-3 sm:text-body ${g.ink}`}
                 >
-                  <InkSplat
-                    size={28}
-                    rotate={(i * 61) % 360}
-                    className={g.ink}
+                  <Art
+                    src={`/art/genres/${g.slug}.webp`}
+                    width={128}
+                    height={128}
+                    alt=""
+                    className="size-9 shrink-0 sm:size-11"
                   />
                   {g.name}
                 </li>
               ))}
             </ul>
-            <h3 className="mt-20 text-eyebrow text-graphite-600 uppercase">
+            <h3 className="mt-20 font-caps text-eyebrow text-ink-3">
               {genres.stagesLabel}
             </h3>
             <ol className="mt-6 grid gap-6 sm:grid-cols-5 sm:items-end">
@@ -208,14 +267,20 @@ export default function Home() {
                   key={stage}
                   className="flex items-center gap-5 sm:flex-col sm:items-start sm:gap-4"
                 >
-                  <span className="flex w-16 shrink-0 justify-center sm:w-auto sm:justify-start">
-                    <StageMark step={i + 1} of={genres.stages.length} />
+                  <span className="flex w-24 shrink-0 justify-center sm:h-40 sm:w-full sm:items-end">
+                    <Art
+                      src={`/art/stages/stage-${i + 1}.webp`}
+                      width={stageSizes[i][0]}
+                      height={stageSizes[i][1]}
+                      alt={`${genres.stagesAlt} ${i + 1}`}
+                      className="h-24 w-auto object-contain sm:h-full"
+                    />
                   </span>
                   <span>
-                    <span className="block text-small text-graphite-600">
-                      {i + 1}
+                    <span className="block font-display text-small text-sepia">
+                      {["I", "II", "III", "IV", "V"][i]}
                     </span>
-                    <span className="font-display text-[1.75rem] leading-tight text-graphite-900">
+                    <span className="font-display text-[1.75rem] leading-tight text-ink">
                       {stage}
                     </span>
                   </span>
@@ -225,17 +290,17 @@ export default function Home() {
           </Section>
 
           <Section id="for" eyebrow={audience.eyebrow} title={audience.title}>
-            <ul className="mt-14 grid gap-12 md:grid-cols-3">
+            <ul className="mt-14 grid gap-5 md:grid-cols-3">
               {audience.groups.map((g, i) => (
-                <li key={g.title} data-reveal="fade">
+                <li key={g.title} data-reveal="fade" className="card p-6">
                   <InkSplat
                     size={34}
                     rotate={i * 95}
                     reveal
                     className={g.ink}
                   />
-                  <h3 className="mt-4 text-h3 text-graphite-900">{g.title}</h3>
-                  <p className="mt-2 text-body text-graphite-700">{g.text}</p>
+                  <h3 className="mt-4 text-h3 text-ink">{g.title}</h3>
+                  <p className="mt-2 text-body text-ink-2">{g.text}</p>
                 </li>
               ))}
             </ul>
@@ -244,18 +309,15 @@ export default function Home() {
           <Section id="faq" eyebrow={faq.eyebrow} title={faq.title}>
             <div
               data-reveal="fade"
-              className="mt-12 max-w-[52rem] border-t border-hairline"
+              className="mt-12 max-w-[52rem] border-t border-rule"
             >
               {faq.items.map((item) => (
-                <details
-                  key={item.q}
-                  className="group border-b border-hairline"
-                >
-                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-h3 text-graphite-900 [&::-webkit-details-marker]:hidden">
+                <details key={item.q} className="group border-b border-rule">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-h3 text-ink [&::-webkit-details-marker]:hidden">
                     {item.q}
                     <PlusIcon />
                   </summary>
-                  <p className="faq-answer max-w-[38em] pb-7 text-body text-graphite-700">
+                  <p className="faq-answer max-w-[38em] pb-7 text-body text-ink-2">
                     {item.a}
                     {item.link && (
                       <>
@@ -276,16 +338,22 @@ export default function Home() {
             <div className="pt-24 pb-4 md:pt-32">
               <div
                 data-reveal="fade"
-                className="border border-hairline px-6 py-16 text-center md:px-16 md:py-20"
+                className="card px-6 py-16 text-center md:px-16 md:py-20"
               >
-                <InkSplat size={48} reveal className="mx-auto text-ink" />
+                <Art
+                  src="/art/crest-560.webp"
+                  width={560}
+                  height={556}
+                  alt=""
+                  className="mx-auto w-32 md:w-40"
+                />
                 <h2
                   id="closing-title"
-                  className="mx-auto mt-6 max-w-[14em] text-h2 text-graphite-900"
+                  className="mx-auto mt-6 max-w-[14em] text-h2 text-ink"
                 >
                   {closing.title}
                 </h2>
-                <p className="mx-auto mt-5 max-w-[30em] text-lead text-graphite-700">
+                <p className="mx-auto mt-5 max-w-[30em] text-lead text-ink-2">
                   {closing.text}
                 </p>
                 <div className="mx-auto mt-10 max-w-[28rem] text-left">
@@ -298,6 +366,38 @@ export default function Home() {
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+// Intrinsic sizes of public/art/stages/stage-<n>.webp (the app's Horror building, stages I to V).
+const stageSizes = [
+  [201, 360],
+  [263, 360],
+  [303, 360],
+  [360, 339],
+  [360, 345],
+] as const;
+
+/** An app screenshot in a thin ink frame with the phone's rounded corners. */
+function Shot({
+  id,
+  eager = false,
+  className = "",
+}: {
+  id: ScreenId;
+  eager?: boolean;
+  className?: string;
+}) {
+  return (
+    <Art
+      src={`/screens/${id}.webp`}
+      width={540}
+      height={1175}
+      alt={screens[id].alt}
+      loading={eager ? "eager" : undefined}
+      fetchPriority={eager ? "high" : undefined}
+      className={`block h-auto w-full rounded-[1.75rem] border-[1.5px] border-ink bg-card ${className}`}
+    />
   );
 }
 
@@ -328,7 +428,7 @@ function PlusIcon() {
       height="24"
       aria-hidden="true"
       focusable="false"
-      className="shrink-0 text-graphite-700 transition-transform duration-200 ease-ink group-open:rotate-45"
+      className="shrink-0 text-ink-2 transition-transform duration-200 ease-ink group-open:rotate-45"
     >
       <path
         d="M12.2 3.6c-.3 5.5.2 11.3-.3 16.9M3.7 12.3c5.6-.4 11.1.3 16.7-.2"

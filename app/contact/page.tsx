@@ -26,17 +26,17 @@ export default function Contact() {
       >
         <div className="md:sticky md:top-28 md:self-start">
           <Eyebrow>Contact</Eyebrow>
-          <h1 className="mt-6 font-display text-[clamp(52px,5.6vw,92px)] leading-[0.96] tracking-[-0.045em] text-graphite-900">
+          <h1 className="mt-6 font-display text-[clamp(52px,5.6vw,92px)] leading-[0.96] tracking-display text-ink">
             Say hello.
           </h1>
-          <p className="mt-6 max-w-[20em] text-lead text-graphite-700">
+          <p className="mt-6 max-w-[20em] text-lead text-ink-2">
             Questions, press, or just want to talk books? We read everything,
             and we write back.
           </p>
-          <p className="mt-12 max-w-[20em] border-t border-hairline pt-6 font-display text-[26px] text-graphite-700 italic">
+          <p className="mt-12 max-w-[20em] border-t border-rule pt-6 font-hand text-[1.75rem] font-medium text-sepia">
             The Lorebrary team
           </p>
-          <p className="mt-8 text-small text-graphite-600">
+          <p className="mt-8 text-small text-ink-3">
             {contactCopy.faqPrefix}{" "}
             <Link href="/#faq" className="link">
               {contactCopy.faqLink}
