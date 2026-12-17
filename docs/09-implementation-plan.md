@@ -12,7 +12,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 
 ## Phase 1 — Foundations
 - [x] 1.1 Tokens in `app/globals.css`, fonts via `next/font`, base type, focus ring.
-- [ ] 1.2 `content/site.ts` (incl. `operatorEmail`), `content/legal.md` copied verbatim from `docs/pages/legal.md`.
+- [x] 1.2 `content/site.ts` (incl. `operatorEmail`), `content/legal.md` copied verbatim from `docs/pages/legal.md`.
 - [ ] 1.3 `lib/seo.ts`, `sitemap.ts`, `robots.ts`, OG image.
 - [ ] 1.4 Art export pipeline; frontispiece variants.
 
