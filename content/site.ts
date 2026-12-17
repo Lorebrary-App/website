@@ -13,7 +13,16 @@ export const site = {
     waitlist: process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT ?? "",
     contact: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "",
   },
-  nav: [
+  /** Header: Home's sections plus Contact (docs/03). */
+  headerNav: [
+    { href: "/#how-it-works", label: "How it works" },
+    { href: "/#genres", label: "Genres" },
+    { href: "/#faq", label: "FAQ" },
+    { href: "/contact", label: "Contact" },
+  ],
+  /** Footer and 404 links. */
+  pages: [
+    { href: "/", label: "Home" },
     { href: "/contact", label: "Contact" },
     { href: "/legal", label: "Legal & privacy" },
   ],

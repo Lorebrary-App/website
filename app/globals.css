@@ -70,6 +70,7 @@
 
 @layer base {
   html {
+    scroll-behavior: smooth; /* reset to auto under prefers-reduced-motion below */
     background-color: var(--color-paper);
     color: var(--color-graphite-900);
     font-family: var(--font-body);

@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
   description: "This page was never written.",
 }); // Next.js adds <meta name="robots" content="noindex"> to the 404 itself.
 
-const links = [{ href: "/", label: "Home" }, ...site.nav];
+const links = site.pages;
 
 export default function NotFound() {
   return (
