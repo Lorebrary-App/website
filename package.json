@@ -15,7 +15,8 @@
     "lhci": "pnpm build && lhci autorun",
     "check:copy": "node scripts/check.mjs copy",
     "check:todo": "node scripts/check.mjs todo",
-    "assets": "node scripts/export-art.mjs"
+    "assets": "node scripts/export-art.mjs",
+    "og": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "next": "16.5.2",
