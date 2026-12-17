@@ -71,6 +71,48 @@ test.describe("home", () => {
     ).toBeHidden();
   });
 
+  test("hero shows the Inklings diagram as a labelled image", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(
+      page.getByRole("img", { name: /Inklings talent path/ }),
+    ).toBeVisible();
+  });
+
+  test("header button focuses the hero email field", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName === "webkit",
+      "WebKit does not move focus on fragment navigation the same way",
+    );
+    await page.goto("/");
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Join the waitlist" })
+      .click();
+    await expect(page).toHaveURL(/#waitlist$/);
+    await expect(
+      page.locator("#waitlist").getByLabel("Join the waitlist"),
+    ).toBeFocused();
+  });
+
+  test("the header stays in view and marks the section being read", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.locator("#genres-title").scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 200);
+    await expect(page.getByRole("banner")).toBeInViewport();
+    await expect(
+      page
+        .getByRole("navigation", { name: "Main" })
+        .getByRole("link", { name: "Genres" }),
+    ).toHaveAttribute("aria-current", "location");
+  });
+
   test("has Organization and WebSite JSON-LD", async ({ page }) => {
     await page.goto("/");
     const json = JSON.parse(
@@ -113,6 +155,15 @@ test.describe("legal", () => {
       await page.locator("[data-legal-text]").allInnerTexts()
     ).join(" ");
     expect(words(rendered)).toBe(words(verbatim));
+  });
+
+  test("On this page marks the section being read", async ({ page }) => {
+    await page.goto("/legal#cookies");
+    await expect(
+      page
+        .getByRole("navigation", { name: "On this page" })
+        .getByRole("link", { name: "Cookies" }),
+    ).toHaveAttribute("aria-current", "location");
   });
 
   test("has the section anchors and an On this page list", async ({ page }) => {
