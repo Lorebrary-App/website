@@ -31,7 +31,7 @@ Columns stack: text + form first, art below. Page may scroll on phones (acceptab
 - POST `/api/waitlist` (contract in `02-tech-stack.md`).
 
 ## Acceptance
-- [ ] No vertical scroll at 1440×900, 1280×720, 1024×768, 820×1180.
-- [ ] H1 + email field + button visible without scroll at 390×844.
+- [x] No vertical scroll at 1440×900, 1280×720, 1024×768, 820×1180.
+- [x] H1 + email field + button visible without scroll at 390×844.
 - [ ] LCP < 2.0s mobile; frontispiece is `priority`.
-- [ ] Keyboard: Tab order wordmark → email → button → Contact → Legal; visible focus.
+- [x] Keyboard: Tab order wordmark → email → button → Contact → Legal; visible focus.

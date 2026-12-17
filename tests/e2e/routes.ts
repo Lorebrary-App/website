@@ -1,6 +1,6 @@
 /** Every built route. Extend as pages land (docs/03). */
-export const routes = ["/"];
+export const routes = ["/", "/contact"];
 
-/** Where each form lives. Both sit on the temporary component sheet until Phase 3. */
+/** Where each form lives. */
 export const waitlistRoute = "/";
-export const contactRoute = "/";
+export const contactRoute = "/contact";

@@ -22,7 +22,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 2.3 `lib/validate.ts` + tests; `TextField`, `WaitlistForm`, `ContactForm` (mock API in dev).
 
 ## Phase 3 — Pages
-- [ ] 3.1 Home — one screen, no scroll (check all listed viewports).
+- [x] 3.1 Home — one screen, no scroll (check all listed viewports).
 - [ ] 3.2 Contact.
 - [ ] 3.3 Legal & privacy — verbatim text, anchors, operator email from one constant.
 - [ ] 3.4 404.
