@@ -71,6 +71,7 @@
 @layer base {
   html {
     scroll-behavior: smooth; /* reset to auto under prefers-reduced-motion below */
+    scroll-padding-top: 5.5rem; /* anchors and focused fields clear the sticky header */
     background-color: var(--color-paper);
     color: var(--color-graphite-900);
     font-family: var(--font-body);
@@ -139,7 +140,7 @@
     text-decoration-color: var(--color-ink);
   }
 
-  &[aria-current="page"] {
+  &[aria-current] {
     text-decoration-color: var(--color-ink);
     text-decoration-thickness: 2px;
   }

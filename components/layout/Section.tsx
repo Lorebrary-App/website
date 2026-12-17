@@ -15,7 +15,7 @@ export function Section({ id, eyebrow, title, lead, children }: Props) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-6 border-t border-hairline py-20 md:py-28"
+      className="border-t border-hairline py-20 md:py-28"
     >
       <Eyebrow>{eyebrow}</Eyebrow>
       <h2

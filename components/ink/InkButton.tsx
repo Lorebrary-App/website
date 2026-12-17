@@ -31,7 +31,7 @@ function Label({ children }: { children: ReactNode }) {
   return <span className="relative">{children}</span>;
 }
 
-type LinkProps = { href: string; size?: Size } & Omit<
+type LinkProps = { href: string; size?: Size; plain?: boolean } & Omit<
   ComponentProps<typeof Link>,
   "href"
 >;
@@ -42,8 +42,16 @@ export function InkButton(props: LinkProps | ButtonProps) {
   const { size = "md", className = "", children, ...rest } = props;
   const cls = `${base} ${sizes[size]} ${className}`;
   if (rest.href !== undefined) {
+    const { plain, ...link } = rest as LinkProps;
+    if (plain)
+      return (
+        <a href={link.href} className={cls}>
+          <Ink />
+          <Label>{children}</Label>
+        </a>
+      );
     return (
-      <Link {...(rest as LinkProps)} className={cls}>
+      <Link {...link} className={cls}>
         <Ink />
         <Label>{children}</Label>
       </Link>

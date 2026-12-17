@@ -34,8 +34,14 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
 
   const confirmed = useSyncExternalStore(noSubscribe, isConfirmed, () => false);
 
+  // On load and when the header's "Join the waitlist" (#waitlist) is clicked on this page.
   useEffect(() => {
-    if (window.location.hash === `#${id}`) input.current?.focus();
+    const focusIfTarget = () => {
+      if (window.location.hash === `#${id}`) input.current?.focus();
+    };
+    focusIfTarget();
+    window.addEventListener("hashchange", focusIfTarget);
+    return () => window.removeEventListener("hashchange", focusIfTarget);
   }, [id]);
 
   useEffect(() => {

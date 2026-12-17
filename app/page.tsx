@@ -2,6 +2,7 @@ import Link from "next/link";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { ArtPlaceholder } from "@/components/ink/ArtPlaceholder";
 import { InkSplat } from "@/components/ink/InkSplat";
+import { ActiveSection } from "@/components/layout/ActiveSection";
 import { Section } from "@/components/layout/Section";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -49,6 +50,17 @@ export default function Home() {
       />
       <SkipLink />
       <SiteHeader />
+      <ActiveSection
+        ids={[
+          "why",
+          "features",
+          "how-it-works",
+          "genres",
+          "for",
+          "faq",
+          "join",
+        ]}
+      />
       <main id="main">
         {/* Hero */}
         <div>
@@ -212,6 +224,7 @@ export default function Home() {
           </Section>
 
           <section
+            id="join"
             aria-labelledby="closing-title"
             className="border-t border-hairline py-20 md:py-28"
           >
