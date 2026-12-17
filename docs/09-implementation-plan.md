@@ -5,7 +5,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 ## Phase 0 — Scaffold
 - [x] 0.1 Create Next.js app (latest stable, App Router, TS strict, ESLint, Tailwind v4, pnpm). Verify setup steps against current docs.
 - [x] 0.2 `output: 'export'`; confirm `pnpm build` writes `/out`.
-- [ ] 0.3 Prettier + tailwind plugin; path alias `@/*`.
+- [x] 0.3 Prettier + tailwind plugin; path alias `@/*`.
 - [ ] 0.4 Vitest; Playwright (Chromium + WebKit; 390×844, 820×1180, 1440×900, 1280×720; reduced-motion project) + `@axe-core/playwright`.
 - [ ] 0.5 Lighthouse CI with budgets from doc 06.
 - [ ] 0.6 `check:copy` script (see doc 08).

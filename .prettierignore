@@ -1,0 +1,9 @@
+# spec pack and verbatim content are edited by hand
+docs/
+*.md
+content/legal.md
+pnpm-lock.yaml
+out/
+.next/
+public/
+art-src/
