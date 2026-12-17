@@ -32,6 +32,6 @@
 POST `/api/contact` → Cloudflare Pages Function → sends the message by Brevo transactional email to the operator inbox (`CONTACT_TO` env var), with `Reply-To` = sender. Store nothing else. Contract in `02-tech-stack.md`.
 
 ## Acceptance
-- [ ] Works with keyboard only; errors linked via `aria-describedby`.
+- [x] Works with keyboard only; errors linked via `aria-describedby`.
 - [ ] Honeypot submissions return success silently and send nothing.
-- [ ] No address or personal email visible anywhere in the page HTML.
+- [x] No address or personal email visible anywhere in the page HTML.
