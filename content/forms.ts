@@ -8,6 +8,7 @@ export const waitlistCopy = {
   serverError: "Something went wrong on our side. Try again in a moment.",
   success: "Almost there. Check your inbox to confirm your email.",
   confirmed: "You’re on the list. We’ll write when Lorebrary opens.",
+  notOpen: "Sign-ups open soon. Please check back shortly.",
 };
 
 export const contactCopy = {
@@ -26,4 +27,5 @@ export const contactCopy = {
   successHeading: "Thank you.",
   success: "Your message is on its way. We’ll write back soon.",
   sendAnother: "Send another",
+  notOpen: "The contact form opens soon. Please check back shortly.",
 };

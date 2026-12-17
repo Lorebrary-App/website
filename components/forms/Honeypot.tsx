@@ -1,13 +1,13 @@
 /** Hidden `company` field: off-screen, out of the tab order and hidden from assistive tech. Bots fill it. */
-export function Honeypot() {
+export function Honeypot({ id }: { id: string }) {
   return (
     <div
       aria-hidden="true"
       className="absolute -left-[10000px] h-px w-px overflow-hidden"
     >
-      <label htmlFor="company">Company</label>
+      <label htmlFor={id}>Company</label>
       <input
-        id="company"
+        id={id}
         name="company"
         type="text"
         tabIndex={-1}

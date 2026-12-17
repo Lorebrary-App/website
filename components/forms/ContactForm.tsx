@@ -5,6 +5,7 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { InkButton } from "@/components/ink/InkButton";
 import { InkSplat } from "@/components/ink/InkSplat";
 import { contactCopy as copy } from "@/content/forms";
+import { site } from "@/content/site";
 import { LIMITS, validateContact } from "@/lib/validate";
 import { Honeypot } from "./Honeypot";
 import { postForm } from "./post";
@@ -12,12 +13,13 @@ import { TextField } from "./TextField";
 
 type Errors = { email?: string; message?: string };
 
-/** Contact form (pages/contact.md). POSTs to /api/contact, which e-mails the operator via Brevo. */
+/** Contact form (pages/contact.md). POSTs JSON to site.endpoints.contact; until that is set (D-16) it says it opens soon. */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState(false);
+  const [closed, setClosed] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const thanks = useRef<HTMLHeadingElement>(null);
 
@@ -43,6 +45,7 @@ export function ContactForm() {
       ]),
     );
     setServerError(false);
+    setClosed(false);
     const checked = validateContact(body);
     const next: Errors = checked.ok
       ? {}
@@ -57,8 +60,9 @@ export function ContactForm() {
     setErrors(next);
     if (next.email || next.message) return focusFirstError(next);
 
+    if (!site.endpoints.contact) return setClosed(true);
     setSubmitting(true);
-    const result = await postForm("/api/contact", body);
+    const result = await postForm(site.endpoints.contact, body);
     setSubmitting(false);
     if (result === "ok") return setSent(true);
     if (result === "invalid_email" || result === "empty_message") {
@@ -141,7 +145,7 @@ export function ContactForm() {
           label={copy.message}
           error={errors.message}
         />
-        <Honeypot />
+        <Honeypot id="contact-company" />
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <InkButton type="submit" disabled={submitting}>
             {submitting ? copy.submitting : copy.button}
@@ -156,6 +160,11 @@ export function ContactForm() {
         {serverError && (
           <p role="alert" className="text-small text-error">
             {copy.serverError}
+          </p>
+        )}
+        {closed && (
+          <p role="status" className="text-small text-graphite-700">
+            {copy.notOpen}
           </p>
         )}
       </form>

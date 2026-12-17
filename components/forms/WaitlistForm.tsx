@@ -10,20 +10,25 @@ import {
 import { InkButton } from "@/components/ink/InkButton";
 import { InkSplat } from "@/components/ink/InkSplat";
 import { waitlistCopy as copy } from "@/content/forms";
+import { site } from "@/content/site";
 import { isValidEmail } from "@/lib/validate";
 import { Honeypot } from "./Honeypot";
 import { postForm } from "./post";
 import { TextField } from "./TextField";
 
-type Status = "idle" | "submitting" | "invalid" | "error" | "success";
+type Status =
+  "idle" | "submitting" | "invalid" | "error" | "success" | "closed";
 
-// Static export: the query is only known in the browser. ?confirmed=1 is Brevo's redirect after the confirm link.
+// Static export: the query is only known in the browser. ?confirmed=1 is where the double opt-in link lands.
 const noSubscribe = () => () => {};
 const isConfirmed = () =>
   new URLSearchParams(window.location.search).get("confirmed") === "1";
 
-/** Home waitlist (pages/home.md). POSTs to /api/waitlist; Brevo double opt-in sends the confirm email. */
-export function WaitlistForm() {
+/**
+ * Waitlist sign-up (pages/home.md). POSTs JSON to site.endpoints.waitlist; until that is set
+ * (D-16) a valid submit only says sign-ups open soon. Used twice on Home, so ids derive from `id`.
+ */
+export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const input = useRef<HTMLInputElement>(null);
   const done = useRef<HTMLParagraphElement>(null);
@@ -31,8 +36,8 @@ export function WaitlistForm() {
   const confirmed = useSyncExternalStore(noSubscribe, isConfirmed, () => false);
 
   useEffect(() => {
-    if (window.location.hash === "#waitlist") input.current?.focus();
-  }, []);
+    if (window.location.hash === `#${id}`) input.current?.focus();
+  }, [id]);
 
   useEffect(() => {
     if (status === "invalid") input.current?.focus();
@@ -44,8 +49,9 @@ export function WaitlistForm() {
     const form = new FormData(e.currentTarget);
     const email = String(form.get("email") ?? "");
     if (!isValidEmail(email)) return setStatus("invalid");
+    if (!site.endpoints.waitlist) return setStatus("closed");
     setStatus("submitting");
-    const result = await postForm("/api/waitlist", {
+    const result = await postForm(site.endpoints.waitlist, {
       email,
       company: String(form.get("company") ?? ""),
     });
@@ -60,7 +66,7 @@ export function WaitlistForm() {
 
   if (status === "success" || confirmed) {
     return (
-      <div id="waitlist" role="status" className="flex items-center gap-4">
+      <div id={id} role="status" className="flex items-center gap-4">
         <InkSplat size={36} />
         <p
           ref={done}
@@ -76,14 +82,14 @@ export function WaitlistForm() {
   const submitting = status === "submitting";
   return (
     <form
-      id="waitlist"
+      id={id}
       noValidate
       onSubmit={onSubmit}
       className="relative max-w-[28rem]"
     >
       <TextField
         ref={input}
-        id="waitlist-email"
+        id={`${id}-email`}
         name="email"
         type="email"
         autoComplete="email"
@@ -92,14 +98,14 @@ export function WaitlistForm() {
         label={copy.label}
         error={status === "invalid" ? copy.invalidEmail : undefined}
         alert={status === "error" ? copy.serverError : undefined}
-        hint={copy.note}
+        hint={status === "closed" ? copy.notOpen : copy.note}
         addon={
           <InkButton type="submit" disabled={submitting}>
             {submitting ? copy.submitting : copy.button}
           </InkButton>
         }
       />
-      <Honeypot />
+      <Honeypot id={`${id}-company`} />
     </form>
   );
 }
