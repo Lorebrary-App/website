@@ -4,7 +4,7 @@ import { NavLink } from "./NavLink";
 /** Footer on every page (docs/03). */
 export function SiteFooter() {
   return (
-    <footer className="mx-auto mt-24 max-w-[1200px] px-6 text-small text-graphite-600 md:px-12 lg:px-16">
+    <footer className="mx-auto mt-16 max-w-[1200px] px-6 text-small text-graphite-600 md:px-12 lg:px-16">
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-2 border-t border-hairline py-8">
         <p>
           © {site.copyrightYear} {site.name} · {site.footerLine}

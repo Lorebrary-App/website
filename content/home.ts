@@ -1,0 +1,166 @@
+// Home copy (docs/pages/home.md). Facts only from docs/00-product-brief.md "Core concepts (safe to say)",
+// "Who it's for" and the founder story. No prices, dates, economy numbers, other platforms or the banned words in AGENTS.md.
+
+export const hero = {
+  eyebrow: "A reading app for iPhone · In development",
+  lead: "Lorebrary turns your reading into a hand-drawn library-city. Every genre grows its own building, and every book you finish leaves its mark.",
+  caption: "Every library-city begins with a single book.",
+};
+
+export const why = {
+  eyebrow: "Why Lorebrary",
+  title: "Games made progress visible. Reading can do it too.",
+  paragraphs: [
+    "For two years our founder barely read. Video games took the evenings instead, and not by accident: games are very good at one thing books aren’t. They make progress visible, and they make it feel rewarding.",
+    "Lorebrary borrows the satisfaction of video-game talent trees and gives it to reading. Every word you read becomes something you can watch grow.",
+  ],
+};
+
+export const features = {
+  eyebrow: "What you get",
+  title: "A world that grows with every book.",
+  items: [
+    {
+      title: "Your books",
+      text: "Import your own EPUB and PDF books and read them in Lorebrary’s built-in reader.",
+    },
+    {
+      title: "Knowledge",
+      text: "Reading earns Knowledge, or K. Each genre keeps its own: Horror reading grows Horror K.",
+    },
+    {
+      title: "16 genre buildings",
+      text: "Every genre is a building in your library-city, rising through five architectural stages as you read it.",
+    },
+    {
+      title: "Inklings",
+      text: "Each genre has its own talent path, drawn in ink. Spend that genre’s K to learn talents, including mechanics no other genre has.",
+    },
+    {
+      title: "Permanent choices",
+      text: "Some talents are this or that. Pick one side, and choose carefully.",
+    },
+    {
+      title: "The Grand Library",
+      text: "Your personal library grows as you finish books and keeps your reading statistics.",
+    },
+    {
+      title: "Rested Reading",
+      text: "Take a break and your next session earns bonus K. Time away is rewarded, not punished.",
+    },
+    {
+      title: "Reader titles",
+      text: "Your profile earns a title from how and what you read, like “Night owl ghost hunter”.",
+    },
+  ],
+};
+
+export const howItWorks = {
+  eyebrow: "How it works",
+  title: "From first page to Masterwork.",
+  steps: [
+    {
+      title: "Bring your books",
+      text: "Import the EPUB and PDF books you already own.",
+    },
+    {
+      title: "Read and earn K",
+      text: "Every word you read earns Knowledge in that book’s genre.",
+    },
+    {
+      title: "Watch it rise",
+      text: "The genre’s building grows, stage by stage, from Idea to Masterwork.",
+    },
+    {
+      title: "Learn talents",
+      text: "Spend K on that genre’s Inklings path to learn new talents.",
+    },
+  ],
+};
+
+// Genre names as in the app; ink classes from the reserved genre inks (docs/01).
+export const genres = {
+  eyebrow: "Genres",
+  title: "Sixteen genres, sixteen buildings.",
+  lead: "Each genre is its own building in your library-city. Read it, and watch it grow through five stages.",
+  list: [
+    { name: "Horror", ink: "text-ink-horror" },
+    { name: "History", ink: "text-ink-history" },
+    { name: "Fantasy", ink: "text-ink-fantasy" },
+    { name: "Mythology", ink: "text-ink-mythology" },
+    { name: "Science Fiction", ink: "text-ink-science-fiction" },
+    { name: "Mystery", ink: "text-ink-mystery" },
+    { name: "Romance", ink: "text-ink-romance" },
+    { name: "Thriller & Suspense", ink: "text-ink-thriller-suspense" },
+    {
+      name: "Literary & General Fiction",
+      ink: "text-ink-literary-general-fiction",
+    },
+    { name: "Biography & Memoir", ink: "text-ink-biography-memoir" },
+    { name: "Self-Help & Personal Development", ink: "text-ink-self-help" },
+    { name: "Science & Nature", ink: "text-ink-science-nature" },
+    { name: "Philosophy", ink: "text-ink-philosophy" },
+    { name: "Religion & Spirituality", ink: "text-ink-religion-spirituality" },
+    { name: "Business & Economics", ink: "text-ink-business-economics" },
+    { name: "True Crime", ink: "text-ink-true-crime" },
+  ],
+  stagesLabel: "Every building grows through five stages",
+  stages: ["Idea", "Structure", "Established", "Institution", "Masterwork"],
+};
+
+export const audience = {
+  eyebrow: "Who it’s for",
+  title: "For anyone who wants their reading to show.",
+  groups: [
+    {
+      title: "Readers coming back",
+      text: "You used to read a lot and want the habit back.",
+    },
+    {
+      title: "Gamers",
+      text: "You love progression, collecting and building. Here, the progress comes from books.",
+    },
+    {
+      title: "Readers who already read",
+      text: "You read plenty and want your reading to show. Now it builds something.",
+    },
+  ],
+};
+
+export const faq = {
+  eyebrow: "FAQ",
+  title: "Questions, answered.",
+  items: [
+    {
+      q: "Which devices will Lorebrary run on?",
+      a: "Lorebrary is an app for iPhone. It’s in development and not out yet.",
+    },
+    {
+      q: "Can I read my own books?",
+      a: "Yes. Import your own EPUB and PDF books and read them in the built-in reader.",
+    },
+    {
+      q: "What happens to my books?",
+      a: "Your books stay yours. Lorebrary uses book metadata such as title, author and genre. It never uploads your book text or covers to build its catalogue.",
+    },
+    {
+      q: "What if I take a break?",
+      a: "Breaks are rewarded. With Rested Reading, your next session after a break earns bonus K.",
+    },
+    {
+      q: "When does Lorebrary open?",
+      a: "It’s still being built. Join the waitlist and we’ll write when it opens.",
+    },
+    {
+      q: "How can I get in touch?",
+      a: "Write to us on the contact page. We read everything, and we write back.",
+      link: { href: "/contact", label: "Go to the contact page" },
+    },
+  ],
+};
+
+export const closing = {
+  eyebrow: "Waitlist",
+  title: "Be there when the first building rises.",
+  text: "Join the waitlist and we’ll write when Lorebrary opens.",
+};
