@@ -132,6 +132,7 @@ Rules:
 - No parallax, no scroll-jacking, no auto-playing carousels, no infinite loops longer than one cycle.
 - `prefers-reduced-motion: reduce` → everything appears instantly (opacity only, ≤ 150ms), no drawing, no morph sequence (show final stage + "show stages" control).
 - No animation library in v1. CSS + small hooks. If a sequence truly needs one, propose it in open decisions first.
+- Implemented (D-17): `InkReveal`, `Rule`, `InklingsPath`. The header is sticky (owner 2026-12-17): paper fill + hairline, never a shadow or blur.
 
 ## 8. Components — visual rules
 

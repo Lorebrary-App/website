@@ -45,6 +45,14 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] R6 Playwright smoke + screenshots reviewed.
 - [x] R7 Owner chose Brevo (D-16): restore `functions/api/*`, `lib/api.ts`, Vitest and wrangler; forms post to `/api/*`.
 
+## Phase 7 — UX/UI pass (owner, 2026-12-17, D-17)
+- [x] U1 Sticky header, phone second row, scroll-spy (`ActiveSection`), header button focuses the hero field.
+- [x] U2 `InkReveal` + `Rule`: sections ink in, rules draw; nothing hidden without JS or under reduced motion.
+- [x] U3 Hero `InklingsPath` diagram, closed paper frame, two columns from 1024px, See how it works link.
+- [x] U4 Section polish: open feature grid, splat-numbered steps with ink trails, `StageMark`s, pull line, genre-ink accents, FAQ plus, framed closing.
+- [x] U5 Sticky side columns on Contact and Legal; Legal highlights the current section.
+- [x] U6 Tests (motion, header, scroll-spy) and docs.
+
 ## Phase 5 — Human gates (not agent work)
 - [ ] Brevo account: list, DOI template, verified sender, API key, 2FA on (RELEASE.md section 2)
 - [ ] Cloudflare: 2FA on; Web Analytics site token

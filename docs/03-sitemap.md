@@ -19,7 +19,7 @@ Every page uses the shared components:
 - `SiteHeader`: wordmark → `/`; links How it works (`/#how-it-works`), Genres (`/#genres`), FAQ (`/#faq`), Contact (`/contact`; active = 2px ink underline); ink button "Join the waitlist" → `/#waitlist` (focuses the hero email field).
 - `SiteFooter`: "© 2026 Lorebrary · Reading is the game." + links Home, Contact, Legal & privacy.
 
-Header is not sticky. On phones the links wrap under the wordmark (no menu button).
+The header bar is **sticky** (owner 2026-12-17, D-17): paper fill + hairline, no shadow or blur. On phones the sticky bar holds only the wordmark and the button; the links sit in a second row that scrolls away (no menu button). The link of the Home section being read gets `aria-current="location"` (`ActiveSection`); Legal's "On this page" list does the same.
 
 ## URL rules
 
