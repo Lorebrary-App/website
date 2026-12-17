@@ -50,9 +50,13 @@ export function extractStrings(text, file) {
   return out;
 }
 
+// HTML attribute keywords that look like copy but aren't (loading="lazy").
+const ATTR_KEYWORDS = new Set(["lazy"]);
+
 export function copyIssues(text, file) {
   const issues = [];
   for (const s of extractStrings(text, file)) {
+    if (ATTR_KEYWORDS.has(s)) continue;
     for (const { rule, re } of RULES) {
       const m = s.match(re);
       if (m) issues.push({ file, rule, match: m[0] });
