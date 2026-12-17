@@ -24,7 +24,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 ## Phase 3 — Pages
 - [x] 3.1 Home — one screen, no scroll (check all listed viewports).
 - [x] 3.2 Contact.
-- [ ] 3.3 Legal & privacy — verbatim text, anchors, operator email from one constant.
+- [x] 3.3 Legal & privacy — verbatim text, anchors, operator email from one constant.
 - [ ] 3.4 404.
 
 ## Phase 4 — Backend + hardening

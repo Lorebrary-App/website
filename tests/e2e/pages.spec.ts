@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const isDesktopProject = (name: string) => name.endsWith("-1440");
@@ -112,6 +113,42 @@ test.describe("contact", () => {
     await page.goto("/contact");
     await expect(
       page.getByRole("link", { name: "Contact" }).first(),
+    ).toHaveAttribute("aria-current", "page");
+  });
+});
+
+test.describe("legal", () => {
+  test("renders docs/pages/legal.md word for word", async ({ page }) => {
+    const spec = readFileSync("docs/pages/legal.md", "utf8");
+    const verbatim = spec
+      .slice(spec.indexOf("## Verbatim copy") + "## Verbatim copy".length)
+      .replace(/^#{2,3} /gm, "")
+      .replace(/ \{#[\w-]+\}/g, "");
+    const words = (s: string) => s.replace(/\s+/g, " ").trim();
+    await page.goto("/legal");
+    const rendered = (
+      await page.locator("[data-legal-text]").allInnerTexts()
+    ).join(" ");
+    expect(words(rendered)).toBe(words(verbatim));
+  });
+
+  test("has the section anchors and an On this page list", async ({ page }) => {
+    await page.goto("/legal");
+    for (const [name, id] of [
+      ["Who runs Lorebrary", "operator"],
+      ["Privacy policy", "privacy"],
+      ["Cookies", "cookies"],
+      ["Terms of use", "terms"],
+    ]) {
+      await expect(page.locator(`h2#${id}`)).toHaveText(name);
+      await expect(
+        page
+          .getByRole("navigation", { name: "On this page" })
+          .getByRole("link", { name }),
+      ).toHaveAttribute("href", `#${id}`);
+    }
+    await expect(
+      page.getByRole("link", { name: "Legal & privacy" }).first(),
     ).toHaveAttribute("aria-current", "page");
   });
 });
