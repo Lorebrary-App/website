@@ -1,189 +1,167 @@
 # 01 — Design System
 
-The site should feel like **one sheet of warm paper** on which graphite drawings and ink appear and fade. Not a web app. Not a mobile game. A private sketchbook.
+The website uses **the app's design system** (D-18, owner 2026-12-17): engraved sepia on paper. Source of truth is the app
+repo `Lorebrary/LorebraryMobile`, `shared/src/commonMain/kotlin/lorebrary/mobile/app/core/designsystem/` (`Theme.kt` for
+tokens, `Components.kt` for shapes, `Paper.kt` for the grain) and the prototype export `lorebrary-html/index.html`.
+When the app changes a token, change it here and in `app/globals.css`.
 
-Two materials only:
-- **Graphite** — the world, architecture, structure, body text. Grey, patient, precise.
-- **Ink** — the reader's progress, actions, emphasis. Dark, wet, slightly irregular. (In the app, talent paths are drawn as ink splats — "Inklings".)
+The page is **one fixed sheet of warm paper**; ink appears on it and fades. Engraved art, ink splats for Inklings, a
+literary serif voice.
 
 ## 1. Principles
 
-1. **Paper is fixed; marks change.** Content appears by being *drawn* or *inked onto* the page, and leaves by fading. Avoid sliding panels and bouncing cards.
-2. **Generous blank paper.** White space is a feature. When in doubt, remove.
-3. **Silhouette over colour.** Genres are told apart by architecture first, a muted ink tint second.
-4. **Literary type leads.** Serif everywhere. Handwriting only for tiny annotations.
-5. **Quiet confidence.** No exclamation marks, no badges, no "🔥 Join now".
+1. **Paper is fixed; marks change.** Content appears by being *inked onto* the page and leaves by fading. No sliding panels or bouncing cards.
+2. **Generous blank paper.** White space is a feature.
+3. **The app's own art.** Engraved buildings, talent icons, wax seals, ink splats and real app screens (docs/07).
+4. **Literary type leads.** IM Fell English for display, EB Garamond for reading, Caveat only for hand notes.
+5. **Quiet confidence.** No exclamation marks, no badges, no emoji.
 
 ## 2. Colour tokens
 
-All contrast ratios measured against `paper` (#f7f4eb) and `paper-2` (#f3eee4).
+From the app's `LbColors`. Contrast measured against `paper` and `card` (WCAG 2.x).
 
 ### Neutrals
 
-| Token | Hex | Use | Contrast on paper / paper-2 |
+| Token | Hex | Use | On paper / card |
 |---|---|---|---|
-| `paper` | `#f7f4eb` | Page background (canonical warm ivory) | — |
-| `paper-2` | `#f3eee4` | Alternate section, inputs | — |
-| `paper-3` | `#ebe5d6` | Pressed / selected fill, subtle bands | — |
-| `ink` | `#16171b` | Primary buttons, strongest emphasis, Grand Library ink | 16.3 / 15.5 |
-| `graphite-900` | `#37392f` | Body text, headings | 10.7 / 10.2 |
-| `graphite-700` | `#57564a` | Secondary text | 6.7 / 6.4 |
-| `graphite-600` | `#646451` | Captions, meta — **minimum for small text** | 5.5 / 5.2 |
-| `graphite-500` | `#746e5d` | Large text ≥ 24px only, decorative | 4.6 / 4.4 |
-| `graphite-300` | `#a09b87` | Hairlines, construction lines. **Never text.** | 2.5 / 2.4 |
+| `paper` | `#ece3cf` | Page background (under the grain) | — |
+| `paper-2` | `#e2d6ba` | Pressed / hover fill on secondary buttons | — |
+| `paper-3` | `#d9cba9` | Tracks, subtle bands | — |
+| `card` | `#f4eedf` | Cards, inputs, tags, secondary buttons | — |
+| `ink` | `#24201c` | Headings, body, primary buttons, focus ring | 12.7 / 14.0 |
+| `ink-2` | `#5a554d` | Secondary text | 5.8 / 6.4 |
+| `ink-3` | `#655d50` | Captions, eyebrows, meta, **input borders** | 5.1 / 5.6 |
+| `rule` | `#c8b892` | Card borders, dividers. **Never text.** | decorative |
+| `rule-2` | `#a8976e` | Link underlines, disabled dashed borders. **Never text, never an input edge** (2.2:1) | decorative |
+| `sepia` | `#6e5119` | Stage numerals, hand notes, K accents | 5.8 / 6.4 |
+| `sepia-bg` | `#e6d5a8` | Text selection | — |
+| `gilt` | `#94712c` | Decorative gold only (3.5:1: large text at most) | 3.5 / 3.9 |
+| `warn` | `#6c2a22` | Form errors | 8.3 / 9.1 |
+| `ok` | `#4c6a22` | Success | 4.9 / 5.3 |
+| `on-ink` | `#f4eedf` | Text on `ink` | 14.0 |
 
-Hairline borders use `graphite-300` at ~22% opacity (`#a09b8738`), as on the current teaser.
+### Genre inks
 
-### Genre inks (reserved — not used on the v1 website)
-
-Muted, dark, ink-like. Used for: genre ink splats, the 2px underline of an active genre, genre detail page accent. Never as large flat backgrounds. All pass 4.5:1 on `paper-2`, and `paper` text on them passes 4.5:1, so they work for buttons too.
+From the app's `Genres.kt`. Used for genre names and accents. All ≥ 5.8:1 on paper and card.
 
 | Genre | Token | Hex |
 |---|---|---|
-| Horror | `ink-horror` | `#4a3b45` |
-| History | `ink-history` | `#6b5a44` |
-| Fantasy | `ink-fantasy` | `#4c5a6e` |
-| Mythology | `ink-mythology` | `#7a6440` |
-| Science Fiction | `ink-science-fiction` | `#3f5f66` |
-| Mystery | `ink-mystery` | `#4b4f3a` |
-| Romance | `ink-romance` | `#7d4f52` |
-| Thriller & Suspense | `ink-thriller-suspense` | `#5a3a3a` |
-| Literary & General Fiction | `ink-literary-general-fiction` | `#4f4a5e` |
-| Biography & Memoir | `ink-biography-memoir` | `#6a5848` |
-| Self-Help & Personal Development | `ink-self-help` | `#5c6b4a` |
-| Science & Nature | `ink-science-nature` | `#456650` |
-| Philosophy | `ink-philosophy` | `#5a5f6b` |
-| Religion & Spirituality | `ink-religion-spirituality` | `#6e6440` |
-| Business & Economics | `ink-business-economics` | `#44535e` |
-| True Crime | `ink-true-crime` | `#3d3f45` |
-
-Not needed for v1. Kept for future pages.
+| Horror | `ink-horror` | `#5c1515` |
+| History | `ink-history` | `#73311a` |
+| Fantasy | `ink-fantasy` | `#1d4527` |
+| Mythology | `ink-mythology` | `#6a5216` |
+| Science Fiction | `ink-science-fiction` | `#0e4544` |
+| Mystery | `ink-mystery` | `#26285a` |
+| Romance | `ink-romance` | `#6b1f3d` |
+| Thriller & Suspense | `ink-thriller-suspense` | `#22374a` |
+| Literary & General Fiction | `ink-literary-general-fiction` | `#46352a` |
+| Biography & Memoir | `ink-biography-memoir` | `#5a4a5c` |
+| Self-Help & Personal Development | `ink-self-help` | `#2f5a4c` |
+| Science & Nature | `ink-science-nature` | `#3d4d1a` |
+| Philosophy | `ink-philosophy` | `#173a5e` |
+| Religion & Spirituality | `ink-religion-spirituality` | `#3f2466` |
+| Business & Economics | `ink-business-economics` | `#5e3a1c` |
+| True Crime | `ink-true-crime` | `#2e3338` |
 
 ### Forbidden
 
-Gradients, glow, neon, pure white `#fff`, pure black `#000`, brown "parchment" fills, coloured section backgrounds, drop shadows, blur/glass.
+Gradients, glow, neon, pure white `#fff`, pure black `#000`, coloured section backgrounds, drop shadows, blur/glass.
 
 ## 3. Typography
 
-| Role | Family | Notes |
-|---|---|---|
-| Display (H1–H2, wordmark) | **Cormorant Garamond** 400, 400 italic | Tight tracking `-0.045em` on large sizes |
-| Body, UI, H3–H6 | **Crimson Pro** 400, 500 (600 for buttons only) | Highly readable |
-| Annotation (rare) | {{TODO: handwriting face — see open decisions}} | Max 1–2 uses per page, never essential info |
+All SIL OFL, via `next/font/google` (`display: swap`, latin), self-hosted at build. Same families as the app (`LbFonts`).
 
-Load via `next/font/google`, `display: 'swap'`, latin subset, self-hosted by Next.
+| Role | Family | Tailwind |
+|---|---|---|
+| Display (H1–H3, wordmark, numerals) | **IM Fell English** 400, italic | `font-display` |
+| Eyebrows, captions in caps | **IM Fell English SC** 400, mixed case (no `uppercase`) | `font-caps` |
+| Body, UI, labels, buttons, H4–H6 | **EB Garamond** variable 400–800, italic | `font-body` |
+| Hand notes (sign-offs) | **Caveat** 500, `sepia` | `font-hand` |
 
 ### Scale (fluid, `clamp`)
 
 | Token | Size | Line height | Family |
 |---|---|---|---|
-| `text-display` | `clamp(3.25rem, 2rem + 5vw, 8.5rem)` | 0.96 | Cormorant |
-| `text-h1` | `clamp(2.5rem, 1.8rem + 3vw, 5rem)` | 1.0 | Cormorant |
-| `text-h2` | `clamp(2rem, 1.5rem + 2vw, 3.5rem)` | 1.05 | Cormorant |
-| `text-h3` | `clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)` | 1.2 | Crimson Pro 500 |
-| `text-lead` | `clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem)` | 1.5 | Crimson Pro |
-| `text-body` | `1.1875rem` (19px) | 1.55 | Crimson Pro |
-| `text-small` | `1rem` | 1.5 | Crimson Pro |
-| `text-eyebrow` | `0.8125rem`, uppercase, tracking `0.12em` | 1.4 | Crimson Pro 500 |
+| `text-display` | `clamp(3.25rem, 2rem + 5vw, 8.5rem)` | 0.96 | Fell |
+| `text-h1` | `clamp(2.5rem, 1.8rem + 3vw, 5rem)` | 1.0 | Fell |
+| `text-h2` | `clamp(2rem, 1.5rem + 2vw, 3.5rem)` | 1.05 | Fell |
+| `text-h3` | `clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)` | 1.2 | Fell |
+| `text-lead` | `clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem)` | 1.5 | Garamond |
+| `text-body` | `1.1875rem` (19px) | 1.55 | Garamond |
+| `text-small` | `1rem` | 1.5 | Garamond |
+| `text-eyebrow` | `1rem`, tracking `0.04em` | 1.3 | Fell SC |
+| `text-hand` | `1.375rem` | 1.2 | Caveat |
 
-Body never below 16px. Reading measure: `max-w-[34em]` for prose, `max-w-[18em]` for lead paragraphs next to art.
+Display tracking `-0.01em` (the app's). Body never below 16px. Reading measure `max-w-[34em]`.
 
 ## 4. Spacing and layout
 
-- Base: Tailwind's 4px scale.
-- Section vertical rhythm: `py-24 md:py-32 lg:py-40`.
-- Content max width: `1200px`; art may break out to `1600px`.
-- Page gutters: `px-6 md:px-12 lg:px-16`, plus `env(safe-area-inset-*)`.
-- **Paper frame:** a 1px hairline rectangle inset 14px from the viewport on the hero only (as on the current teaser). Not on every section.
-- Grid: 12 columns desktop, 6 tablet, 4 mobile. Art usually spans 7–8 columns, text 4–5.
-- Breakpoints (Tailwind defaults): `sm 640`, `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`. Test at **390, 820, 1440** minimum.
+- Base: Tailwind's 4px scale. Section rhythm `py-24 md:py-32`. Content max width `1200px`.
+- Gutters: `px-6 md:px-12 lg:px-16`.
+- **Paper frame:** a 1px `rule` rectangle inset 14px around the hero (md and up).
+- Test at **390, 820, 1440** minimum.
 
 ## 5. Texture
 
-- Optional paper grain: one tiny tileable noise PNG (≤ 6 KB) at 3–5% opacity via `background-image` on `body`. If it costs more than 6 KB or causes banding, drop it.
-- Art is multiplied onto the paper (`mix-blend-mode: multiply`) so transparent graphite sits *in* the paper, not on it.
+Paper grain = the app's (prototype `.paper`, app `Paper.kt`): a 320px SVG tile of two `feTurbulence` layers (fibres
+0.012×0.05 at 5%, grain 0.85 at 7%) as a `data:` URI on `html`, over `paper`. No image request; CSP already allows `data:` images.
 
-## 6. Ink language (signature element)
+## 6. Shapes (app `Components.kt`)
 
-Ink splats are the brand's one bold gesture. Build them as a small set of **hand-authored SVG paths** (5–6 variants), never CSS blobs.
+| Token | Radius | Used by |
+|---|---|---|
+| `rounded-tag` | 4px | Genre tags |
+| `rounded-btn-sm` | 10px | Small buttons |
+| `rounded-btn` | 12px | Buttons, inputs |
+| `rounded-card` / `card` utility | 14px | Cards (`card` = `card` fill + 1px `rule` border + 14px radius) |
+| `rounded-pill` | 22px | Chips (not used yet) |
 
-| Element | Look |
-|---|---|
-| Section marker | Small splat (24–40px) beside an eyebrow, genre-tinted when relevant |
-| Ink trail | 2–4 tiny specks leading from one splat to the next (decorative, `aria-hidden`) |
-| Primary button | Ink-filled shape with an irregular, slightly bled edge; paper-coloured text |
-| Active state | Ink "bleeds" a few px wider |
-| Learned vs unlearned (illustrations) | Learned = solid ink; unlearned = faint graphite outline. An ink line only joins two learned splats |
+## 7. Ink language
 
-## 7. Motion
+Ink splats stay the brand's gesture, as in the app's Inklings: section markers beside eyebrows, numbered steps, the
+`InklingsPath` diagram (learned = ink, unlearned = faint outline). The app's raster ink splats and talent icons are used as art (docs/07).
 
-Inspiration: a diary page where ink surfaces and sinks back into the paper. The page never moves; marks do.
+## 8. Motion
+
+App tokens (`LbMotion`): quick 120ms, page 220ms, settle 600ms, draw 1600ms; easing `--ease-ink` = `cubic-bezier(0.2, 0.8, 0.2, 1)`,
+`--ease-pencil` = `cubic-bezier(0.45, 0, 0.2, 1)`.
 
 | Motion | Spec |
 |---|---|
-| **Ink in** (default reveal) | Opacity 0→1 + SVG mask/`clip-path` that grows from an irregular centre. 600–900ms, `cubic-bezier(0.2, 0.7, 0.1, 1)` |
-| **Ink out** | Opacity 1→0 with slight blur 0→1px. 400ms |
-| **Graphite draw** | `stroke-dashoffset` draw on line art / dividers. 900–1400ms |
-| **Stage morph** | Cross-fade between building stages, earlier lines persist (stack images, fade the next stage in) |
-| Hover (buttons/links) | Ink bleed 120ms; link underline redraws left→right 200ms |
+| Ink in (default reveal) | Opacity (and scale for splats) once on entering the viewport, 600–700ms |
+| Rule draw | `stroke-dashoffset` on the hand-drawn rule, 1200ms |
+| Button press | Scale 0.97, 120ms (app LbButton) |
+| Hover | Primary darkens to `ink-2`, secondary fills `paper-2`; links thicken the underline, 200ms |
 
-Rules:
-- Trigger reveals once, on entering the viewport (`IntersectionObserver`), threshold ~0.2.
-- No parallax, no scroll-jacking, no auto-playing carousels, no infinite loops longer than one cycle.
-- `prefers-reduced-motion: reduce` → everything appears instantly (opacity only, ≤ 150ms), no drawing, no morph sequence (show final stage + "show stages" control).
-- No animation library in v1. CSS + small hooks. If a sequence truly needs one, propose it in open decisions first.
-- Implemented (D-17): `InkReveal`, `Rule`, `InklingsPath`. The header is sticky (owner 2026-12-17): paper fill + hairline, never a shadow or blur.
+`prefers-reduced-motion: reduce` → everything appears at once. No parallax, scroll-jacking or auto-playing carousels. No animation library.
 
-## 8. Components — visual rules
+## 9. Components — visual rules
 
 Details and props in `04-components.md`.
 
-- **Buttons:** Primary = ink splat button. Secondary = text with a hand-drawn underline. No pill shapes, no rounded rectangles, no icons inside unless functional.
-- **Links:** `graphite-900`, 1px underline offset 3px; hover redraws underline in `ink`.
-- **Inputs:** Bottom rule only (like writing on a line), `paper-2` fill, 48px tall, label above. Focus = rule thickens to 2px `ink`.
-- **Focus ring:** 2px `ink` outline, 3px offset, on every interactive element. Never remove.
-- **Dividers:** Hand-drawn SVG rule, not `<hr>` default.
-- **Lists of things:** Prefer spatial layout on paper (drawings with captions) over boxes. If a container is unavoidable, use a hairline border, square corners.
-- **Radius:** `0` everywhere. (Exception: none.)
-- **Icons:** ≤ 8 custom inline SVGs (menu, close, arrow-right, external, check, plus). Hand-drawn feel, 1.5px stroke. No icon libraries.
+- **Buttons (app LbButton):** 1.5px `ink` border, 12px radius (10 small), min height 48 (44 small), EB Garamond 600.
+  Primary = `ink` fill, `on-ink` text. Secondary = `card` fill, `ink` text. Disabled = dashed `rule-2` border, `ink-3` text.
+- **Inputs (app LbInput):** `card` fill, 1.5px border, 12px radius, 48px tall, label above. Border is `ink-3` (the app's
+  `rule-2` is too faint for WCAG 1.4.11 on the web); focus = `ink`, invalid = `warn`.
+- **Cards (app LbCard):** `card` utility. Used for features, audience groups, the diagram and the closing waitlist.
+- **Genre tags (app GenreTag):** 4px radius, `rule` border, `card` fill, the genre's talent icon and its name in its genre ink.
+- **Links:** `ink` text, 1px `rule-2` underline offset 3px; hover = 2px `ink` underline.
+- **Focus ring:** 2px `ink` outline, 3px offset, on every interactive element. Never removed.
+- **Dividers:** hand-drawn SVG `Rule`.
+- **Icons:** the few inline hand-drawn SVGs (plus) plus the app's raster talent/feature icons. No icon libraries.
 
-## 9. Imagery
+## 10. Imagery
 
-- Only Lorebrary's own graphite art (buildings, Grand Library, frontispiece) and ink splats.
-- No photos, no phone mockups with glossy frames. If an app screen is shown, show it flat on the paper with a hairline outline.
-- Alt text describes the drawing ("Pencil drawing of a crooked Gothic abbey, the Horror building at its Masterwork stage").
+- Only the app's own art and real app screenshots (D-18). See docs/07 for the files.
+- App screens are shown flat in a thin ink frame with the phone's rounded corners (`Shot` in `app/page.tsx`), never a glossy device mockup.
+- Alt text describes what the screen or drawing shows.
 
-## 10. Voice in UI
+## 11. Voice in UI
 
 See `05-content-and-copy.md`. Buttons are verbs, lower drama: "Notify me", "Join the waitlist", "Send message".
 
-## 11. Tailwind v4 implementation
+## 12. Tailwind v4 implementation
 
-Tokens live in `app/globals.css`:
-
-```css
-@import "tailwindcss";
-
-@theme {
-  --color-paper: #f7f4eb;
-  --color-paper-2: #f3eee4;
-  --color-paper-3: #ebe5d6;
-  --color-ink: #16171b;
-  --color-graphite-900: #37392f;
-  --color-graphite-700: #57564a;
-  --color-graphite-600: #646451;
-  --color-graphite-500: #746e5d;
-  --color-graphite-300: #a09b87;
-
-  --color-ink-horror: #4a3b45;
-  /* …one per genre, see table above… */
-
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-body: var(--font-crimson), Georgia, serif;
-
-  --radius-*: initial; /* no radius tokens */
-  --ease-ink: cubic-bezier(0.2, 0.7, 0.1, 1);
-}
-```
-
-Agents: verify the exact Tailwind v4 `@theme` syntax against the installed version's docs before writing; don't rely on memory.
+Tokens live in the `@theme` block of `app/globals.css` (colours, radii, type scale, easings) and `@theme inline` (font
+variables from `app/layout.tsx`). The default palette, radii and shadows are reset with `--*: initial`, so only the
+tokens above exist. The `card` and `link` utilities are `@utility` blocks in the same file.

@@ -9,7 +9,7 @@
 | Framework | **Next.js**, latest stable, App Router | Requested. Static export keeps hosting simple and fast |
 | Language | **TypeScript**, `strict: true` | Safety for agents and humans |
 | Styling | **Tailwind CSS v4** | Requested. CSS-first tokens in `@theme` |
-| Fonts | `next/font/google` — Cormorant Garamond, Crimson Pro | Self-hosted at build, no layout shift |
+| Fonts | `next/font/google` — IM Fell English, IM Fell English SC, EB Garamond, Caveat (the app's, D-18) | Self-hosted at build, no layout shift |
 | Output | `output: 'export'` → `/out` | Pure static files |
 | Hosting | **Cloudflare Pages** | Current lorebrary.app host |
 | Forms API | Two **Cloudflare Pages Functions**: `functions/api/waitlist.ts`, `functions/api/contact.ts` | Only dynamic pieces |

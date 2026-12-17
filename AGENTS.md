@@ -5,13 +5,13 @@ Canonical instructions for every AI coding agent working in this repo (Claude Co
 
 ## What this repo is
 
-The public marketing website for **Lorebrary** — a gamified reading app for iPhone. Every word you read grows a hand-drawn library-city and unlocks talent paths called **Inklings**.
+The public marketing website for **Lorebrary** — a gamified reading app for iPhone and Android. Every word you read grows a hand-drawn library-city and unlocks talent paths called **Inklings**.
 
 The site is **pre-launch** and reads like a commercial website (owner decision 2026-12-17, D-15): a scrolling landing page (Home: hero + waitlist, why, features, how it works, genres, who it's for, FAQ, closing waitlist), Contact, Legal & privacy, and a 404. Its job: make a reader feel the idea, then join the waitlist. The only backend is two Pages Functions for the forms (D-16).
 
-Visual reference: the Lorebrary website design canvas (link in `docs/03-sitemap.md`). Layout and copy come from the canvas + page specs; behaviour from the specs.
+Visual reference: the app's design system (D-18, `docs/01-design-system.md`) and the page specs. Layout and copy come from the page specs; behaviour from the specs.
 
-This is **not** the app. The app lives in a separate repo (`jsarkanjac/Lorebrary`, Vite + React + Tauri). Never import app code. Copy art assets only (see `docs/07-assets.md`).
+This is **not** the app. The app lives in a separate repo (`Lorebrary/LorebraryMobile`, Kotlin Multiplatform + Compose; a clone may sit next to this folder). Never import app code. Copy design tokens, art and screenshots only (see `docs/01-design-system.md`, `docs/07-assets.md`).
 
 ## Stack (locked)
 
@@ -48,9 +48,9 @@ Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file 
 3. **Knowledge is written as K** after any increase: "+2% K". Talent effect text follows the long tooltip form: "Increases K from Horror reading by 2%."
 4. **No belittling words** about readers ("amateur", "casual reader", "lazy"). Lorebrary flatters the habit, never shames it.
 5. **No invented product facts.** Numbers, mechanics and features come only from `docs/00-product-brief.md`. If you need a fact that isn't there, add it to `docs/10-open-decisions.md` and use a clearly marked placeholder (`{{TODO: …}}`). Never ship a placeholder to production.
-6. **No AI-generated art** in the repo. Use supplied art or the neutral placeholder component (`<ArtPlaceholder>`).
+6. **Only the app's art.** Use art and screenshots from the app (D-18, `docs/07-assets.md`). Never generate new art for the site.
 7. **No third-party brand names** in site copy (no game titles, no "Kindle", no "Goodreads"). Say "video-game talent trees", "your e-reader".
-8. **Paper, not UI.** No rounded SaaS cards, no gradients, no glow, no drop shadows, no glassmorphism, no emoji. See design system.
+8. **The app's look, on paper.** Use only the app's tokens and shapes (buttons, cards, inputs, tags as in `docs/01`). No gradients, no glow, no drop shadows, no glassmorphism, no emoji.
 9. **Accessibility is not optional.** WCAG 2.2 AA. Every motion has a `prefers-reduced-motion` fallback.
 10. **Static first.** No server components that need a runtime. Everything must survive `next build` with `output: 'export'`.
 11. **No cookies of our own.** Cloudflare Web Analytics only (cookieless). Never embed Brevo forms or trackers. The legal page promises this.

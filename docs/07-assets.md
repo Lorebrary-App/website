@@ -1,29 +1,34 @@
 # 07 — Assets
 
-Only Lorebrary's own art. **Never generate art with AI tools in this repo.**
+Only Lorebrary's own art, taken from the app (D-18, owner 2026-12-17: all app art and screenshots may be used; this
+supersedes the no-AI-art rule of D-10). Source: app repo `Lorebrary/LorebraryMobile`,
+`shared/src/commonMain/composeResources/drawable/` (transparent WebP). Never generate new art for the site.
 
-| Asset | Source (app repo `jsarkanjac/Lorebrary`) | Use |
+## Art in `public/art/` (resized copies, WebP)
+
+| File | App source | Use |
 |---|---|---|
-| Frontispiece — book with a city rising from it | `assets/teaser/world-from-a-book-transparent.png` (master) or ready exports `src/assets/teaser/world-{640,1024,1536}.webp` | Home hero, OG image |
-| Share image | `public/social/lorebrary-share-v20261008.png` | Default OG image (or regenerate 1200×630 from the frontispiece) |
-| Favicon | `public/favicon.svg` | Favicon |
+| `crest-96.webp`, `crest-560.webp` | `lb_icon.webp` (open-book crest) | Wordmark, hero, closing waitlist |
+| `stages/stage-1…5.webp` | `bd_horror_1…5.webp` (Horror building, stages I–V) | Genres → five stages |
+| `genres/<slug>.webp` (16) | one `t30_<genre>_*.webp` talent icon per genre | Genre tags |
+| `icons/books, knowledge, building, inklings, choice, time, title.webp` | `gl_stat_books`, `kico`, `bd_horror_3`, `ink_splat_0`, `seal_kindle_on`, `gl_stat_time`, `t30_biography_memoir_cameo_portrait` | Feature cards |
 
-The frontispiece is transparent graphite: render with `mix-blend-mode: multiply` on the paper colour.
+Resize with ImageMagick: icons 128px, stages max 360px, quality 80–85. Keep each file under 60 KB (the crest master 100 KB).
 
-## Export pipeline (`pnpm assets`)
-`scripts/export-art.mjs` (sharp): `art-src/` → `public/art/frontispiece-{640,1024,1536,2048}.{avif,webp}` (WebP q82 / alpha 95, AVIF q55) + `public/art/manifest.json` with dimensions. Idempotent.
+## App screenshots in `public/screens/`
 
-Hero budget: ≤ 120 KB for the variant served to phones.
+`welcome, world, building, inklings, grand-library, reader.webp`, 540×1175, captured from the iOS simulator
+(iPhone 17 Pro) on 2026-12-17 and converted with `cwebp -q 80 -resize 540 0`. Rules for new captures:
+- Show only public-domain book text and covers (the reader shot is an 1894 novel).
+- No third-party brand names or logos on screen (AGENTS.md rule 7): skip screens where an imported cover shows a store logo.
+- No demo or debug UI (the Profile screen's "Demo tools" row).
+- Write alt text and a caption in `content/home.ts → screens`.
 
 ## Fonts
-Cormorant Garamond (display) and Crimson Pro (body), SIL OFL, via `next/font/google`. No other fonts.
 
-## Ink splat
-SVG path used on the canvas (copy into `components/ink/splat.ts`):
-```
-M52 8c6 0 7 9 13 10s12-6 16 0-3 12 1 17 13 4 12 11-10 6-10 12 8 11 3 16-12-1-16 4-2 13-9 13-8-9-14-10-12 7-17 2 2-12-3-16-14-2-14-9 10-8 9-14-9-11-4-16 13 1 17-4 1-13 7-15 9 6 15 5 4-13 10-13z
-```
-(viewBox `0 0 100 100`). Ink button shape (viewBox `0 0 200 60`):
-```
-M7 9 C42 3 88 7 121 3 S178 5 194 8 C199 21 197 39 196 51 C161 58 112 54 81 58 S22 56 5 53 C2 40 1 23 7 9Z
-```
+IM Fell English, IM Fell English SC, EB Garamond and Caveat (the app's fonts), SIL OFL, via `next/font/google`. Licences:
+app repo `fonts-licenses/`. No other fonts.
+
+## Ink splat (SVG)
+
+The canvas splat path lives in `components/ink/splat.ts` (viewBox `0 0 100 100`), used by `InkSplat` and `InklingsPath`.

@@ -53,6 +53,13 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] U5 Sticky side columns on Contact and Legal; Legal highlights the current section.
 - [x] U6 Tests (motion, header, scroll-spy) and docs.
 
+## Phase 8 — App design system (owner, 2026-12-17, D-18)
+- [x] A1 Tokens, fonts and paper grain from the app (`Theme.kt`, `Paper.kt`); genre inks from `Genres.kt`.
+- [x] A2 `InkButton`, `TextField`, `card` utility, genre tags in the app's shapes; `StageMark` removed.
+- [x] A3 App art in `public/art/` (crest, stages, genre and feature icons); screenshots in `public/screens/`.
+- [x] A4 Home: crest + two app screens in the hero, icon cards, new "Inside the app" section, diagram moved to How it works, real stage art, platform copy (iPhone and Android).
+- [x] A5 Docs (01, 04, 07, 10, pages/home, brief, AGENTS) and tests.
+
 ## Phase 5 — Human gates (not agent work)
 - [ ] Brevo account: list, DOI template, verified sender, API key, 2FA on (RELEASE.md section 2)
 - [ ] Cloudflare: 2FA on; Web Analytics site token

@@ -11,25 +11,32 @@ Small set. Server Components by default; `'use client'` only where marked. Tailw
 | `SiteFooter` | Every page. `© {year} Lorebrary · Reading is the game.` + Home, Contact, Legal & privacy |
 | `Section` | Home section: `Rule`, eyebrow with splat, H2, optional lead |
 | `ActiveSection` (client) | Scroll-spy: marks links in navs with `data-spy` with `aria-current="location"`. Renders nothing |
-| `Prose` | Typography for `content/legal.md`: H2 Cormorant 40px with hairline above, H3 21px Crimson 500, body 18px/1.65 `#57564a` |
+| `Prose` | Typography for `content/legal.md`: H2 IM Fell English 40px with a `rule` line above, H3 IM Fell English 21px, body EB Garamond 18px/1.65 `ink-2` |
+| `Wordmark` | App crest (`/art/crest-96.webp`, decorative) + "Lore**brary**" in IM Fell English, links home |
 
 ## Ink
 
 | Component | Notes |
 |---|---|
 | `InkSplat` | Hand-authored SVG splat (path in `components/ink/splat.ts`, same as the canvas). Decorative → `aria-hidden` |
-| `InkButton` | `<a>` or `<button>`. Text in paper colour over an SVG ink shape (`preserveAspectRatio="none"`, irregular edge). Min 44px tall. Focus ring 2px ink, offset 3px. Sizes `sm` (header) / `md` (forms) |
-
-| `InklingsPath` | Hero diagram (D-10 interim): a talent path built from the one canvas splat. Learned = ink, unlearned = graphite outline. `role="img"` with a label |
-| `StageMark` | One building stage as a splat filling with ink from the bottom (Idea = outline, Masterwork = solid) |
+| `InkButton` | `<a>` or `<button>` in the app's LbButton shape (docs/01 §9): 1.5px ink border, 12px radius, 0.97 press scale. `variant` `primary` (ink fill, default) / `secondary` (card fill). Sizes `sm` (header, 44px) / `md` (forms, 48px). Focus ring 2px ink, offset 3px |
+| `InklingsPath` | How it works diagram: a talent path built from the canvas splat. Learned = ink, unlearned = faint outline. `role="img"` with a label |
+| `Art` | Plain `<img>` for app art and screenshots (docs/07), lazy by default, `alt=""` when decorative. Not `next/image`: it always adds an inline `style`, which the CSP blocks |
 | `Rule` | Hand-drawn SVG divider that draws in once (docs/01 §8) |
 | `InkReveal` (client) | The one IntersectionObserver behind `[data-reveal="fade" \| "ink" \| "draw"]` |
+
+## Home-only helpers (`app/page.tsx`)
+
+| Helper | Notes |
+|---|---|
+| `Shot` | One app screenshot from `public/screens/` (540×1175) in a 1.5px ink frame with 28px corners; `eager` for the hero's first shot. Alt text from `content/home.ts → screens` |
+| `card` utility | `app/globals.css`: the app's LbCard (card fill, 1px `rule` border, 14px radius) |
 
 ## Forms (`'use client'`)
 
 | Component | Notes |
 |---|---|
-| `TextField` | Label above, bottom-rule input, `#f3eee4` fill, 48–52px tall, error text below linked by `aria-describedby`, error state = 2px `#7d4f52` rule. Supports `as="textarea"` |
+| `TextField` | App LbInput look: label above, `card` fill, 1.5px `ink-3` border, 12px radius, 48px tall; focus border `ink`, error border `warn`, error text below linked by `aria-describedby`. Supports `as="textarea"` |
 | `WaitlistForm` | Home only. Email + "Notify me". States per `pages/home.md`. Handles `?confirmed=1` message |
 | `ContactForm` | Name, Email, Message + honeypot. States per `pages/contact.md` |
 
@@ -38,5 +45,5 @@ Shared validation in `lib/validate.ts` (unit-tested, also imported by the Pages 
 ## Rules
 - No copy hard-coded in components that also lives in a page spec — read from `content/` or props.
 - Every interactive element: keyboard path, visible focus, accessible name.
-- No animation library. Motion per docs/01 §7 (D-17): ink button hover bleed (120ms); `InkReveal` (client, in the layout) fades text and inks splats in once on entering the viewport; `Rule` draws itself; the hero `InklingsPath` inks in its learned path on load; FAQ plus turns and the answer fades (200ms). Hidden-before-reveal only applies when `<html data-js>` is set and motion is allowed; under reduced motion everything is instant.
+- No animation library. Motion per docs/01 §8 (D-17, D-18): button press scale 0.97 and hover fill (120ms); `InkReveal` (client, in the layout) fades text and inks splats in once on entering the viewport; `Rule` draws itself; the `InklingsPath` inks in its learned path; FAQ plus turns and the answer fades (200ms). Hidden-before-reveal only applies when `<html data-js>` is set and motion is allowed; under reduced motion everything is instant.
 - No inline `style` attributes: the CSP has `style-src 'self'`. Use classes (Tailwind arbitrary values are fine).

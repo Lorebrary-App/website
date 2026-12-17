@@ -1,6 +1,6 @@
 # lorebrary.app
 
-Public website for Lorebrary, a reading app for iPhone in development. A scrolling landing page (Home), Contact, Legal & privacy and a 404.
+Public website for Lorebrary, a reading app for iPhone and Android in development. A scrolling landing page (Home), Contact, Legal & privacy and a 404.
 
 Next.js 16 (App Router, static export to `out/`) + Tailwind CSS v4 + TypeScript, for Cloudflare Pages. The waitlist and contact forms post to two Cloudflare Pages Functions (`functions/api/`) that call Brevo; without `BREVO_API_KEY` they use a mock adapter.
 

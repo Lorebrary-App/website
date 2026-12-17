@@ -24,7 +24,7 @@ Primary audience is casual. The site must never feel like homework or a producti
 
 ## Platform and status
 
-- iPhone app. In development. Not yet on the App Store.
+- App for iPhone and Android (owner, 2026-12-17, D-18). In development. Not yet in the app stores.
 - Website goal: waitlist sign-ups.
 - Launch date, price and business model: **unknown — do not mention.**
 
