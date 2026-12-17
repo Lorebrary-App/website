@@ -19,10 +19,24 @@ const crimson = Crimson_Pro({
 
 export const metadata: Metadata = { metadataBase: new URL(site.url) };
 
+// Cloudflare Web Analytics: cookieless, the only third-party script (legal page, AGENTS.md rule 11).
+// Set CF_BEACON_TOKEN in the Pages build environment; without it no beacon is rendered.
+const beaconToken = process.env.CF_BEACON_TOKEN;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${cormorant.variable} ${crimson.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {beaconToken && (
+          <script
+            type="module"
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: beaconToken })}
+          />
+        )}
+      </body>
     </html>
   );
 }
