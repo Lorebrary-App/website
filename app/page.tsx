@@ -306,10 +306,10 @@ export default function Home() {
             </ul>
           </Section>
 
-          <Section id="faq" eyebrow={faq.eyebrow} title={faq.title}>
+          <Section id="faq" eyebrow={faq.eyebrow} title={faq.title} center>
             <div
               data-reveal="fade"
-              className="mt-12 max-w-[52rem] border-t border-rule"
+              className="mx-auto mt-12 max-w-[52rem] border-t border-rule"
             >
               {faq.items.map((item) => (
                 <details key={item.q} className="group border-b border-rule">
