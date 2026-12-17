@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects. Apex → www is handled in Cloudflare, not here (docs/02).
+#
+# D-01 (open, P0): the current web reader prototype lives at /prototype on the same Pages
+# project. Deploying this site replaces it. Once the prototype runs at its own host, enable:
+# /prototype  https://prototype.lorebrary.app  301
+# /prototype/*  https://prototype.lorebrary.app/:splat  301
