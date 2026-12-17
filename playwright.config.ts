@@ -33,9 +33,9 @@ export default defineConfig({
       },
     },
   ],
-  // Serve the static export the way a static host does (clean URLs, 404.html).
+  // Static export + Pages Functions through Cloudflare's local runtime (mock Brevo adapter, no key).
   webServer: {
-    command: `pnpm build && npx --yes serve@14 out -l ${PORT}`,
+    command: `pnpm build && pnpm exec wrangler pages dev out --port ${PORT} --compatibility-date=2026-12-01`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

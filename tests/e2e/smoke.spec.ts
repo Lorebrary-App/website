@@ -24,3 +24,14 @@ for (const route of [...routes, "/does-not-exist"]) {
     expect(await context.cookies()).toEqual([]);
   });
 }
+
+test("security headers from public/_headers are served", async ({
+  request,
+}, info) => {
+  test.skip(info.project.name !== "chromium-1440", "runs once");
+  const h = (await request.get("/")).headers();
+  expect(h["content-security-policy"]).toContain("default-src 'self'");
+  expect(h["strict-transport-security"]).toContain("max-age=31536000");
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["set-cookie"]).toBeUndefined();
+});

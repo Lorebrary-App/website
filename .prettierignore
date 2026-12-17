@@ -8,3 +8,4 @@ out/
 public/
 test-results/
 playwright-report/
+.wrangler/

@@ -13,13 +13,12 @@ import { TextField } from "./TextField";
 
 type Errors = { email?: string; message?: string };
 
-/** Contact form (pages/contact.md). POSTs JSON to site.endpoints.contact; until that is set (D-16) it says it opens soon. */
+/** Contact form (pages/contact.md). POSTs JSON to /api/contact, which e-mails the operator via Brevo. */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState(false);
-  const [closed, setClosed] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const thanks = useRef<HTMLHeadingElement>(null);
 
@@ -45,7 +44,6 @@ export function ContactForm() {
       ]),
     );
     setServerError(false);
-    setClosed(false);
     const checked = validateContact(body);
     const next: Errors = checked.ok
       ? {}
@@ -59,8 +57,6 @@ export function ContactForm() {
         };
     setErrors(next);
     if (next.email || next.message) return focusFirstError(next);
-
-    if (!site.endpoints.contact) return setClosed(true);
     setSubmitting(true);
     const result = await postForm(site.endpoints.contact, body);
     setSubmitting(false);
@@ -160,11 +156,6 @@ export function ContactForm() {
         {serverError && (
           <p role="alert" className="text-small text-error">
             {copy.serverError}
-          </p>
-        )}
-        {closed && (
-          <p role="status" className="text-small text-graphite-700">
-            {copy.notOpen}
           </p>
         )}
       </form>

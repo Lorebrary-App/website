@@ -16,8 +16,7 @@ import { Honeypot } from "./Honeypot";
 import { postForm } from "./post";
 import { TextField } from "./TextField";
 
-type Status =
-  "idle" | "submitting" | "invalid" | "error" | "success" | "closed";
+type Status = "idle" | "submitting" | "invalid" | "error" | "success";
 
 // Static export: the query is only known in the browser. ?confirmed=1 is where the double opt-in link lands.
 const noSubscribe = () => () => {};
@@ -25,8 +24,8 @@ const isConfirmed = () =>
   new URLSearchParams(window.location.search).get("confirmed") === "1";
 
 /**
- * Waitlist sign-up (pages/home.md). POSTs JSON to site.endpoints.waitlist; until that is set
- * (D-16) a valid submit only says sign-ups open soon. Used twice on Home, so ids derive from `id`.
+ * Waitlist sign-up (pages/home.md). POSTs JSON to /api/waitlist (Brevo double opt-in).
+ * Used twice on Home, so ids derive from `id`.
  */
 export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -49,7 +48,6 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
     const form = new FormData(e.currentTarget);
     const email = String(form.get("email") ?? "");
     if (!isValidEmail(email)) return setStatus("invalid");
-    if (!site.endpoints.waitlist) return setStatus("closed");
     setStatus("submitting");
     const result = await postForm(site.endpoints.waitlist, {
       email,
@@ -98,7 +96,7 @@ export function WaitlistForm({ id = "waitlist" }: { id?: string }) {
         label={copy.label}
         error={status === "invalid" ? copy.invalidEmail : undefined}
         alert={status === "error" ? copy.serverError : undefined}
-        hint={status === "closed" ? copy.notOpen : copy.note}
+        hint={copy.note}
         addon={
           <InkButton type="submit" disabled={submitting}>
             {submitting ? copy.submitting : copy.button}
