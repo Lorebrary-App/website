@@ -7,7 +7,7 @@ Canonical instructions for every AI coding agent working in this repo (Claude Co
 
 The public marketing website for **Lorebrary** — a gamified reading app for iPhone. Every word you read grows a hand-drawn library-city and unlocks talent paths called **Inklings**.
 
-The site is **pre-launch** and deliberately small: **three pages** — Home (one screen, no scroll, waitlist form), Contact, Legal & privacy — plus a 404. Its one job: make a reader feel the idea in 10 seconds, then join the waitlist.
+The site is **pre-launch** and **frontend only** (owner decision 2026-12-17, D-15): a scrolling landing page (Home: hero + waitlist, why, features, how it works, genres, who it's for, FAQ, closing waitlist), Contact, Legal & privacy, and a 404. Its job: make a reader feel the idea, then join the waitlist. The forms post to an endpoint that is wired later (D-16).
 
 Visual reference: the Lorebrary website design canvas (link in `docs/03-sitemap.md`). Layout and copy come from the canvas + page specs; behaviour from the specs.
 
@@ -18,9 +18,9 @@ This is **not** the app. The app lives in a separate repo (`jsarkanjac/Lorebrary
 - Next.js (latest stable), App Router, TypeScript strict
 - Tailwind CSS v4 (CSS-first `@theme` tokens)
 - Static export (`output: 'export'`) to Cloudflare Pages
-- Two Cloudflare Pages Functions: `/api/waitlist` and `/api/contact`, both calling the Brevo API
-- Brevo (email + contacts), Cloudflare Web Analytics (cookieless)
-- Vitest (units), Playwright (browser), Lighthouse CI (budgets)
+- No backend in this repo. Forms POST JSON to `NEXT_PUBLIC_WAITLIST_ENDPOINT` / `NEXT_PUBLIC_CONTACT_ENDPOINT` once a form service is chosen (D-16)
+- Cloudflare Web Analytics (cookieless), env-gated
+- ESLint, Prettier, Playwright smoke tests
 
 Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file without asking.
 
@@ -62,7 +62,7 @@ Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file 
 1. Read the page spec and the relevant docs.
 2. Write or update the test first when behavior is testable (form validation, routing, data).
 3. Implement. Small commits, one concern each, conventional commit messages (`feat(home): …`).
-4. Run `pnpm lint && pnpm typecheck && pnpm test && pnpm build`. All must pass.
+4. Run `pnpm verify` (lint, typecheck, format, copy check, build, TODO check). All must pass.
 5. For visual work: run `pnpm test:e2e` and check screenshots at 390, 820, 1440 widths.
 6. Tick the box in `docs/09-implementation-plan.md`.
 7. Report: what changed, what was verified, what is still open. Never claim a check you did not run.
@@ -75,7 +75,7 @@ Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file 
 
 ## Out of scope (v1)
 
-Any page beyond the three above (How it works, Genres, FAQ, About, Press — parked), blog, pricing, accounts/login, app download links, localization, CMS, dark mode.
+Pages beyond Home, Contact, Legal and 404 (How it works, Genres and FAQ live as Home sections), a form backend in this repo, blog, pricing, accounts/login, app download links, localization, CMS, dark mode.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

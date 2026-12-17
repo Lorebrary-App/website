@@ -35,8 +35,17 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 4.5 "Before a release candidate" checks (doc 08).
 - [x] 4.6 `RELEASE.md`: env vars, Brevo setup (list, DOI template, sender, 30-day cleanup), preview deploy, checks, rollback.
 
+## Phase 6 — Frontend-only rework (owner, 2026-12-17, D-15)
+Supersedes 4.1, 4.2 (functions removed), 0.4 Vitest, 0.5 Lighthouse CI and 1.4 art pipeline.
+- [x] R1 Remove backend (Pages Functions, Brevo) and heavy tooling (wrangler, Lighthouse CI, Vitest, sharp scripts).
+- [x] R2 Forms post to `NEXT_PUBLIC_*_ENDPOINT`; without one they say they open soon (D-16).
+- [x] R3 Header nav for the scrolling Home (How it works, Genres, FAQ, Contact).
+- [x] R4 Home as a scrolling landing page (`content/home.ts`).
+- [x] R5 Docs, RELEASE.md, README.
+- [x] R6 Playwright smoke + screenshots reviewed.
+
 ## Phase 5 — Human gates (not agent work)
-- [ ] Brevo account: list, DOI template, verified sender, API key, 2FA on
+- [ ] Choose the form service and set the endpoints (D-16); it must honour the legal page
 - [ ] Cloudflare: 2FA on; Web Analytics site token
 - [ ] Resolve D-01 (`/prototype`)
 - [ ] Real iPhone check

@@ -1,37 +1,31 @@
 # Page — Home `/`
 
-## Goal
-One screen. No scrolling on desktop or tablet. A visitor gets the idea and leaves an email.
+Scrolling landing page (D-15, owner 2026-12-17; replaces the earlier one-screen spec). Copy lives in `content/home.ts`; every fact comes from `docs/00-product-brief.md` ("Core concepts (safe to say)", "Who it's for", founder story). The brief's earlier note "Website v1 only uses the one-line pitch on Home" is superseded by D-15.
 
 ## SEO
 - Title: `Lorebrary — Every word you read builds a world`
 - Description: `A reading app for iPhone, in development. Your reading grows a hand-drawn library-city. Join the waitlist.`
-- OG image: frontispiece on paper + wordmark, 1200×630.
+- JSON-LD: Organization + WebSite.
 
-## Layout
-Root: `height: 100svh` (fallback `100vh`), `min-height: 620px`, CSS grid rows `auto / 1fr / auto`, `overflow: hidden` at ≥ 768px wide. Paper background `#f7f4eb`. Hairline frame inset 14px (`rgba(160,155,135,0.22)`).
+## Sections
+`SiteHeader` → main → `SiteFooter`. Content max 1200px; sections separated by a hairline, eyebrow with ink splat + H2 (`components/layout/Section.tsx`).
 
-1. **Top row** — wordmark "Lore**brary**" (Cormorant Garamond, `brary` in `#746e5d`), right: eyebrow `A reading app for iPhone · In development` (13px, uppercase, tracking .12em, `#646451`).
-2. **Middle** — two columns (text ~40%, art ~60%), vertically centred.
-   - H1 (Cormorant, `clamp(46px, min(6vw, 10.5vh), 120px)`, line-height .96, tracking -0.045em), three lines:
-     `Every word` / `you read` / *`builds a world.`* (italic, `#57564a`)
-   - Lead (`clamp(18px,1.3vw,22px)`, `#57564a`, max 20em): `Lorebrary turns your reading into a hand-drawn library-city. Every genre grows its own building, and every book you finish leaves its mark.`
-   - **Waitlist form** (`id="waitlist"`): label `Join the waitlist`, email input (bottom rule, `#f3eee4` fill, 48px), ink button `Notify me`. Note under it: `We only email you about the launch. No spam.`
-   - Art: frontispiece (book with city rising from it), `object-fit: contain`, max height fills the middle row, `mix-blend-mode: multiply`. Caption (14px italic): `Every library-city begins with a single book.`
-3. **Bottom row** — `© 2026 Lorebrary` · links `Contact`, `Legal & privacy`.
-
-### Small screens (< 768px)
-Columns stack: text + form first, art below. Page may scroll on phones (acceptable); keep H1 + form visible without scrolling at 390×844.
+1. **Hero** — eyebrow `A reading app for iPhone · In development`; H1 `Every word` / `you read` / *`builds a world.`*; lead; `WaitlistForm id="waitlist"`; art (`ArtPlaceholder` until hand-made art, D-10) with caption `Every library-city begins with a single book.` Two columns from 768px, stacked on phones.
+2. **Why Lorebrary** `#why` — founder story, two paragraphs.
+3. **What you get** `#features` — 8 items in a hairline grid: Your books, Knowledge, 16 genre buildings, Inklings, Permanent choices, The Grand Library, Rested Reading, Reader titles.
+4. **How it works** `#how-it-works` — 4 numbered steps.
+5. **Genres** `#genres` — 16 genre names, each with a splat in its reserved genre ink; the five stages Idea → Structure → Established → Institution → Masterwork.
+6. **Who it's for** `#for` — three groups from the brief.
+7. **FAQ** `#faq` — native `<details>`; answers only from the brief.
+8. **Closing** — `Be there when the first building rises.` + `WaitlistForm id="waitlist-final"`.
 
 ## Form behaviour
-- Validate on submit: `That email doesn't look right.` (replaces the note, colour `#7d4f52`, input rule 2px same colour, `aria-invalid`, focus back to input).
-- Submitting: button `Joining…`, disabled.
-- Success: form replaced by ink splat + `Almost there. Check your inbox to confirm your email.` (double opt-in — see legal page). `role="status"`.
-- Error from API: `Something went wrong on our side. Try again in a moment.` Keep typed email.
-- POST `/api/waitlist` (contract in `02-tech-stack.md`).
+- Validate on submit: `That email doesn’t look right.` (replaces the note, error rule, `aria-invalid`, focus back).
+- No endpoint set (D-16): a valid submit shows `Sign-ups open soon. Please check back shortly.` in the note slot and sends nothing.
+- Endpoint set: `Joining…` while sending; success `Almost there. Check your inbox to confirm your email.` (`role="status"`); error `Something went wrong on our side. Try again in a moment.` keeping the email; `?confirmed=1` shows `You’re on the list. We’ll write when Lorebrary opens.`
 
 ## Acceptance
-- [x] No vertical scroll at 1440×900, 1280×720, 1024×768, 820×1180.
-- [x] H1 + email field + button visible without scroll at 390×844.
-- [ ] LCP < 2.0s mobile; frontispiece is `priority`.
-- [x] Keyboard: Tab order wordmark → email → button → Contact → Legal; visible focus.
+- [x] H1, email field and button visible without scrolling at 390×844.
+- [x] Header links reach each section; `/#waitlist` focuses the hero email field.
+- [x] axe: 0 serious/critical; no horizontal scroll at 320px.
+- [ ] LCP < 2.0s mobile with real hero art (D-10).

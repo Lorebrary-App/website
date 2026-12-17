@@ -6,7 +6,7 @@ A task is done only when **all** of these hold. If a check cannot run in your en
 
 - [ ] `pnpm lint` — 0 errors
 - [ ] `pnpm typecheck` — 0 errors
-- [ ] `pnpm test` — all pass; new logic has tests
+- [ ] `pnpm test:e2e` — smoke tests pass (frontend-only rework: no unit-test runner, D-15)
 - [ ] `pnpm build` — succeeds with `output: 'export'`; no new warnings
 - [ ] No `{{TODO` left in rendered **production** output for the touched page, *or* the item is explicitly allowed (dev-only render) and logged in `10-open-decisions.md`
 - [ ] Copy checked against `05-content-and-copy.md` (run `pnpm check:copy`)
@@ -23,7 +23,7 @@ A task is done only when **all** of these hold. If a check cannot run in your en
 
 ## Before a release candidate
 
-- [ ] `pnpm lhci` meets budgets in `06-seo-a11y-performance.md` on every route — all pass (100/100/100/100, LCP ≈ 0.76 s) except JS size ≈ 162 KB vs 110 KB: owner decision D-07
+- [ ] Lighthouse (Chrome DevTools, mobile) meets the budgets in `06-seo-a11y-performance.md` — Lighthouse CI was removed in the frontend-only rework (D-15); last CI run before it: 100/100/100/100, LCP ≈ 0.76 s, JS ≈ 162 KB (D-07)
 - [x] WebKit Playwright project passes (closest to iPhone Safari)
 - [x] All 3 pages + 404 render; sitemap lists `/`, `/contact`, `/legal`
 - [x] Home has no vertical scroll at 1440×900, 1280×720, 1024×768, 820×1180
@@ -39,7 +39,7 @@ A task is done only when **all** of these hold. If a check cannot run in your en
 |---|---|
 | `pnpm check:copy` | Fails on banned words in `app/`, `components/`, `content/`: `\bpay\w*`, `×\s?\d`, `\d(\.\d+)?x\b` in copy, `amateur`, `novice`, `lazy`, `!` at end of user-facing strings, emoji range, known third-party brand list |
 | `pnpm check:todo` | In production build mode fails if `{{TODO` appears in `/out/**/*.html` |
-| `pnpm test:e2e` | Playwright: Chromium + WebKit, 3 viewports, axe on every route, reduced-motion project |
+| `pnpm test:e2e` | Playwright smoke: Chromium 390 + 1440, WebKit 1440, axe on every route |
 
 ## Test map
 

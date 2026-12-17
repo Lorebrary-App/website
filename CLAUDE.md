@@ -16,11 +16,10 @@ The import above is the canonical rule set. Everything below is Claude Code–sp
 pnpm dev            # local dev, http://localhost:3000
 pnpm lint           # eslint
 pnpm typecheck      # tsc --noEmit
-pnpm test           # vitest
-pnpm test:e2e       # playwright (390 / 820 / 1440)
+pnpm verify         # lint, typecheck, format, copy check, build, TODO check
+pnpm test:e2e       # playwright smoke (Chromium 390 + 1440, WebKit 1440)
 pnpm build          # next build, static export to /out
-pnpm lhci           # lighthouse ci against /out
-pnpm assets         # regenerate responsive webp from /art-src (sharp)
+pnpm start          # serve /out locally (npx serve)
 ```
 
 ## Claude Code habits for this repo
@@ -29,7 +28,7 @@ pnpm assets         # regenerate responsive webp from /art-src (sharp)
 - Use TodoWrite for multi-step tasks so progress is visible.
 - After visual changes, take Playwright screenshots and look at them before saying "done".
 - Keep `docs/` in sync: if you make a decision the docs don't cover, add it to `docs/10-open-decisions.md` (status: proposed) — don't silently decide.
-- Never edit files under `art-src/` (originals). Exports go to `public/art/`.
+- No AI-generated art (D-10). Hero art is an `ArtPlaceholder` until hand-made art exists.
 - Do not run `git push`, `wrangler deploy`, or anything that touches Cloudflare or DNS.
 
 ## Definition of done

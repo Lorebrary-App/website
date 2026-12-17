@@ -1,12 +1,12 @@
 # 03 — Sitemap and Navigation
 
-Three pages plus a 404. Nothing else is in scope.
+Home (a scrolling landing page), Contact, Legal & privacy, plus a 404 (D-15, 2026-12-17). Nothing else is in scope.
 
 Visual reference (source of truth for layout): Lorebrary website design canvas — https://claude.ai/artifact/U7rhfnpvQVzWUrD824KMeq (page "Website"). The "Parked drafts" page there is **out of scope**.
 
 | Route | Page | Spec | Purpose |
 |---|---|---|---|
-| `/` | Home | `pages/home.md` | One screen, no scroll. Pitch + waitlist email |
+| `/` | Home | `pages/home.md` | Scrolling landing: hero + waitlist, why, features, how it works, genres, who it's for, FAQ, closing waitlist |
 | `/contact` | Contact | `pages/contact.md` | Contact form |
 | `/legal` | Legal & privacy | `pages/legal.md` | Operator, privacy policy, cookies, terms |
 | 404 | Not found | `pages/not-found.md` | Way back home |
@@ -15,16 +15,12 @@ Preserved, not built here: **`/prototype`** (current web reader prototype). Must
 
 ## Navigation
 
-**Home** has its own minimal chrome (no shared header/footer):
-- Top: wordmark (left), "A reading app for iPhone · In development" (right).
-- Bottom: "© 2026 Lorebrary" (left), links Contact · Legal & privacy (right).
-
-**Contact and Legal** use the shared components:
-- `SiteHeader`: wordmark → `/`; links Contact, Legal & privacy (active = 2px ink underline); ink button "Join the waitlist" → `/` (focuses the email field via `/#waitlist`).
+Every page uses the shared components:
+- `SiteHeader`: wordmark → `/`; links How it works (`/#how-it-works`), Genres (`/#genres`), FAQ (`/#faq`), Contact (`/contact`; active = 2px ink underline); ink button "Join the waitlist" → `/#waitlist` (focuses the hero email field).
 - `SiteFooter`: "© 2026 Lorebrary · Reading is the game." + links Home, Contact, Legal & privacy.
 
-Header is not sticky. On phones the nav links wrap under the wordmark (no hamburger needed — only 3 items).
+Header is not sticky. On phones the links wrap under the wordmark (no menu button).
 
 ## URL rules
 
-Lowercase, no trailing slash. Section anchors on `/legal`: `#operator`, `#privacy`, `#cookies`, `#terms`.
+Lowercase, no trailing slash. Section anchors on `/`: `#why`, `#features`, `#how-it-works`, `#genres`, `#for`, `#faq`, `#waitlist`. On `/legal`: `#operator`, `#privacy`, `#cookies`, `#terms`.
