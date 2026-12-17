@@ -1,0 +1,16 @@
+---
+description: Lorebrary website — canonical agent rules
+globs:
+alwaysApply: true
+---
+
+Follow `AGENTS.md` in the repo root. It is the canonical rule set for this repo.
+
+Quick reminders (full list in AGENTS.md):
+- Next.js App Router + Tailwind v4 + TypeScript strict, static export.
+- Never write "pay" in copy. Bonuses as "+25%". Knowledge gains as "K".
+- Paper look: ivory paper, graphite, ink. No rounded cards, gradients, glow, shadows, emoji.
+- No invented product facts — use `docs/00-product-brief.md`; otherwise `{{TODO: …}}` + `docs/10-open-decisions.md`.
+- WCAG 2.2 AA; every animation has a reduced-motion fallback.
+- Page specs live in `docs/pages/`. Design tokens in `docs/01-design-system.md`.
+- Don't deploy or push to main.

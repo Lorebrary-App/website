@@ -1,0 +1,78 @@
+# AGENTS.md — Lorebrary Website
+
+Canonical instructions for every AI coding agent working in this repo (Claude Code, Codex, Cursor, Gemini CLI, others).
+`CLAUDE.md`, `GEMINI.md` and `.cursor/rules/lorebrary-web.mdc` point here. If they ever disagree, **this file wins**.
+
+## What this repo is
+
+The public marketing website for **Lorebrary** — a gamified reading app for iPhone. Every word you read grows a hand-drawn library-city and unlocks talent paths called **Inklings**.
+
+The site is **pre-launch** and deliberately small: **three pages** — Home (one screen, no scroll, waitlist form), Contact, Legal & privacy — plus a 404. Its one job: make a reader feel the idea in 10 seconds, then join the waitlist.
+
+Visual reference: the Lorebrary website design canvas (link in `docs/03-sitemap.md`). Layout and copy come from the canvas + page specs; behaviour from the specs.
+
+This is **not** the app. The app lives in a separate repo (`jsarkanjac/Lorebrary`, Vite + React + Tauri). Never import app code. Copy art assets only (see `docs/07-assets.md`).
+
+## Stack (locked)
+
+- Next.js (latest stable), App Router, TypeScript strict
+- Tailwind CSS v4 (CSS-first `@theme` tokens)
+- Static export (`output: 'export'`) to Cloudflare Pages
+- Two Cloudflare Pages Functions: `/api/waitlist` and `/api/contact`, both calling the Brevo API
+- Brevo (email + contacts), Cloudflare Web Analytics (cookieless)
+- Vitest (units), Playwright (browser), Lighthouse CI (budgets)
+
+Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file without asking.
+
+## Read before you code
+
+| Need | File |
+|---|---|
+| What Lorebrary is, audience, voice | `docs/00-product-brief.md` |
+| Colors, type, spacing, motion, components look | `docs/01-design-system.md` |
+| Stack, folders, scripts, config | `docs/02-tech-stack.md` |
+| Routes and navigation | `docs/03-sitemap.md` |
+| One spec per page | `docs/pages/home.md`, `contact.md`, `legal.md`, `not-found.md` |
+| Shared components | `docs/04-components.md` |
+| Copy rules + glossary | `docs/05-content-and-copy.md` |
+| SEO, accessibility, performance | `docs/06-seo-a11y-performance.md` |
+| Art files and exports | `docs/07-assets.md` |
+| Definition of done, tests | `docs/08-quality-and-definition-of-done.md` |
+| Build order | `docs/09-implementation-plan.md` |
+| Unresolved questions | `docs/10-open-decisions.md` |
+
+## Hard rules
+
+1. **Never write the word "pay"** in any user-facing copy, alt text or metadata. Use "unlock", "spend", "earn".
+2. **Bonuses are percentages**: "+25%", never "×1.25" or "1.25".
+3. **Knowledge is written as K** after any increase: "+2% K". Talent effect text follows the long tooltip form: "Increases K from Horror reading by 2%."
+4. **No belittling words** about readers ("amateur", "casual reader", "lazy"). Lorebrary flatters the habit, never shames it.
+5. **No invented product facts.** Numbers, mechanics and features come only from `docs/00-product-brief.md`. If you need a fact that isn't there, add it to `docs/10-open-decisions.md` and use a clearly marked placeholder (`{{TODO: …}}`). Never ship a placeholder to production.
+6. **No AI-generated art** in the repo. Use supplied art or the neutral placeholder component (`<ArtPlaceholder>`).
+7. **No third-party brand names** in site copy (no game titles, no "Kindle", no "Goodreads"). Say "video-game talent trees", "your e-reader".
+8. **Paper, not UI.** No rounded SaaS cards, no gradients, no glow, no drop shadows, no glassmorphism, no emoji. See design system.
+9. **Accessibility is not optional.** WCAG 2.2 AA. Every motion has a `prefers-reduced-motion` fallback.
+10. **Static first.** No server components that need a runtime. Everything must survive `next build` with `output: 'export'`.
+11. **No cookies of our own.** Cloudflare Web Analytics only (cookieless). Never embed Brevo forms or trackers. The legal page promises this.
+12. **Legal copy is verbatim.** Render `docs/pages/legal.md` text exactly; don't edit commitments without owner approval.
+13. **Do not deploy, push to `main`, change DNS or touch the domain.** Humans deploy.
+
+## Working loop
+
+1. Read the page spec and the relevant docs.
+2. Write or update the test first when behavior is testable (form validation, routing, data).
+3. Implement. Small commits, one concern each, conventional commit messages (`feat(home): …`).
+4. Run `pnpm lint && pnpm typecheck && pnpm test && pnpm build`. All must pass.
+5. For visual work: run `pnpm test:e2e` and check screenshots at 390, 820, 1440 widths.
+6. Tick the box in `docs/09-implementation-plan.md`.
+7. Report: what changed, what was verified, what is still open. Never claim a check you did not run.
+
+## When stuck
+
+- Same approach failed twice → stop, write down the cause, try a different approach.
+- Spec contradicts itself → follow the more specific file (page spec > design system > this file's defaults), note it in `docs/10-open-decisions.md`.
+- Missing content → placeholder + open decision. Keep building.
+
+## Out of scope (v1)
+
+Any page beyond the three above (How it works, Genres, FAQ, About, Press — parked), blog, pricing, accounts/login, app download links, localization, CMS, dark mode.
