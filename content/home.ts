@@ -4,7 +4,11 @@
 export const hero = {
   eyebrow: "A reading app for iPhone · In development",
   lead: "Lorebrary turns your reading into a hand-drawn library-city. Every genre grows its own building, and every book you finish leaves its mark.",
-  caption: "Every library-city begins with a single book.",
+  diagramLabel:
+    "Diagram of an Inklings talent path: learned talents drawn in ink, the rest still in faint graphite.",
+  caption:
+    "An Inklings path: learned talents in ink, the rest still in graphite.",
+  secondary: "See how it works",
 };
 
 export const why = {

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
-import { ArtPlaceholder } from "@/components/ink/ArtPlaceholder";
+import { InklingsPath } from "@/components/ink/InklingsPath";
 import { InkSplat } from "@/components/ink/InkSplat";
 import { ActiveSection } from "@/components/layout/ActiveSection";
 import { Section } from "@/components/layout/Section";
@@ -62,10 +62,14 @@ export default function Home() {
         ]}
       />
       <main id="main">
-        {/* Hero */}
-        <div>
+        {/* Hero, inside the spec's 14px hairline paper frame (docs/01 §4) */}
+        <div className="relative">
           <div
-            className={`${container} grid items-center gap-x-16 gap-y-12 pt-14 pb-20 md:grid-cols-[2fr_3fr] md:pt-20 md:pb-28`}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[14px] hidden border border-hairline md:block"
+          />
+          <div
+            className={`${container} grid items-center gap-x-16 gap-y-14 pt-16 pb-20 md:pt-20 md:pb-24 lg:grid-cols-[5fr_6fr] lg:pt-24 lg:pb-28`}
           >
             <div>
               <p className="text-eyebrow text-graphite-600 uppercase">
@@ -78,18 +82,22 @@ export default function Home() {
                 <br />
                 <em className="text-graphite-700">builds a world.</em>
               </h1>
-              <p className="mt-6 max-w-[20em] text-[clamp(18px,1.3vw,22px)] leading-[1.5] text-graphite-700">
+              <p className="mt-6 max-w-[22em] text-[clamp(18px,1.3vw,22px)] leading-[1.5] text-graphite-700">
                 {hero.lead}
               </p>
               <div className="mt-8">
                 <WaitlistForm id="waitlist" />
               </div>
+              <a
+                href="#how-it-works"
+                className="mt-6 inline-flex min-h-11 items-center text-small link"
+              >
+                {hero.secondary}
+              </a>
             </div>
-            <figure>
-              <div className="aspect-[3/2] w-full">
-                <ArtPlaceholder />
-              </div>
-              <figcaption className="mt-3 text-center text-[14px] text-graphite-600 italic">
+            <figure className="mx-auto w-full max-w-[34rem] lg:max-w-none">
+              <InklingsPath label={hero.diagramLabel} />
+              <figcaption className="mt-4 text-center text-small text-graphite-600 italic">
                 {hero.caption}
               </figcaption>
             </figure>

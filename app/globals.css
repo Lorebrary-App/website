@@ -154,6 +154,32 @@
   }
 }
 
+/* Inklings diagram (components/ink/InklingsPath.tsx): learned path inks in once on load. */
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.inklings .inkling-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inklings .inkling-node {
+    animation: ink-in 600ms var(--ease-ink) both;
+  }
+  .inklings .inkling-line {
+    stroke-dasharray: 1;
+    animation: ink-draw 500ms var(--ease-ink) both;
+  }
+}
+
 /* Text link (design system §8): graphite, 1px underline offset 3px; hover inks it. */
 @utility link {
   color: var(--color-graphite-900);
