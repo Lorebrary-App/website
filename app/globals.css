@@ -124,6 +124,36 @@
   }
 }
 
+/*
+ * Ink-in reveals (docs/01 §7), driven by components/ink/InkReveal.tsx. Only hidden when JS has
+ * flagged <html data-js> and motion is allowed; otherwise everything is visible at once.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] [data-reveal="fade"] {
+    transition: opacity 700ms var(--ease-ink);
+  }
+  [data-js] [data-reveal="fade"]:not([data-revealed]) {
+    opacity: 0;
+  }
+  [data-js] [data-reveal="ink"] {
+    transition:
+      opacity 600ms var(--ease-ink),
+      scale 600ms var(--ease-ink);
+  }
+  [data-js] [data-reveal="ink"]:not([data-revealed]) {
+    opacity: 0;
+    scale: 0.6;
+  }
+  [data-js] [data-reveal="draw"] path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1200ms var(--ease-ink);
+  }
+  [data-js] [data-reveal="draw"]:not([data-revealed]) path {
+    stroke-dashoffset: 1;
+  }
+}
+
 /* Text link (design system §8): graphite, 1px underline offset 3px; hover inks it. */
 @utility link {
   color: var(--color-graphite-900);
@@ -133,11 +163,13 @@
   text-decoration-color: var(--color-graphite-900);
   transition:
     color 200ms var(--ease-ink),
-    text-decoration-color 200ms var(--ease-ink);
+    text-decoration-color 200ms var(--ease-ink),
+    text-decoration-thickness 200ms var(--ease-ink);
 
   &:hover {
     color: var(--color-ink);
     text-decoration-color: var(--color-ink);
+    text-decoration-thickness: 2px;
   }
 
   &[aria-current] {

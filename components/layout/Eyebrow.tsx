@@ -4,7 +4,7 @@ import { InkSplat } from "@/components/ink/InkSplat";
 export function Eyebrow({ children }: { children: string }) {
   return (
     <p className="flex items-center gap-3 text-eyebrow text-graphite-600 uppercase">
-      <InkSplat size={22} />
+      <InkSplat size={22} reveal />
       {children}
     </p>
   );

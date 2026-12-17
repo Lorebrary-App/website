@@ -1,5 +1,6 @@
 import { Cormorant_Garamond, Crimson_Pro } from "next/font/google";
 import type { Metadata } from "next";
+import { InkReveal } from "@/components/ink/InkReveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -25,9 +26,22 @@ const beaconToken = process.env.CF_BEACON_TOKEN;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${crimson.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${crimson.variable}`}
+      suppressHydrationWarning // data-js is set by the inline script below before React loads
+    >
+      <head>
+        {/* Before paint: lets CSS hide not-yet-revealed marks. Without JS nothing is hidden. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.dataset.js=''",
+          }}
+        />
+      </head>
       <body>
         {children}
+        <InkReveal />
         {beaconToken && (
           <script
             type="module"
