@@ -8,7 +8,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 0.3 Prettier + tailwind plugin; path alias `@/*`.
 - [x] 0.4 Vitest; Playwright (Chromium + WebKit; 390×844, 820×1180, 1440×900, 1280×720; reduced-motion project) + `@axe-core/playwright`.
 - [x] 0.5 Lighthouse CI with budgets from doc 06.
-- [ ] 0.6 `check:copy` script (see doc 08).
+- [x] 0.6 `check:copy` script (see doc 08).
 
 ## Phase 1 — Foundations
 - [ ] 1.1 Tokens in `app/globals.css`, fonts via `next/font`, base type, focus ring.
