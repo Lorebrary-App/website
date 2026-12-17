@@ -19,3 +19,20 @@ describe("content/legal.md", () => {
     expect(legalMarkdown()).toContain(site.operatorEmail);
   });
 });
+
+describe("legal markdown structure", () => {
+  it("parses with the four section anchors from docs/03", async () => {
+    const { parseMarkdown } = await import("@/lib/markdown");
+    const blocks = parseMarkdown(legalMarkdown());
+    expect(blocks.flatMap((b) => (b.type === "h2" ? [b.id] : []))).toEqual([
+      "operator",
+      "privacy",
+      "cookies",
+      "terms",
+    ]);
+    expect(blocks[0]).toEqual({
+      type: "p",
+      text: expect.stringMatching(/^Last updated 16 December 2026\./),
+    });
+  });
+});

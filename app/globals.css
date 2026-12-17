@@ -121,3 +121,25 @@
     }
   }
 }
+
+/* Text link (design system §8): graphite, 1px underline offset 3px; hover inks it. */
+@utility link {
+  color: var(--color-graphite-900);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-graphite-900);
+  transition:
+    color 200ms var(--ease-ink),
+    text-decoration-color 200ms var(--ease-ink);
+
+  &:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+  }
+
+  &[aria-current="page"] {
+    text-decoration-color: var(--color-ink);
+    text-decoration-thickness: 2px;
+  }
+}

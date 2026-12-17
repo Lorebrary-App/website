@@ -1,4 +1,13 @@
-// Temporary until task 3.1 (Home).
+// Temporary component sheet for Phase 2 review. Replaced by Home in task 3.1.
+import { ArtPlaceholder } from "@/components/ink/ArtPlaceholder";
+import { InkButton } from "@/components/ink/InkButton";
+import { InkSplat } from "@/components/ink/InkSplat";
+import { Prose } from "@/components/layout/Prose";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { legalMarkdown } from "@/content/legal";
+import { parseMarkdown } from "@/lib/markdown";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -10,8 +19,30 @@ export const metadata = buildMetadata({
 
 export default function Home() {
   return (
-    <main className="px-6 py-24">
-      <h1 className="text-display">Lorebrary</h1>
-    </main>
+    <>
+      <SkipLink />
+      <SiteHeader active="/contact" />
+      <main
+        id="main"
+        className="mx-auto max-w-[1200px] px-6 py-16 md:px-12 lg:px-16"
+      >
+        <h1 className="text-h1">Components</h1>
+        <div className="mt-10 flex flex-wrap items-center gap-8">
+          <InkSplat size={24} />
+          <InkSplat size={40} />
+          <InkSplat size={96} className="text-ink-horror" />
+          <InkButton>Notify me</InkButton>
+          <InkButton size="sm">Join the waitlist</InkButton>
+          <InkButton disabled>Joining…</InkButton>
+        </div>
+        <div className="mt-10 aspect-[3/2] max-w-xl">
+          <ArtPlaceholder />
+        </div>
+        <div className="mt-16 max-w-[760px]">
+          <Prose blocks={parseMarkdown(legalMarkdown()).slice(0, 8)} />
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

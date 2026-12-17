@@ -17,7 +17,7 @@ Work top to bottom. One task = one PR-sized change. Tick boxes as you go.
 - [x] 1.4 Art export pipeline; frontispiece variants.
 
 ## Phase 2 — Components
-- [ ] 2.1 `SkipLink`, `SiteHeader`, `SiteFooter`, `HomeChrome`, `Prose`.
+- [x] 2.1 `SkipLink`, `SiteHeader`, `SiteFooter`, `HomeChrome`, `Prose`.
 - [x] 2.2 `InkSplat`, `InkButton`.
 - [ ] 2.3 `lib/validate.ts` + tests; `TextField`, `WaitlistForm`, `ContactForm` (mock API in dev).
 
