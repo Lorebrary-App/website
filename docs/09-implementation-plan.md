@@ -64,7 +64,7 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] M1 Motion (vanilla API, lazy chunk); ink bleed headings, eyebrow specks, ink hover on buttons.
 - [x] M2 Hero ink-drop intro with a pre-paint hold and 3s failsafe.
 - [x] M3 Library grows on scroll (`#grand-library`, ten engravings); buildings rise by stage.
-- [x] M4 Playable Inklings; page-turn "Inside the app" gallery with two-sided leaves hinged at the spine.
+- [x] M4 Playable Inklings; page-turn "Inside the app" gallery with two-sided leaves hinged at the spine and the same slim phone frame as the hero.
 - [x] M5 e2e: showpieces with motion, CSP/console check, reduced-motion and no-JS fallbacks; docs.
 
 ## Phase 10 — Intro splash and motion refinement (owner, 2026-12-17, D-22, D-23)
@@ -80,7 +80,7 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] A1 D-24 recorded; AGENTS.md rule 6, CLAUDE.md, PRODUCT.md and docs/07 updated (owner-made AI art, `public/art/poc/` only).
 - [x] A2 Owner's round-1 images processed with ImageMagick into `public/art/poc/` (ink masks tinted with grainy edges; line art levelled and multiplied into the paper).
 - [x] A3 Splash: crown splash at impact, three-stage soaking flood, blot-shaped mask hole (`-webkit-mask-composite: xor` confirmed in WebKit), preloads only when it plays.
-- [x] A4 Hero: the book-city with the World phone in front (Inklings phone leaves the hero, owner-approved); 600w/861w srcset; city rises out of the book after the splash.
+- [x] A4 Hero: the book-city with the World phone in front (Inklings phone leaves the hero, owner-approved); phone with proportional corners, slim ink bezel and subtle side buttons at every width; 600w/861w srcset; city rises out of the book after the splash.
 - [x] A5 City band at the end of Genres (`CityScene`): 1440px cap, art-height on phones, strong desktop parallax; e2e for drift, phones, reduced motion, no JS; recordings in `captures/ai-poc/`.
 - [ ] A6 Round 2 (after 05:30): `ink-bleed-4` (`.sp-bleed-4`), portrait city layers (`mobile` in `CityScene`, phone parallax amounts then), `ink-wash` (`--sp-ink-fill`).
 

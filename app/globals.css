@@ -1246,6 +1246,38 @@ html[data-splash="play"] {
   border-color: currentColor;
 }
 
+/* The book and hero use the same ink frame, sized to each illustration. */
+.phone-frame {
+  position: relative;
+  border: 1px solid var(--color-ink);
+  border-radius: 15% / 7.3%;
+  background: var(--color-ink);
+  padding: 0.5px;
+}
+.phone-frame img {
+  border-radius: 14% / 6.6%;
+}
+.phone-frame::before,
+.phone-frame::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  left: -2px;
+  width: 2px;
+  height: 11%;
+  opacity: 0.65;
+  border-radius: 1px;
+  background: var(--color-ink);
+}
+.phone-frame::after {
+  inset: 31% -2px auto auto;
+  height: 8%;
+}
+.book-page .phone-frame {
+  width: min(16rem, 100%);
+  padding: 1.5px;
+}
+
 /*
  * Page-turn gallery (components/motion/PageBook.tsx). Without JS: a scroll-snap strip of captioned
  * screens, controls hidden. With JS: an open book, text page left of the spine, screenshot pages
@@ -1299,9 +1331,6 @@ html[data-splash="play"] {
   }
   .book-controls {
     display: block;
-  }
-  .book-page img {
-    width: min(16rem, 100%);
   }
   .book-turn {
     display: inline-grid;

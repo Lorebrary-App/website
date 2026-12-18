@@ -160,8 +160,12 @@ export default function Home() {
                 data-enter="art"
                 className="block h-auto w-full mix-blend-multiply"
               />
-              <div className="absolute right-[3%] -bottom-[16%] z-10 w-[24%]">
-                <Shot id={hero.shot} data-drift="12" data-enter="shot" />
+              <div
+                className="absolute right-[3%] -bottom-[16%] z-10 w-[24%]"
+                data-drift="12"
+                data-enter="shot"
+              >
+                <Shot id={hero.shot} />
               </div>
             </div>
           </div>
@@ -459,32 +463,18 @@ function Words({ text }: { text: string }) {
   ));
 }
 
-/** An app screenshot in a thin ink frame with the phone's rounded corners. */
-function Shot({
-  id,
-  eager = false,
-  className = "",
-  ...rest
-}: {
-  id: ScreenId;
-  eager?: boolean;
-  className?: string;
-  /** Hero parallax (ScrollStory). */
-  "data-drift"?: string;
-  /** Entrance after the launch splash (globals.css). */
-  "data-enter"?: string;
-}) {
+/** Keep the screen and its hardware together as the book turns. */
+function Shot({ id }: { id: ScreenId }) {
   return (
-    <Art
-      src={`/screens/${id}.webp`}
-      width={540}
-      height={1175}
-      alt={screens[id].alt}
-      loading={eager ? "eager" : undefined}
-      fetchPriority={eager ? "high" : undefined}
-      {...rest}
-      className={`block h-auto w-full rounded-[1.75rem] border-[1.5px] border-ink bg-card ${className}`}
-    />
+    <div className="phone-frame">
+      <Art
+        src={`/screens/${id}.webp`}
+        width={540}
+        height={1175}
+        alt={screens[id].alt}
+        className="block h-auto w-full bg-card"
+      />
+    </div>
   );
 }
 
