@@ -47,13 +47,52 @@ export function PageBook({
         e.preventDefault();
       }}
     >
-      <div className="book-text">
-        <p className="font-caps text-eyebrow text-ink-3">
-          {index + 1} of {pages.length}
-        </p>
-        <h3 className="mt-3 text-h3 text-ink">{page.caption}</h3>
-        <p className="mt-2 text-body text-ink-2">{page.note}</p>
-        <div className="mt-6 flex gap-3">
+      <ul
+        className="book-pages"
+        tabIndex={0}
+        aria-label={label}
+        onPointerDown={(e) => (swipe.current = e.clientX)}
+        onPointerUp={(e) => {
+          if (swipe.current === null) return;
+          const dx = e.clientX - swipe.current;
+          swipe.current = null;
+          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        }}
+      >
+        {pages.map((p, i) => (
+          <li
+            key={p.id}
+            className="book-spread"
+            aria-hidden={ready && i !== index ? true : undefined}
+          >
+            <div
+              className="book-text"
+              data-folded={i > index ? "" : undefined}
+              data-current={i === index ? "" : undefined}
+            >
+              <div>
+                <p className="font-caps text-eyebrow text-ink-3">
+                  {i + 1} of {pages.length}
+                </p>
+                <h3 className="mt-3 text-h3 text-ink">{p.caption}</h3>
+                <p className="mt-2 text-body text-ink-2">{p.note}</p>
+              </div>
+            </div>
+            <figure
+              className="book-page"
+              data-folded={i < index ? "" : undefined}
+              data-current={i === index ? "" : undefined}
+            >
+              {p.shot}
+              <figcaption className="book-caption mt-3 text-center font-caps text-eyebrow text-ink-3">
+                {p.caption}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div className="book-controls">
+        <div className="flex gap-3">
           <button
             type="button"
             onClick={() => go(index - 1)}
@@ -77,35 +116,6 @@ export function PageBook({
           {ready && `Screen ${index + 1} of ${pages.length}: ${page.caption}`}
         </p>
       </div>
-      <ul
-        className="book-pages"
-        tabIndex={0}
-        aria-label={label}
-        onPointerDown={(e) => (swipe.current = e.clientX)}
-        onPointerUp={(e) => {
-          if (swipe.current === null) return;
-          const dx = e.clientX - swipe.current;
-          swipe.current = null;
-          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-        }}
-      >
-        {pages.map((p, i) => (
-          <li
-            key={p.id}
-            className="book-page"
-            data-turned={i < index ? "" : undefined}
-            data-current={i === index ? "" : undefined}
-            aria-hidden={ready && i !== index ? true : undefined}
-          >
-            <figure>
-              {p.shot}
-              <figcaption className="book-caption mt-3 text-center font-caps text-eyebrow text-ink-3">
-                {p.caption}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

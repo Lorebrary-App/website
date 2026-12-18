@@ -64,7 +64,7 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] M1 Motion (vanilla API, lazy chunk); ink bleed headings, eyebrow specks, ink hover on buttons.
 - [x] M2 Hero ink-drop intro with a pre-paint hold and 3s failsafe.
 - [x] M3 Library grows on scroll (`#grand-library`, ten engravings); buildings rise by stage.
-- [x] M4 Playable Inklings; page-turn "Inside the app" gallery.
+- [x] M4 Playable Inklings; page-turn "Inside the app" gallery with two-sided leaves hinged at the spine.
 - [x] M5 e2e: showpieces with motion, CSP/console check, reduced-motion and no-JS fallbacks; docs.
 
 ## Phase 10 — Intro splash and motion refinement (owner, 2026-12-17, D-22, D-23)

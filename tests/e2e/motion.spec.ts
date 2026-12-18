@@ -301,6 +301,21 @@ test.describe("showpieces with motion allowed", () => {
     await book.getByRole("button", { name: "Next screen" }).focus();
     await page.keyboard.press("ArrowRight");
     await expect(book.getByText("3 of 5", { exact: true })).toBeVisible();
+    if (page.viewportSize()!.width >= 768) {
+      const face = book.locator(".book-page[data-current]");
+      const reverse = book.locator(".book-text[data-current]");
+      await expect(reverse).toHaveCSS("transform", "none");
+      const left = (await reverse.boundingBox())!;
+      const right = (await face.boundingBox())!;
+      expect(Math.abs(left.x + left.width - right.x)).toBeLessThan(1);
+      expect(Math.abs(left.width - right.width)).toBeLessThan(1);
+    }
+    await page.keyboard.press("ArrowLeft");
+    await expect(book.getByText("2 of 5", { exact: true })).toBeVisible();
+    await expect(book.locator(".book-page").nth(1)).toHaveAttribute(
+      "data-current",
+      "",
+    );
   });
 });
 
