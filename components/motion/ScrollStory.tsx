@@ -9,7 +9,8 @@ import { loadMotion, reducedMotion } from "./load";
  * - [data-drift="6"]: art drifts up that many % of its height while its [data-drift-root] scrolls
  *   away (parallax), from 768px wide only.
  * - [data-drift-pass="20"]: a layer moves from -20% to +20% of its height across its root's whole
- *   pass through the viewport, so it lags the page like something far away (the city band), 768px+.
+ *   pass through the viewport, so it lags the page like something far away (the city band), 768px+;
+ *   [data-drift-pass-sm] sets the amount below 768px (none: still).
  * - [data-ink-words]: its [data-word] spans ink in one after another as the line scrolls up.
  * Nothing is hidden before this runs, so no JS and reduced motion keep the plain final page.
  * Renders nothing.
@@ -24,11 +25,11 @@ export function ScrollStory() {
         if (cancelled) return;
         // shortcut: checked once at load, not on resize; fine for a phone/desktop split.
         const wide = matchMedia("(min-width: 768px)").matches;
-        if (wide)
-          for (const el of document.querySelectorAll<HTMLElement>(
-            "[data-drift-pass]",
-          )) {
-            const d = el.dataset.driftPass;
+        for (const el of document.querySelectorAll<HTMLElement>(
+          "[data-drift-pass], [data-drift-pass-sm]",
+        )) {
+          const d = wide ? el.dataset.driftPass : el.dataset.driftPassSm;
+          if (d)
             stops.push(
               scroll(
                 animate(el, { y: [`-${d}%`, `${d}%`] }, { ease: "linear" }),
@@ -38,7 +39,7 @@ export function ScrollStory() {
                 },
               ),
             );
-          }
+        }
         if (wide)
           for (const el of document.querySelectorAll<HTMLElement>(
             "[data-drift]",

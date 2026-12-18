@@ -373,7 +373,7 @@
  *   0.75–1.18s it lands and bursts into a crown that sinks back; specks fly; a droplet hops
  *   1.00–1.85s the ink pools        1.60–2.42s the pool draws in as the crest rises out of it
  *   2.20–3.01s "Lorebrary" writes itself (outline, then ink)      3.01–3.33s hold
- *   3.33–3.80s the mark tightens and ink soaks across the screen in three stages; 3.80–3.90s full ink
+ *   3.33–3.80s the mark tightens and ink (a levelled wash) soaks across the screen in four stages; 3.80–3.90s full ink
  *   3.90–4.42s a blot-shaped hole opens and uncovers the site, which enters as it opens
  * The crown and the flood and hole shapes are the owner's AI proof-of-concept art (D-24, art/poc).
  * The head script follows this timeline by its events (sp-sheet start = "reveal", end = "done"),
@@ -395,9 +395,11 @@ html[data-splash="play"] {
     26vmin,
     220px
   ); /* crest size; everything on the stage scales from it */
-  /* The one place the flood's fill is set. Round 2: url(/art/poc/ink-wash.webp) center / cover,
-     then the colour as a fallback. */
-  --sp-ink-fill: var(--color-ink);
+  /* The one place the flood's fill is set: the owner's ink wash (D-24), levelled to the ink token.
+     At full cover it is one image as tall as the screen's longer side, so no repeat shows; it tiles
+     seamlessly, so the growing stages never show its edge. The token shows until it loads. */
+  --sp-ink-fill: url(/art/poc/ink-wash.webp) center / auto 100vmax repeat
+    var(--color-ink);
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -655,24 +657,35 @@ html[data-splash="play"] {
     mask-repeat: no-repeat;
     mask-size: contain;
   }
+  /* Each stage's wash is sized by the scale the stage ends at, so the texture keeps one size on
+     screen; at stage 4's end it lines up exactly with the sheet's (auto 100vmax, centred). */
   .sp-bleed-1 {
     mask-image: url(/art/poc/ink-bleed-1.webp);
+    background-size: auto 100vmax;
     animation:
       sp-bleed-1 130ms cubic-bezier(0.3, 0, 0.7, 1) 3.42s forwards,
       sp-gone 1ms 3.91s forwards;
   }
   .sp-bleed-2 {
     mask-image: url(/art/poc/ink-bleed-2.webp);
+    background-size: auto calc(100vmax / 1.4);
     animation:
       sp-bleed-2 160ms cubic-bezier(0.3, 0, 0.7, 1) 3.5s forwards,
       sp-gone 1ms 3.91s forwards;
   }
-  /* Stage 3 grows until its white corner pockets have left the screen. Round 2's ink-bleed-4 slots
-     in as .sp-bleed-4 (mask url, a 3.70s start) and reaches full cover at a smaller scale. */
   .sp-bleed-3 {
     mask-image: url(/art/poc/ink-bleed-3.webp);
+    background-size: auto calc(100vmax / 1.4);
     animation:
-      sp-bleed-3 200ms cubic-bezier(0.4, 0, 0.8, 0.6) 3.6s forwards,
+      sp-bleed-3 140ms cubic-bezier(0.3, 0, 0.7, 1) 3.6s forwards,
+      sp-gone 1ms 3.91s forwards;
+  }
+  /* Stage 4 soaks past every edge; its corner pockets leave any screen by scale 1.4. */
+  .sp-bleed-4 {
+    mask-image: url(/art/poc/ink-bleed-4.webp);
+    background-size: auto calc(100vmax / 1.4);
+    animation:
+      sp-bleed-4 120ms cubic-bezier(0.4, 0, 0.8, 0.6) 3.68s forwards,
       sp-gone 1ms 3.91s forwards; /* holds the full ink until the sheet takes over */
   }
   /* The ink sheet with a hole the shape of stage 2 of the blot: its satellite drops open small
@@ -1003,13 +1016,28 @@ html[data-splash="play"] {
     scale: 1.4;
   }
 }
-/* 2.3: stage 3's solid core then reaches past the corners of any viewport. */
+/* Stages hand over where their footprints match (scale x the square root of the ink's coverage). */
 @keyframes sp-bleed-3 {
   from {
     scale: 1;
   }
   to {
-    scale: 2.3;
+    scale: 1.4;
+  }
+}
+/* Stage 4's ink runs to the edges of its square box: from 1.02 that box is wider than the screen's
+   longer side, so its straight edges never show. 1.4: its solid ink covers a square screen (1.38). */
+@keyframes sp-bleed-4 {
+  /* Soaks in over its first 50ms: the last paper margins darken rather than vanish in one frame. */
+  from {
+    scale: 1.02;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    scale: 1.4;
   }
 }
 @keyframes sp-sheet {
@@ -1246,9 +1274,9 @@ html[data-splash="play"] {
   border-color: currentColor;
 }
 
-/* The book and hero use the same ink frame, sized to each illustration. */
+/* The book and hero use the same ink frame, sized to each illustration: a 1px bezel only, no
+   hardware (DESIGN.md: no device mockups). */
 .phone-frame {
-  position: relative;
   border: 1px solid var(--color-ink);
   border-radius: 15% / 7.3%;
   background: var(--color-ink);
@@ -1256,22 +1284,6 @@ html[data-splash="play"] {
 }
 .phone-frame img {
   border-radius: 14% / 6.6%;
-}
-.phone-frame::before,
-.phone-frame::after {
-  content: "";
-  position: absolute;
-  top: 25%;
-  left: -2px;
-  width: 2px;
-  height: 11%;
-  opacity: 0.65;
-  border-radius: 1px;
-  background: var(--color-ink);
-}
-.phone-frame::after {
-  inset: 31% -2px auto auto;
-  height: 8%;
 }
 .book-page .phone-frame {
   width: min(16rem, 100%);

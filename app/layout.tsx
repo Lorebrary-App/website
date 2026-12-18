@@ -55,14 +55,19 @@ const beaconToken = process.env.CF_BEACON_TOKEN;
 // not. The site is inert while it plays, set once React has hydrated (InkReveal fires lb-hydrated):
 // inert added before hydration is an attribute React did not render, a hydration mismatch. Until
 // then the paper covers the site and Skip is the first Tab stop. A 6s failsafe ends it whatever happens.
+// On every page it first holds any form submit made before React has hydrated (a tap on a slow
+// phone): the browser default would reload the page with the email in the URL and send nothing.
+// The held submit is sent through React's handler as soon as it hydrates.
 const introScript = `(function(){var d=document.documentElement;d.dataset.js='';
+var h=0,q=null;addEventListener('lb-hydrated',function(){h=1;var f=q;q=null;if(f)f.requestSubmit()});
+addEventListener('submit',function(e){if(!h){e.preventDefault();q=e.target}},true);
 if(location.pathname!=='/'||location.hash)return;var s=0;
 try{s=!sessionStorage.getItem('lb-splash');sessionStorage.setItem('lb-splash','1')}catch(e){}if(!s)return;
 var on=function(v){return d.dataset.splash===v},st=function(v){d.dataset.splash=v},
 site=function(f){var c=document.body?document.body.children:[];for(var i=0;i<c.length;i++)if(!c[i].classList.contains('splash'))c[i].inert=f},
 end=function(){if(on('done'))return;st('done');site(false);var a=document.activeElement;if(a&&a.closest&&a.closest('.splash'))a.blur()},
 skip=function(){if(on('play')||on('reveal')){st('skip');site(false);setTimeout(end,220)}};
-st('play');(matchMedia('(prefers-reduced-motion: reduce)').matches?['crest-240']:['ink/drop','poc/ink-crown','ink/splat','crest-240','poc/ink-bleed-1*','poc/ink-bleed-2*','poc/ink-bleed-3*']).forEach(function(n){
+st('play');(matchMedia('(prefers-reduced-motion: reduce)').matches?['crest-240']:['ink/drop','poc/ink-crown','ink/splat','crest-240','poc/ink-bleed-1*','poc/ink-bleed-2*','poc/ink-bleed-3*','poc/ink-bleed-4*','poc/ink-wash']).forEach(function(n){
 var l=document.createElement('link'),m=n.slice(-1)==='*';l.rel='preload';l.as='image';if(m)l.crossOrigin='anonymous';l.href='/art/'+n.replace('*','')+'.webp';document.head.appendChild(l)});
 addEventListener('lb-hydrated',function(){if(on('play'))site(true)});
 addEventListener('keydown',function(e){if(e.key==='Escape')skip()},true);

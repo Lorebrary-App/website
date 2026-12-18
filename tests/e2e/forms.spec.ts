@@ -190,3 +190,25 @@ test.describe("real Pages Functions (mock Brevo adapter, no API key)", () => {
     ).toBeVisible();
   });
 });
+
+// A tap before React hydrates (slow phone) must not fall back to the browser's GET submit, which
+// reloads the page with the email in the URL; the head script holds it and sends it once hydrated.
+test("a submit before hydration is held, then sent; the email never reaches the URL", async ({
+  page,
+}) => {
+  const bodies = await mockApi(page, "/api/waitlist", { status: 200 });
+  await page.route("**/_next/static/chunks/*.js", async (r) => {
+    await new Promise((done) => setTimeout(done, 1500));
+    await r.continue();
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const form = page.locator("#waitlist");
+  await form.getByLabel("Join the waitlist").fill("reader@example.com");
+  await form.getByRole("button", { name: "Notify me" }).click();
+  await expect(page.locator('#waitlist[role="status"]')).toHaveText(
+    "Almost there. Check your inbox to confirm your email.",
+    { timeout: 10_000 },
+  );
+  expect(page.url()).not.toContain("reader");
+  expect(bodies).toEqual([{ email: "reader@example.com", company: "" }]);
+});

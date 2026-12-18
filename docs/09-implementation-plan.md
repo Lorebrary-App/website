@@ -80,9 +80,10 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] A1 D-24 recorded; AGENTS.md rule 6, CLAUDE.md, PRODUCT.md and docs/07 updated (owner-made AI art, `public/art/poc/` only).
 - [x] A2 Owner's round-1 images processed with ImageMagick into `public/art/poc/` (ink masks tinted with grainy edges; line art levelled and multiplied into the paper).
 - [x] A3 Splash: crown splash at impact, three-stage soaking flood, blot-shaped mask hole (`-webkit-mask-composite: xor` confirmed in WebKit), preloads only when it plays.
-- [x] A4 Hero: the book-city with the World phone in front (Inklings phone leaves the hero, owner-approved); phone with proportional corners, slim ink bezel and subtle side buttons at every width; 600w/861w srcset; city rises out of the book after the splash.
+- [x] A4 Hero: the book-city with the World phone in front (Inklings phone leaves the hero, owner-approved); phone with proportional corners, a slim 1px ink bezel at every width, no hardware (no device mockups); 600w/861w srcset; city rises out of the book after the splash.
 - [x] A5 City band at the end of Genres (`CityScene`): 1440px cap, art-height on phones, strong desktop parallax; e2e for drift, phones, reduced motion, no JS; recordings in `captures/ai-poc/`.
-- [ ] A6 Round 2 (after 05:30): `ink-bleed-4` (`.sp-bleed-4`), portrait city layers (`mobile` in `CityScene`, phone parallax amounts then), `ink-wash` (`--sp-ink-fill`).
+- [x] A6 Round 2: `ink-bleed-4` (`.sp-bleed-4`, full cover from stage 4), `ink-wash` (`--sp-ink-fill`, levelled to the ink token), portrait city layers (`mobile` in `CityScene`, phone parallax ±12% / ±5%); mid and front layers occlude (paper inside their silhouettes); recordings in `captures/ai-poc-r2/`.
+- [x] A7 Fixes on emsNikac's commits: form submits made before hydration are held and sent once React is ready (no email in the URL); phone-frame side buttons removed (no device mockups).
 
 ## Phase 5 — Human gates (not agent work)
 - [ ] Brevo account: list, DOI template, verified sender, API key, 2FA on (RELEASE.md section 2)

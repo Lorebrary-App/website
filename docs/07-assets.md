@@ -29,14 +29,15 @@ repo); processed once with ImageMagick (`magick`), no new dependency. **To remov
 
 | File | Source | Processing | Size | Used in |
 |---|---|---|---|---|
-| `ink-bleed-1.webp`, `ink-bleed-2.webp`, `ink-bleed-3.webp` | `ink-bleed/ink-bleed-1…3.png` (1024², black on white) | gray, 2.2px blur, grain noise, soft level ramp (stippled feathered edge like the app splat); shape as alpha, filled with ink #24201c | 1024², 7 / 15 / 47 KB | Launch splash flood (three stages) and the reveal hole (stage 2), as CSS masks; preloaded only when the splash plays |
+| `ink-bleed-1.webp` … `ink-bleed-4.webp` | `ink-bleed/ink-bleed-1…4.png` (1024², black on white; stage 4 from round 2) | gray, 2.2px blur, grain noise, soft level ramp (stippled feathered edge like the app splat); shape as alpha, filled with ink #24201c | 1024², 7 / 15 / 47 / 26 KB | Launch splash flood (four stages; stage 4 gives full cover) and the reveal hole (stage 2), as CSS masks; preloaded only when the splash plays |
+| `ink-wash.webp` | `ink-wash/ink-wash.png` (1344×756, round 2) | each channel shifted so its mean lands on the ink token (source mean rgb(19,12,9) → 36,32,28), texture kept; tiles seamlessly | 1344×756, 22 KB | Launch splash flood and sheet fill (`--sp-ink-fill`), one image as tall as the screen's longer side at full cover; preloaded only when the splash plays |
 | `ink-crown.webp` | `ink-drop/ink-drop-4.png` (the crown splash) | as the masks (1.2px blur), trimmed, 320px wide | 320×138, 4 KB | Launch splash impact; preloaded only when it plays |
 | `world-from-a-book.webp`, `world-from-a-book-600.webp` | `hero/world-from-a-book.png` (1152×864) | white point 92% (removes the background pattern), cropped to the book (861×594), opaque; multiplied into the paper on the site | 861×594, 70 KB; 600×414, 36 KB (1× screens, srcset) | Hero art (eager, high priority), the app's World screen in front of it |
-| `city-back.webp`, `city-mid.webp`, `city-front.webp` | `city-layers/city-back|mid|front.png` (1344×756) | white point 96.5%, opaque, same canvas so they stay aligned; multiplied into the paper | 1344×756, 17 / 78 / 49 KB | City band at the end of Genres (`CityScene`, lazy, decorative), parallax from 768px |
+| `city-back.webp`, `city-mid.webp`, `city-front.webp` | `city-layers/city-back|mid|front.png` (1344×756) | white point 96.5% (removes the background pattern), same canvas so they stay aligned. Back: opaque, multiplied into the paper. Mid and front (occluding): the white connected to the image edges is transparent (silhouette found after closing line gaps: 3px dilate, fill from the border, 2px erode, 0.7px feather); inside it, paper #ece3cf with the lines multiplied on, so each hides the layer behind it | 1344×756, 17 / 80 / 51 KB | City band at the end of Genres (`CityScene`, lazy, decorative), from 768px |
+| `city-back-m.webp`, `city-mid-m.webp`, `city-front-m.webp` | `city-layers-mobile/city-back|mid|front-m.png` (756×1344, round 2) | as the desktop set (back opaque and multiplied; mid and front occluding) | 756×1344, 30 / 81 / 48 KB | The same band under 768px (`<picture>` source), phone parallax |
 
-Not used: `ink-drop-1…3` (the app's own drop stays), `_rejected/`. Round 2 slots: `ink-bleed-4` → `.sp-bleed-4` in the
-splash CSS; `city-layers-mobile/*-m.png` → the `mobile` field of each layer in `CityScene` (served under 768px);
-`ink-wash.png` → `--sp-ink-fill`. Sharpness: the city layers show up to ~1140 CSS px, so on 2× screens they are
+Not used: `ink-drop-1…3` (the app's own drop stays), `_rejected/`. Round 2 (2026-12-18) is in: `ink-bleed-4` →
+`.sp-bleed-4`, the portrait layers → `mobile` in `CityScene`, `ink-wash` → `--sp-ink-fill`. Sharpness: the city layers show up to ~1140 CSS px, so on 2× screens they are
 enlarged ~1.7× and read slightly soft; a ~2300px source would be crisp.
 
 ## App screenshots in `public/screens/`

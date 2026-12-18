@@ -418,16 +418,42 @@ test.describe("city band with motion allowed", () => {
     expect([f1, f2]).toEqual([0, 0]);
   });
 
-  test("phones: a still image as tall as the art", async ({ page }, info) => {
+  test("phones: the portrait set, drifting less (back ±12%, mid ±5%)", async ({
+    page,
+  }, info) => {
     test.skip(info.project.name !== "chromium-390", "phone layout");
     await page.goto("/");
     const band = page.locator("[data-drift-root]:has(.city-layer)");
     const box = (await band.boundingBox())!;
-    expect(Math.abs(box.height - (box.width * 756) / 1344)).toBeLessThan(2);
+    expect(Math.abs(box.height - (box.width * 1344) / 756)).toBeLessThan(2);
+    const h = box.height;
     await scrollCity(page, 0.1);
-    expect(await cityLayers(page)).toEqual([0, 0, 0]);
+    await expect
+      .poll(async () => (await cityLayers(page))[0])
+      .toBeLessThan(-0.07 * h);
+    const [, m1, f1] = await cityLayers(page);
     await scrollCity(page, 0.9);
-    expect(await cityLayers(page)).toEqual([0, 0, 0]);
+    await expect
+      .poll(async () => (await cityLayers(page))[0])
+      .toBeGreaterThan(0.07 * h);
+    const [b2, m2, f2] = await cityLayers(page);
+    expect(b2).toBeLessThan(0.13 * h);
+    expect(m1).toBeLessThan(-0.025 * h);
+    expect(m2).toBeGreaterThan(0.025 * h);
+    expect([f1, f2]).toEqual([0, 0]);
+    for (const l of await page.locator(".city-layer").all())
+      expect(await l.evaluate((i: HTMLImageElement) => i.currentSrc)).toMatch(
+        /-m\.webp$/,
+      );
+  });
+
+  // Mid and front hide what is behind them (paper inside their silhouettes); only the back multiplies.
+  test("only the back layer is multiplied into the paper", async ({ page }) => {
+    await page.goto("/");
+    const blends = await page.$$eval(".city-layer", (ls) =>
+      ls.map((l) => getComputedStyle(l).mixBlendMode),
+    );
+    expect(blends).toEqual(["multiply", "normal", "normal"]);
   });
 });
 

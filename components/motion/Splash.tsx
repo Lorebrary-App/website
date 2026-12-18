@@ -107,12 +107,13 @@ export function Splash() {
           Skip intro
         </button>
       </div>
-      {/* The flood: three stages of one ink blot soaking outward (owner's AI proof-of-concept masks,
+      {/* The flood: four stages of one ink blot soaking outward (owner's AI proof-of-concept masks,
           D-24), then the ink sheet whose blot-shaped hole uncovers the site. */}
       <div aria-hidden="true" className="sp-flood">
         <div className="sp-bleed sp-bleed-1" />
         <div className="sp-bleed sp-bleed-2" />
         <div className="sp-bleed sp-bleed-3" />
+        <div className="sp-bleed sp-bleed-4" />
         <div className="sp-sheet" />
       </div>
     </div>
