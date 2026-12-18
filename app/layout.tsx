@@ -52,7 +52,9 @@ const beaconToken = process.env.CF_BEACON_TOKEN;
 // flood's mask images, marked *, in CORS mode as CSS fetches masks). It
 // follows the CSS by its events: sp-sheet start = "reveal" (the site enters), its end or the calm
 // version's end = "done". The Skip button and Esc skip it ("skip": a 220ms fade); scrolling does
-// not. The site is inert while it plays; a 6s failsafe ends it whatever happens.
+// not. The site is inert while it plays, set once React has hydrated (InkReveal fires lb-hydrated):
+// inert added before hydration is an attribute React did not render, a hydration mismatch. Until
+// then the paper covers the site and Skip is the first Tab stop. A 6s failsafe ends it whatever happens.
 const introScript = `(function(){var d=document.documentElement;d.dataset.js='';
 if(location.pathname!=='/'||location.hash)return;var s=0;
 try{s=!sessionStorage.getItem('lb-splash');sessionStorage.setItem('lb-splash','1')}catch(e){}if(!s)return;
@@ -62,7 +64,7 @@ end=function(){if(on('done'))return;st('done');site(false);var a=document.active
 skip=function(){if(on('play')||on('reveal')){st('skip');site(false);setTimeout(end,220)}};
 st('play');(matchMedia('(prefers-reduced-motion: reduce)').matches?['crest-240']:['ink/drop','poc/ink-crown','ink/splat','crest-240','poc/ink-bleed-1*','poc/ink-bleed-2*','poc/ink-bleed-3*']).forEach(function(n){
 var l=document.createElement('link'),m=n.slice(-1)==='*';l.rel='preload';l.as='image';if(m)l.crossOrigin='anonymous';l.href='/art/'+n.replace('*','')+'.webp';document.head.appendChild(l)});
-addEventListener('DOMContentLoaded',function(){if(on('play'))site(true)});
+addEventListener('lb-hydrated',function(){if(on('play'))site(true)});
 addEventListener('keydown',function(e){if(e.key==='Escape')skip()},true);
 addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('.sp-skip'))skip()},true);
 addEventListener('animationstart',function(e){if(e.animationName==='sp-sheet'&&on('play')){st('reveal');site(false)}});

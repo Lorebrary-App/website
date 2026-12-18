@@ -10,6 +10,11 @@ import { useEffect } from "react";
  */
 export function InkReveal() {
   const pathname = usePathname(); // re-scan after client-side navigation
+  // Tells the launch splash script (app/layout.tsx) that React has hydrated, so it can make the
+  // site inert without changing the HTML React is about to compare against.
+  useEffect(() => {
+    window.dispatchEvent(new Event("lb-hydrated"));
+  }, []);
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement | SVGElement>(
       "[data-reveal]:not([data-revealed])",

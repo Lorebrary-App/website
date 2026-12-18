@@ -50,7 +50,7 @@ test.describe("launch splash with motion allowed", () => {
     await expect(page.locator(".sp-paper")).toBeVisible();
     const inert = () =>
       page.locator("main").evaluate((el) => (el as HTMLElement).inert);
-    expect(await inert()).toBe(true);
+    await expect.poll(inert).toBe(true); // set once React has hydrated
     await page.mouse.wheel(0, 900);
     await page.mouse.click(200, 200);
     await page.waitForTimeout(200);
