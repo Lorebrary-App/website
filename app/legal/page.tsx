@@ -32,7 +32,7 @@ export default function Legal() {
         <h1 className="mt-6 text-h1 text-ink">Legal &amp; privacy</h1>
         <p
           data-legal-text
-          className="mt-6 max-w-[40em] text-[17px] leading-[1.55] text-ink-3"
+          className="mt-6 max-w-[36em] text-[17px] leading-[1.55] text-ink-3"
         >
           {lastUpdated.text}
         </p>

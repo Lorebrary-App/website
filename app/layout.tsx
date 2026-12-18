@@ -46,9 +46,28 @@ export const metadata: Metadata = { metadataBase: new URL(site.url) };
 // Set CF_BEACON_TOKEN in the Pages build environment; without it no beacon is rendered.
 const beaconToken = process.env.CF_BEACON_TOKEN;
 
+// The launch splash (D-22, components/motion/Splash.tsx): first Home load of the session only, never
+// on a #hash or another page; no sessionStorage (private mode) means no splash. Before paint it sets
+// html[data-splash]="play" (CSS plays the timeline and locks scroll) and preloads its art (the
+// flood's mask images, marked *, in CORS mode as CSS fetches masks). It
+// follows the CSS by its events: sp-sheet start = "reveal" (the site enters), its end or the calm
+// version's end = "done". The Skip button and Esc skip it ("skip": a 220ms fade); scrolling does
+// not. The site is inert while it plays; a 6s failsafe ends it whatever happens.
 const introScript = `(function(){var d=document.documentElement;d.dataset.js='';
-if(location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-d.dataset.intro='pending';setTimeout(function(){d.dataset.intro='done'},3000)}})()`;
+if(location.pathname!=='/'||location.hash)return;var s=0;
+try{s=!sessionStorage.getItem('lb-splash');sessionStorage.setItem('lb-splash','1')}catch(e){}if(!s)return;
+var on=function(v){return d.dataset.splash===v},st=function(v){d.dataset.splash=v},
+site=function(f){var c=document.body?document.body.children:[];for(var i=0;i<c.length;i++)if(!c[i].classList.contains('splash'))c[i].inert=f},
+end=function(){if(on('done'))return;st('done');site(false);var a=document.activeElement;if(a&&a.closest&&a.closest('.splash'))a.blur()},
+skip=function(){if(on('play')||on('reveal')){st('skip');site(false);setTimeout(end,220)}};
+st('play');(matchMedia('(prefers-reduced-motion: reduce)').matches?['crest-240']:['ink/drop','poc/ink-crown','ink/splat','crest-240','poc/ink-bleed-1*','poc/ink-bleed-2*','poc/ink-bleed-3*']).forEach(function(n){
+var l=document.createElement('link'),m=n.slice(-1)==='*';l.rel='preload';l.as='image';if(m)l.crossOrigin='anonymous';l.href='/art/'+n.replace('*','')+'.webp';document.head.appendChild(l)});
+addEventListener('DOMContentLoaded',function(){if(on('play'))site(true)});
+addEventListener('keydown',function(e){if(e.key==='Escape')skip()},true);
+addEventListener('click',function(e){var t=e.target;if(t&&t.closest&&t.closest('.sp-skip'))skip()},true);
+addEventListener('animationstart',function(e){if(e.animationName==='sp-sheet'&&on('play')){st('reveal');site(false)}});
+addEventListener('animationend',function(e){if(e.animationName==='sp-sheet'||e.animationName==='sp-calm')end()});
+setTimeout(end,6000)})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -58,9 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning // data-js is set by the inline script below before React loads
     >
       <head>
-        {/* Before paint: lets CSS hide not-yet-revealed marks (without JS nothing is hidden), and
-            holds the Home hero for its ink-drop intro (HeroIntro). Never on a #hash, never under
-            reduced motion; a 3s failsafe shows the hero even if the intro never runs. */}
+        {/* Before paint: lets CSS hide not-yet-revealed marks (without JS nothing is hidden) and
+            starts the once-per-session launch splash on Home (see introScript). */}
         <script
           dangerouslySetInnerHTML={{
             __html: introScript,

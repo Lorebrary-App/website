@@ -123,16 +123,16 @@ Ink splats stay the brand's gesture, as in the app's Inklings: section markers b
 
 ## 8. Motion
 
-App tokens (`LbMotion`): quick 120ms, page 220ms, settle 600ms, draw 1600ms; easing `--ease-ink` = `cubic-bezier(0.2, 0.8, 0.2, 1)`,
+App tokens (`LbMotion`, D-23): the site uses **only** these four durations, as `--dur-quick/page/settle/draw` in `globals.css` and `dur` in `components/motion/tokens.ts`: quick 120ms, page 220ms, settle 600ms, draw 1600ms; easing `--ease-ink` = `cubic-bezier(0.2, 0.8, 0.2, 1)`,
 `--ease-pencil` = `cubic-bezier(0.45, 0, 0.2, 1)`.
 
 | Motion | Spec |
 |---|---|
-| Ink in (default reveal) | Opacity (and scale for splats and specks) once on entering the viewport, 600ms |
-| Ink bleed (section heads) | Blur 4px → 0 with opacity, 700–900ms: ink soaking into paper |
+| Ink in (default reveal) | Opacity (and scale for splats and specks) once on entering the viewport, settle. Steps that happen in order (`.ink-seq`) ink in 150ms apart; lists (`data-reveal="list"`) row by row, at most 300ms late |
+| Ink bleed (section heads) | Blur 4px → 0 with opacity, settle: ink soaking into paper. Quiet sections (`Section quiet`: features, who it's for, FAQ) only fade: no bleed, splat pop or rule draw |
 | Ink specks | Three app specks per eyebrow pop in after its splat (220–400ms delays) |
-| Rule draw | `stroke-dashoffset` on the hand-drawn rule, 1200ms |
-| Button hover | Ink spreads from the pointer inside the button (`.ink-layer`, `clip-path: circle()`, 320ms) and soaks back towards where it left; sepia under primary, ink under secondary. Mouse only |
+| Rule draw | `stroke-dashoffset` on the hand-drawn rule, draw |
+| Button hover | Ink spreads from the pointer inside the button (`.ink-layer`, `clip-path: circle()`, page) and soaks back towards where it left; sepia under primary, ink under secondary. Mouse only |
 | Button press | Scale 0.97, 120ms (app LbButton) |
 | Links | Underline thickens to 2px `ink`, 200ms |
 
@@ -140,17 +140,20 @@ App tokens (`LbMotion`): quick 120ms, page 220ms, settle 600ms, draw 1600ms; eas
 
 | Showpiece | Spec |
 |---|---|
-| Hero ink-drop intro | On load (Home, no `#hash`): crest rises, an ink drop falls onto the headline's last line and splashes into a faint splat (13% opacity, stays as a stain), words ink in one by one (blur → sharp, 70ms stagger), lead and form rise 8px, app screens rise 28px. ≤ 1.6s; H1 complete by ~1.2s. The form is never blocked. Held before paint by `html[data-intro="pending"]` with a 3s failsafe |
-| Library grows on scroll | `#grand-library`: 320vh track (220vh on phones), sticky frame; the ten Grand Library engravings ink in with scroll, the previous one lingering like pencil under ink; a thin progress rule fills. Engravings are multiplied into the paper (`sepia(.22) brightness(1.07) contrast(1.12)`) |
-| Building rises by stage | Genres: each stage engraving is drawn from the ground up (`clip-path` + blur) in turn as the row scrolls up; its numeral inks to sepia with a small pop. Reversible |
+| Launch splash (D-22) | First Home load of the session only (no `#hash`, never on other pages; `sessionStorage` `lb-splash`). Full-screen paper, the site hidden but rendered underneath; ~3.7s of CSS keyframes from first paint: drop swells and falls (anticipation, stretch) and bursts into a crown splash on impact (AI proof of concept, D-24) that sinks into the pool while four specks fly on arcs and a droplet hops; ink pools, then draws in to a faint stain as the crest rises out of it; "Lorebrary" pen-writes itself (outline, then ink); 0.3s hold; the mark tightens, ink soaks across the screen in three blot stages (AI masks, D-24), holds 0.1s, and a blot-shaped hole (CSS mask, `mask-composite: exclude` + `-webkit-mask-composite: xor`) uncovers the site (~4.4s in all). The site enters on `--ease-ink`, no bounce: header slides down (page), headline lines rise out of a fixed clip (settle, 80ms apart), the city rises out of the hero book through a feathered mask (800ms, +100ms), crest and the phone settle, lead, form and link fade up 8px. Scroll locked, site `inert`; Skip button (44px) and Esc end it in 220ms, scrolling does not. Reduced motion: the mark fades in on paper, holds, then the mark and the paper fade (0.8s), no movement. 6s failsafe. No JS: none. The one authored exception to the duration tokens |
+| Hero on later loads | Everything in place on load: no intro, no blur, no drop (D-22). The faint splat behind the last headline line is a static stain |
+| Library grows on scroll | `#grand-library`: 200vh track (150vh on phones), sticky frame; the ten Grand Library engravings build up with scroll: the current level stays fully inked, the next inks in over it, the one before fades under it like pencil under ink. The latest of the three captions shows under the drawing and drifts a few px against it; a thin progress rule fills. Engravings are multiplied into the paper (`sepia(.22) brightness(1.07) contrast(1.12)`) |
+| Building rises by stage | Genres: each stage engraving is drawn from the ground up (`clip-path` + blur) in turn as the row scrolls up; its numeral inks to sepia with a small pop, and the Horror tag (the building shown) is outlined in its ink while it rises. Reversible |
 | Playable Inklings | Faint talents whose parent is inked are buttons; click, tap, Enter or Space inks them (pop to 115%, three specks, line draws from the parent). "Start over" resets |
-| Page-turn gallery | "Inside the app" is an open book: text page, spine, screenshot pages. Next/Previous, arrow keys and swipe turn a page over the spine (`rotateY`, 720ms `--ease-pencil`). No autoplay |
+| Page-turn gallery | "Inside the app" is an open book: text page, spine, screenshot pages. Next/Previous, arrow keys and swipe turn a page over the spine (`rotateY`, settle, `--ease-pencil`). Phones: the screen comes first with the controls under it, sized to fit the screen, and pages cross-dissolve (page). No autoplay |
+| City band (D-23, D-24) | End of Genres: three AI city layers multiplied into the paper, capped at 1440px and centred, sides and foot fading into the paper; height follows the art (≈220px at 390), at most `clamp(420px, 70vh, 640px)` from 768px. From 768px the back layer moves -20%→+20% and the mid -8%→+8% of the band height across its pass; front fixed. Phones, reduced motion, no JS: still |
+| Scroll story (D-23) | `ScrollStory`, Motion `scroll(animate(…))` (native ScrollTimeline where supported): the hero art and phone drift up 4% and 12% as the hero scrolls away (768px and up); the "Why" pull line inks in word by word with scroll (opacity .5 → 1, blur 1.5px → 0, done by 70% of the viewport). Nothing is hidden before it runs |
 
 Rules:
 - Built with **Motion, vanilla API only** (`animate`, `scroll`, `stagger`; D-21), loaded lazily by `components/motion/load.ts`. Never `motion/react`: its components render `style=""` into the HTML, which the CSP blocks. CSS keyframes/transitions where they suffice (ink hover, Inklings, page turn).
 - Initial hidden states live in CSS, gated on `[data-js]` and `prefers-reduced-motion: no-preference`; every showpiece has a static fallback.
-- `prefers-reduced-motion: reduce` or no JS → everything appears at once: no intro, no pin (library shows three captioned levels), buildings whole, gallery turns instantly (no JS: a scroll strip).
-- No parallax, no scroll-jacking (the library pin scrolls at normal speed), no auto-playing carousels.
+- `prefers-reduced-motion: reduce` or no JS → everything appears at once (reduced motion still gets the calm 0.8s launch splash; no JS gets none): no pin (library shows three captioned levels), buildings whole, gallery turns instantly (no JS: a scroll strip).
+- Parallax only on art layers, subtle (≤ 12%), 768px and up (D-23); no scroll-jacking (the library pin scrolls at normal speed), no auto-playing carousels. Forms, FAQ answers, Legal and 404 have no scroll motion.
 
 ## 9. Components — visual rules
 

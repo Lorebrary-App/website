@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { WaitlistForm } from "@/components/forms/WaitlistForm";
 import { Art } from "@/components/ink/Art";
+import { CityScene } from "@/components/ink/CityScene";
 import { InklingsPath } from "@/components/ink/InklingsPath";
 import { InkSplat } from "@/components/ink/InkSplat";
 import { Rule } from "@/components/ink/Rule";
-import { HeroIntro } from "@/components/motion/HeroIntro";
 import { LibraryGrows } from "@/components/motion/LibraryGrows";
 import { PageBook } from "@/components/motion/PageBook";
+import { ScrollStory } from "@/components/motion/ScrollStory";
+import { Splash } from "@/components/motion/Splash";
 import { StagesRise } from "@/components/motion/StagesRise";
 import { ActiveSection } from "@/components/layout/ActiveSection";
 import { Section } from "@/components/layout/Section";
@@ -57,7 +59,9 @@ export default function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <Splash />
       <SkipLink />
+      <ScrollStory />
       <SiteHeader />
       <ActiveSection
         ids={[
@@ -74,7 +78,7 @@ export default function Home() {
       />
       <main id="main">
         {/* Hero, inside the spec's 14px hairline paper frame (docs/01 §4) */}
-        <div className="relative" data-intro-root>
+        <div className="relative" data-drift-root>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-[14px] hidden border border-rule md:block"
@@ -89,22 +93,24 @@ export default function Home() {
                 height={95}
                 alt=""
                 loading="eager"
-                data-intro="crest"
+                data-enter="crest"
                 className="mb-5 hidden size-20 md:block"
               />
               <p
-                data-intro="eyebrow"
+                data-enter="eyebrow"
                 className="font-caps text-eyebrow text-ink-3"
               >
                 {hero.eyebrow}
               </p>
               <h1 className="mt-6 font-display text-[clamp(46px,6vw,112px)] leading-[0.96] tracking-display text-ink">
-                <Words text="Every word" />
-                <br />
-                <Words text="you read" />
-                <br />
-                {/* The ink drop lands here; its splat stays behind the line as a faint stain. */}
-                <span className="relative inline-block">
+                <span data-enter="line" className="block">
+                  Every word
+                </span>{" "}
+                <span data-enter="line" className="block">
+                  you read
+                </span>{" "}
+                {/* A faint ink stain sits behind the last line. */}
+                <span data-enter="line" className="relative block w-fit">
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute top-1/2 left-[58%] -z-10 w-[1.9em] -translate-x-1/2 -translate-y-1/2 opacity-[0.13]"
@@ -115,46 +121,49 @@ export default function Home() {
                       height={320}
                       alt=""
                       loading="eager"
-                      data-intro="splat"
                       className="w-full"
                     />
                   </span>
-                  <Art
-                    src="/art/ink/drop.webp"
-                    width={66}
-                    height={96}
-                    alt=""
-                    loading="eager"
-                    data-intro-drop
-                    className="pointer-events-none absolute top-[10%] left-[58%] w-[0.22em] -translate-x-1/2 opacity-0"
-                  />
-                  <em className="text-ink-2">
-                    <Words text="builds a world." />
-                  </em>
+                  <em className="text-ink-2">builds a world.</em>
                 </span>
               </h1>
               <p
-                data-intro="lead"
+                data-enter="lead"
                 className="mt-6 max-w-[22em] text-[clamp(18px,1.3vw,22px)] leading-[1.5] text-ink-2"
               >
                 {hero.lead}
               </p>
-              <div data-intro="form" className="mt-8">
+              <div data-enter="form" className="mt-8">
                 <WaitlistForm id="waitlist" />
               </div>
               <a
                 href="#how-it-works"
+                data-enter="more"
                 className="mt-6 inline-flex min-h-11 items-center text-small link"
               >
                 {hero.secondary}
               </a>
             </div>
-            {/* Two app screens, the second tucked behind and to the right */}
-            <div className="relative mx-auto grid w-full max-w-[30rem] grid-cols-[1fr_0.82fr] items-start lg:max-w-none">
-              <Shot id={hero.shots[0]} eager intro className="relative z-10" />
-              <Shot id={hero.shots[1]} intro className="mt-[18%] -ml-[30%]" />
+            {/* The book that grows a city, multiplied into the paper, and the app's World screen
+                standing in front of its lower right: the idea, then the app that draws it. */}
+            <div className="relative mx-auto mb-[14%] w-full max-w-[34rem] lg:max-w-none">
+              <Art
+                src={hero.art.src}
+                srcSet={`${hero.art.src.replace(".webp", "-600.webp")} 600w, ${hero.art.src} 861w`}
+                sizes="(min-width: 768px) 550px, 85vw"
+                width={861}
+                height={594}
+                alt={hero.art.alt}
+                loading="eager"
+                fetchPriority="high"
+                data-drift="4"
+                data-enter="art"
+                className="block h-auto w-full mix-blend-multiply"
+              />
+              <div className="absolute right-[3%] -bottom-[16%] z-10 w-[24%]">
+                <Shot id={hero.shot} data-drift="12" data-enter="shot" />
+              </div>
             </div>
-            <HeroIntro />
           </div>
         </div>
 
@@ -170,10 +179,10 @@ export default function Home() {
                 ))}
               </div>
               <p
-                data-reveal="fade"
+                data-ink-words
                 className="max-w-[16em] border-l-2 border-ink pl-6 font-display text-[clamp(30px,3vw,46px)] leading-[1.1] tracking-display text-ink italic"
               >
-                {why.pull}
+                <Words text={why.pull} />
               </p>
             </div>
           </Section>
@@ -182,6 +191,7 @@ export default function Home() {
             id="features"
             eyebrow={features.eyebrow}
             title={features.title}
+            quiet
           >
             <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {features.items.map((f) => (
@@ -236,7 +246,7 @@ export default function Home() {
             eyebrow={howItWorks.eyebrow}
             title={howItWorks.title}
           >
-            <ol className="mt-14 grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            <ol className="ink-seq mt-14 grid gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
               {howItWorks.steps.map((s, i, all) => (
                 <li key={s.title} data-reveal="fade">
                   <div className="flex items-center gap-4">
@@ -274,12 +284,13 @@ export default function Home() {
             lead={genres.lead}
           >
             <ul
-              data-reveal="fade"
+              data-reveal="list"
               className="mt-14 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"
             >
               {genres.list.map((g) => (
                 <li
                   key={g.name}
+                  data-genre={g.slug}
                   className={`flex min-h-16 items-center gap-2 rounded-tag border border-rule bg-card px-2 py-2 text-small leading-snug sm:gap-3 sm:px-3 sm:text-body ${g.ink}`}
                 >
                   <Art
@@ -331,8 +342,17 @@ export default function Home() {
             </ol>
             <StagesRise />
           </Section>
+        </div>
 
-          <Section id="for" eyebrow={audience.eyebrow} title={audience.title}>
+        <CityScene />
+
+        <div className={container}>
+          <Section
+            id="for"
+            eyebrow={audience.eyebrow}
+            title={audience.title}
+            quiet
+          >
             <ul className="mt-14 grid gap-5 md:grid-cols-3">
               {audience.groups.map((g, i) => (
                 <li key={g.title} data-reveal="fade" className="card p-6">
@@ -349,7 +369,13 @@ export default function Home() {
             </ul>
           </Section>
 
-          <Section id="faq" eyebrow={faq.eyebrow} title={faq.title} center>
+          <Section
+            id="faq"
+            eyebrow={faq.eyebrow}
+            title={faq.title}
+            center
+            quiet
+          >
             <div
               data-reveal="fade"
               className="mx-auto mt-12 max-w-[52rem] border-t border-rule"
@@ -421,11 +447,11 @@ const stageSizes = [
   [360, 345],
 ] as const;
 
-/** One span per word, so the hero intro can ink the headline in word by word. */
+/** One span per word, so the hero intro (or ScrollStory, with scrub) can ink a line in word by word. */
 function Words({ text }: { text: string }) {
   return text.split(" ").map((w, i, all) => (
     <span key={i}>
-      <span data-intro="word" className="inline-block">
+      <span data-word="" className="inline-block">
         {w}
       </span>
       {i < all.length - 1 && " "}
@@ -437,14 +463,16 @@ function Words({ text }: { text: string }) {
 function Shot({
   id,
   eager = false,
-  intro = false,
   className = "",
+  ...rest
 }: {
   id: ScreenId;
   eager?: boolean;
-  /** Part of the hero intro (rises in after the headline). */
-  intro?: boolean;
   className?: string;
+  /** Hero parallax (ScrollStory). */
+  "data-drift"?: string;
+  /** Entrance after the launch splash (globals.css). */
+  "data-enter"?: string;
 }) {
   return (
     <Art
@@ -453,8 +481,8 @@ function Shot({
       height={1175}
       alt={screens[id].alt}
       loading={eager ? "eager" : undefined}
-      data-intro={intro ? "shot" : undefined}
       fetchPriority={eager ? "high" : undefined}
+      {...rest}
       className={`block h-auto w-full rounded-[1.75rem] border-[1.5px] border-ink bg-card ${className}`}
     />
   );
@@ -487,7 +515,7 @@ function PlusIcon() {
       height="24"
       aria-hidden="true"
       focusable="false"
-      className="shrink-0 text-ink-2 transition-transform duration-200 ease-ink group-open:rotate-45"
+      className="shrink-0 text-ink-2 transition-transform duration-(--dur-page) ease-ink group-open:rotate-45"
     >
       <path
         d="M12.2 3.6c-.3 5.5.2 11.3-.3 16.9M3.7 12.3c5.6-.4 11.1.3 16.7-.2"

@@ -9,6 +9,8 @@ type Props = {
   lead?: string;
   /** Centre the eyebrow, title and lead (children centre themselves). */
   center?: boolean;
+  /** A plain fade only: no rule draw, splat pop or ink bleed (D-23, for sections that don't explain the loop). */
+  quiet?: boolean;
   children?: ReactNode;
 };
 
@@ -19,13 +21,21 @@ export function Section({
   title,
   lead,
   center = false,
+  quiet = false,
   children,
 }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      data-quiet={quiet ? "" : undefined}
+    >
       <Rule />
       <div className="py-24 md:py-32">
-        <div data-reveal="bleed" className={center ? "text-center" : undefined}>
+        <div
+          data-reveal={quiet ? "fade" : "bleed"}
+          className={center ? "text-center" : undefined}
+        >
           <Eyebrow className={center ? "justify-center" : ""}>
             {eyebrow}
           </Eyebrow>

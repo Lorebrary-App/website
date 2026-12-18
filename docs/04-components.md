@@ -31,7 +31,7 @@ Small set. Server Components by default; `'use client'` only where marked. Tailw
 |---|---|
 | `load.ts` | `loadMotion()` (one lazy `import("motion")`) and `reducedMotion()` |
 | `InkHover` (client, layout) | Sets `--ink-x/--ink-y` on `[data-ink-hover]` from mouse enter/leave; CSS spreads `.ink-layer`. Renders nothing |
-| `HeroIntro` (client, Home hero) | Ink-drop intro over `[data-intro]` parts inside `[data-intro-root]`; only runs when the head script set `html[data-intro="pending"]`, always ends with `done` |
+| `Splash` (server markup, Home) | Launch splash (D-22): paper stage (drop, pool, crest, specks, pen-written wordmark from `wordmark.ts`), Skip button, flood SVG with a splat-hole mask. CSS plays it; the head script in `app/layout.tsx` runs its states. Hero parts marked `data-enter` enter after it |
 | `LibraryGrows` (client) | The whole `#grand-library` section; `scroll()` crossfades `.lib-level`s and sets `data-level` (1–10) |
 | `StagesRise` (client, Genres) | `scroll()` draws each `[data-stage]` bottom-up, sets `data-built` on its numeral |
 | `PageBook` (client) | "Inside the app" book: `pages` (caption, note, shot node), Previous/Next, arrows, swipe, live "Screen n of 5" |

@@ -48,7 +48,7 @@ Full detail: `docs/02-tech-stack.md`. Do not add dependencies outside that file 
 3. **Knowledge is written as K** after any increase: "+2% K". Talent effect text follows the long tooltip form: "Increases K from Horror reading by 2%."
 4. **No belittling words** about readers ("amateur", "casual reader", "lazy"). Lorebrary flatters the habit, never shames it.
 5. **No invented product facts.** Numbers, mechanics and features come only from `docs/00-product-brief.md`. If you need a fact that isn't there, add it to `docs/10-open-decisions.md` and use a clearly marked placeholder (`{{TODO: …}}`). Never ship a placeholder to production.
-6. **Only the app's art.** Use art and screenshots from the app (D-18, `docs/07-assets.md`). Never generate new art for the site.
+6. **The app's art, plus owner-made AI art as a proof of concept.** Use art and screenshots from the app (D-18, `docs/07-assets.md`). AI art is allowed only as a proof of concept (D-24): the owner makes it, agents never generate any; it lives in `public/art/poc/`, every file listed in docs/07 as "AI, proof of concept"; never for the crest or the wordmark; it replaces no app art without the owner's approval.
 7. **No third-party brand names** in site copy (no game titles, no "Kindle", no "Goodreads"). Say "video-game talent trees", "your e-reader".
 8. **The app's look, on paper.** Use only the app's tokens and shapes (buttons, cards, inputs, tags as in `docs/01`). No gradients, no glow, no drop shadows, no glassmorphism, no emoji.
 9. **Accessibility is not optional.** WCAG 2.2 AA. Every motion has a `prefers-reduced-motion` fallback.

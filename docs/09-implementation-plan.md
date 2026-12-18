@@ -67,6 +67,23 @@ Supersedes 0.5 Lighthouse CI and 1.4 art pipeline. (R1 also removed the function
 - [x] M4 Playable Inklings; page-turn "Inside the app" gallery.
 - [x] M5 e2e: showpieces with motion, CSP/console check, reduced-motion and no-JS fallbacks; docs.
 
+## Phase 10 — Intro splash and motion refinement (owner, 2026-12-17, D-22, D-23)
+- [x] S1 DESIGN.md + `.impeccable/design.json` at the repo root (current system, North Star "The Private Sketchbook").
+- [x] S2 Intro splash merged with the hero intro: CSS-only veil, once per session, skips on any input, blur-held headline (LCP), `crest-240`.
+- [x] S3 e2e: splash plays once, lifts by itself, key skips it, no splash on `#hash`, reduced motion, no JS; docs.
+- [x] S4 Critique of Home, Contact, Legal, 404 and a motion-system proposal (D-23) for owner approval.
+- [x] S5 Owner approved the motion plan, structure kept (stages stay in Genres): one duration vocabulary; hero repeat loads blur-only; hero drift and word-by-word pull line (`ScrollStory`); library builds up with a live caption and a shorter track; steps and genre tags ink in order; quiet sections; Horror tag outlined while its building rises; phone book layout; 44px talent targets.
+- [x] S6 Polish: balanced headings and no lone last words (`text-wrap`), Legal measure 30em, 44px nav targets, screenshot spec loads lazy art.
+- [x] S7 Launch splash rework (owner, 2026-12-18, D-22): full-screen app-style intro (drop, pool, crest, pen-written wordmark, ink flood, splat-hole reveal), site entrance choreography, Skip/Esc, scroll lock, calm reduced version, 6s failsafe; later loads show the site at once (HeroIntro removed); e2e fixture `splash` opt-in; recordings in `captures/splash-v2/`.
+
+## Phase 11 — AI art proof of concept (owner, 2026-12-18, D-24)
+- [x] A1 D-24 recorded; AGENTS.md rule 6, CLAUDE.md, PRODUCT.md and docs/07 updated (owner-made AI art, `public/art/poc/` only).
+- [x] A2 Owner's round-1 images processed with ImageMagick into `public/art/poc/` (ink masks tinted with grainy edges; line art levelled and multiplied into the paper).
+- [x] A3 Splash: crown splash at impact, three-stage soaking flood, blot-shaped mask hole (`-webkit-mask-composite: xor` confirmed in WebKit), preloads only when it plays.
+- [x] A4 Hero: the book-city with the World phone in front (Inklings phone leaves the hero, owner-approved); 600w/861w srcset; city rises out of the book after the splash.
+- [x] A5 City band at the end of Genres (`CityScene`): 1440px cap, art-height on phones, strong desktop parallax; e2e for drift, phones, reduced motion, no JS; recordings in `captures/ai-poc/`.
+- [ ] A6 Round 2 (after 05:30): `ink-bleed-4` (`.sp-bleed-4`), portrait city layers (`mobile` in `CityScene`, phone parallax amounts then), `ink-wash` (`--sp-ink-fill`).
+
 ## Phase 5 — Human gates (not agent work)
 - [ ] Brevo account: list, DOI template, verified sender, API key, 2FA on (RELEASE.md section 2)
 - [ ] Cloudflare: 2FA on; Web Analytics site token

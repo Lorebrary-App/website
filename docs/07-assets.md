@@ -1,8 +1,9 @@
 # 07 — Assets
 
-Only Lorebrary's own art, taken from the app (D-18, owner 2026-12-17: all app art and screenshots may be used; this
+Lorebrary's own art, taken from the app (D-18, owner 2026-12-17: all app art and screenshots may be used; this
 supersedes the no-AI-art rule of D-10). Source: app repo `Lorebrary/LorebraryMobile`,
-`shared/src/commonMain/composeResources/drawable/` (transparent WebP). Never generate new art for the site.
+`shared/src/commonMain/composeResources/drawable/` (transparent WebP). Plus owner-made AI art as a proof of concept
+(D-24), only in `public/art/poc/` and listed in "AI, proof of concept" below. Agents never generate art.
 
 ## Art in `public/art/` (resized copies, WebP)
 
@@ -14,9 +15,29 @@ supersedes the no-AI-art rule of D-10). Source: app repo `Lorebrary/LorebraryMob
 | `icons/books, knowledge, building, inklings, choice, time, title.webp` | `gl_stat_books`, `kico`, `bd_horror_3`, `ink_splat_0`, `seal_kindle_on`, `gl_stat_time`, `t30_biography_memoir_cameo_portrait` | Feature cards |
 
 | `library/level-1…10.webp` (960×639) | `gl_level_1…10.webp` (Grand Library, writing desk to great hall) | Library grows on scroll |
-| `ink/drop.webp`, `ink/splat.webp`, `ink/speck-1…5.webp` | `ib_drop`, `ink_splat_4`, `ink_speck_3/20/36/41/57` | Hero intro, eyebrow specks |
+| `crest-240.webp` (240×238, ~20 KB) | `lb_icon.webp`, resized from `crest-560` | Launch splash (D-22), lazy; the head script preloads it only when the splash plays |
+| `ink/drop.webp`, `ink/splat.webp`, `ink/speck-1…5.webp` | `ib_drop`, `ink_splat_4`, `ink_speck_3/20/36/41/57` | Launch splash (drop, pool, specks; drop and splat preloaded only when it plays), hero stain, eyebrow specks |
 
 Resize with ImageMagick: icons 128px, stages max 360px, quality 80–85. Keep each file under 60 KB (the crest master 100 KB; library levels up to 110 KB, ~520 KB for all ten, lazy-loaded).
+
+## AI, proof of concept (`public/art/poc/`, D-24)
+
+Owner-made AI art (Gemini), allowed as a proof of concept only. Sources in `../ai-art-poc/` (read-only, not in this
+repo); processed once with ImageMagick (`magick`), no new dependency. **To remove the whole set:** delete
+`public/art/poc/`, `components/ink/CityScene.tsx` and its line in `app/page.tsx`, restore the hero's two phones
+(`content/home.ts`), and put back the splash's vector flood and squash (D-22 history). Never the crest or the wordmark.
+
+| File | Source | Processing | Size | Used in |
+|---|---|---|---|---|
+| `ink-bleed-1.webp`, `ink-bleed-2.webp`, `ink-bleed-3.webp` | `ink-bleed/ink-bleed-1…3.png` (1024², black on white) | gray, 2.2px blur, grain noise, soft level ramp (stippled feathered edge like the app splat); shape as alpha, filled with ink #24201c | 1024², 7 / 15 / 47 KB | Launch splash flood (three stages) and the reveal hole (stage 2), as CSS masks; preloaded only when the splash plays |
+| `ink-crown.webp` | `ink-drop/ink-drop-4.png` (the crown splash) | as the masks (1.2px blur), trimmed, 320px wide | 320×138, 4 KB | Launch splash impact; preloaded only when it plays |
+| `world-from-a-book.webp`, `world-from-a-book-600.webp` | `hero/world-from-a-book.png` (1152×864) | white point 92% (removes the background pattern), cropped to the book (861×594), opaque; multiplied into the paper on the site | 861×594, 70 KB; 600×414, 36 KB (1× screens, srcset) | Hero art (eager, high priority), the app's World screen in front of it |
+| `city-back.webp`, `city-mid.webp`, `city-front.webp` | `city-layers/city-back|mid|front.png` (1344×756) | white point 96.5%, opaque, same canvas so they stay aligned; multiplied into the paper | 1344×756, 17 / 78 / 49 KB | City band at the end of Genres (`CityScene`, lazy, decorative), parallax from 768px |
+
+Not used: `ink-drop-1…3` (the app's own drop stays), `_rejected/`. Round 2 slots: `ink-bleed-4` → `.sp-bleed-4` in the
+splash CSS; `city-layers-mobile/*-m.png` → the `mobile` field of each layer in `CityScene` (served under 768px);
+`ink-wash.png` → `--sp-ink-fill`. Sharpness: the city layers show up to ~1140 CSS px, so on 2× screens they are
+enlarged ~1.7× and read slightly soft; a ~2300px source would be crisp.
 
 ## App screenshots in `public/screens/`
 

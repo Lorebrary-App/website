@@ -9,13 +9,17 @@ import { loadMotion, reducedMotion } from "./load";
 
 const LEVELS = 10;
 const captions = new Map(library.steps.map((s) => [s.level, s.caption]));
+/** The caption of the last captioned level at or below this one. */
+const latestCaption = (level: number) =>
+  library.steps.findLast((s) => s.level <= level)?.caption ?? "";
 
 /**
  * "Library grows on scroll" (docs/pages/home.md, D-21): a tall section with a pinned frame where the
  * app's ten Grand Library engravings ink in one after another as you scroll, earlier ones staying
  * faintly underneath. The pinned layout is pure CSS (app/globals.css, .lib) and only applies with
  * JS and motion allowed; otherwise three levels sit side by side with captions. Motion's scroll()
- * drives the levels and sets data-level (1–10) on the section.
+ * drives the levels, sets data-level (1–10) on the section and keeps the latest caption showing
+ * under the pinned drawing, drifting a few pixels against it (D-23).
  */
 export function LibraryGrows() {
   const ref = useRef<HTMLElement>(null);
@@ -27,6 +31,8 @@ export function LibraryGrows() {
       section.querySelectorAll<HTMLElement>(".lib-level"),
     );
     const bar = section.querySelector<HTMLElement>(".lib-progress > span");
+    const foot = section.querySelector<HTMLElement>(".lib-foot");
+    const now = section.querySelector<HTMLElement>(".lib-now");
     if (!track) return;
     let stop: (() => void) | undefined;
     let cancelled = false;
@@ -37,16 +43,25 @@ export function LibraryGrows() {
           (p: number) => {
             const at = p * (LEVELS - 1); // 0 … 9
             levels.forEach((el, i) => {
-              // The next level inks in as you approach it; the one before lingers a moment, like
-              // pencil under ink. Few layers at once, so the multiplied paper stays clean.
+              // The library builds up: the current level stays fully inked while the next one inks
+              // in over it, and the one before fades out under it like pencil under ink. At most
+              // three layers at once, so the multiplied paper stays clean.
+              const d = at - i;
               const o =
-                i <= at
-                  ? Math.max(0, 1 - (at - i) * 0.8)
-                  : Math.max(0, 1 - (i - at) * 1.6);
+                d >= 0
+                  ? d < 1
+                    ? 1
+                    : Math.max(0, 1 - (d - 1) * 0.7)
+                  : Math.max(0, 1 + d * 1.6);
               el.style.opacity = o.toFixed(3);
             });
             if (bar) bar.style.scale = `${p} 1`;
-            section.dataset.level = String(Math.round(at) + 1);
+            const level = Math.round(at) + 1;
+            section.dataset.level = String(level);
+            const caption = latestCaption(level);
+            if (now && now.textContent !== caption) now.textContent = caption;
+            if (foot)
+              foot.style.translate = `0 ${((0.5 - p) * 16).toFixed(1)}px`;
           },
           { target: track, offset: ["start start", "end end"] },
         );
@@ -104,8 +119,13 @@ export function LibraryGrows() {
               </figure>
             ))}
           </div>
-          <div className="lib-progress" aria-hidden="true">
-            <span />
+          <div className="lib-foot" aria-hidden="true">
+            <p className="lib-now mt-3 text-center font-caps text-eyebrow text-ink-3">
+              {captions.get(1)}
+            </p>
+            <div className="lib-progress">
+              <span />
+            </div>
           </div>
         </div>
       </div>

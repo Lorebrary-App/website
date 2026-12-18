@@ -89,7 +89,13 @@
 }
 
 @layer base {
+  /* App LbMotion durations (D-23): the only four the site uses, mirrored for Motion in
+     components/motion/tokens.ts. The launch splash is the one authored exception. */
   :root {
+    --dur-quick: 120ms;
+    --dur-page: 220ms;
+    --dur-settle: 600ms;
+    --dur-draw: 1600ms;
     --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.32 0 0 0 0 0.26 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
@@ -123,6 +129,16 @@
     color: var(--color-ink);
   }
 
+  /* No lone word on a heading's last line or a paragraph's (polish, D-23). */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
   h4,
   h5,
   h6 {
@@ -142,7 +158,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *,
+    /* The calm launch splash (D-22) is the one authored reduced-motion animation: fades only. */
+    *:not(.splash, .sp-stage),
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
@@ -159,37 +176,67 @@
  */
 @media (prefers-reduced-motion: no-preference) {
   [data-js] [data-reveal="fade"] {
-    transition: opacity 700ms var(--ease-ink);
+    transition: opacity var(--dur-settle) var(--ease-ink);
   }
   [data-js] [data-reveal="fade"]:not([data-revealed]) {
     opacity: 0;
   }
   /* Longhands, so delay utilities on specks are not reset by a shorthand. */
-  [data-js] [data-reveal="ink"] {
+  /* Steps that happen in order ink in in order (How it works), splat and text together. */
+  .ink-seq > :nth-child(2),
+  .ink-seq > :nth-child(2) [data-reveal] {
+    transition-delay: 150ms;
+  }
+  .ink-seq > :nth-child(3),
+  .ink-seq > :nth-child(3) [data-reveal] {
+    transition-delay: 300ms;
+  }
+  .ink-seq > :nth-child(4),
+  .ink-seq > :nth-child(4) [data-reveal] {
+    transition-delay: 450ms;
+  }
+  /* A list inks in as a list: row by row (four to a row on large screens), at most 300ms late. */
+  [data-js] [data-reveal="list"] > * {
+    transition: opacity var(--dur-settle) var(--ease-ink);
+  }
+  [data-js] [data-reveal="list"]:not([data-revealed]) > * {
+    opacity: 0;
+  }
+  [data-reveal="list"] > :nth-child(n + 5) {
+    transition-delay: 100ms;
+  }
+  [data-reveal="list"] > :nth-child(n + 9) {
+    transition-delay: 200ms;
+  }
+  [data-reveal="list"] > :nth-child(n + 13) {
+    transition-delay: 300ms;
+  }
+  /* Quiet sections ([data-quiet], Section.tsx) skip the splat pop and the rule draw. */
+  [data-js] [data-reveal="ink"]:not([data-quiet] *) {
     transition-property: opacity, scale;
-    transition-duration: 600ms;
+    transition-duration: var(--dur-settle);
     transition-timing-function: var(--ease-ink);
   }
-  [data-js] [data-reveal="ink"]:not([data-revealed]) {
+  [data-js] [data-reveal="ink"]:not([data-revealed], [data-quiet] *) {
     opacity: 0;
     scale: 0.4;
   }
   /* Ink bleed: headings soak into the paper, blurred to sharp. */
   [data-js] [data-reveal="bleed"] {
     transition-property: opacity, filter;
-    transition-duration: 700ms, 900ms;
+    transition-duration: var(--dur-settle);
     transition-timing-function: var(--ease-ink);
   }
   [data-js] [data-reveal="bleed"]:not([data-revealed]) {
     opacity: 0;
     filter: blur(4px);
   }
-  [data-js] [data-reveal="draw"] path {
+  [data-js] [data-reveal="draw"]:not([data-quiet] *) path {
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset 1200ms var(--ease-ink);
+    transition: stroke-dashoffset var(--dur-draw) var(--ease-ink);
   }
-  [data-js] [data-reveal="draw"]:not([data-revealed]) path {
+  [data-js] [data-reveal="draw"]:not([data-revealed], [data-quiet] *) path {
     stroke-dashoffset: 1;
   }
 }
@@ -219,17 +266,17 @@
   /* Longhands, so the per-node animation-delay classes are not reset by a shorthand. */
   .inklings .inkling-node {
     animation-name: ink-in;
-    animation-duration: 600ms;
+    animation-duration: var(--dur-settle);
     animation-timing-function: var(--ease-ink);
     animation-fill-mode: both;
   }
   details[open] > .faq-answer {
-    animation: ink-fade 200ms var(--ease-ink);
+    animation: ink-fade var(--dur-page) var(--ease-ink);
   }
   .inklings .inkling-line {
     stroke-dasharray: 1;
     animation-name: ink-draw;
-    animation-duration: 500ms;
+    animation-duration: var(--dur-settle);
     animation-timing-function: var(--ease-ink);
     animation-fill-mode: both;
   }
@@ -240,7 +287,7 @@
   /* A talent the reader just inked: swells past full size, then settles. */
   .inklings .inkling-node.inkling-pop {
     animation-name: ink-pop;
-    animation-duration: 520ms;
+    animation-duration: var(--dur-settle);
   }
 }
 @keyframes ink-pop {
@@ -259,7 +306,7 @@
   outline: none;
 }
 .inklings .inkling-hit path {
-  transition: color 160ms var(--ease-ink);
+  transition: color var(--dur-quick) var(--ease-ink);
 }
 .inklings .inkling-hit:is(:hover, :focus-visible) path {
   color: var(--color-ink);
@@ -276,9 +323,9 @@
   text-underline-offset: 3px;
   text-decoration-color: var(--color-rule-2);
   transition:
-    color 200ms var(--ease-ink),
-    text-decoration-color 200ms var(--ease-ink),
-    text-decoration-thickness 200ms var(--ease-ink);
+    color var(--dur-page) var(--ease-ink),
+    text-decoration-color var(--dur-page) var(--ease-ink),
+    text-decoration-thickness var(--dur-page) var(--ease-ink);
 
   &:hover {
     color: var(--color-ink);
@@ -311,7 +358,7 @@
   pointer-events: none;
   background-color: var(--ink-hover, var(--color-sepia));
   clip-path: circle(0 at var(--ink-x, 50%) var(--ink-y, 50%));
-  transition: clip-path 320ms var(--ease-ink);
+  transition: clip-path var(--dur-page) var(--ease-ink);
 }
 @media (hover: hover) {
   [data-ink-hover]:not(:disabled):hover > .ink-layer {
@@ -319,10 +366,748 @@
   }
 }
 
-/* Hero ink-drop intro (components/motion/HeroIntro.tsx). The head script sets
-   html[data-intro="pending"] before paint only when the intro will run; a 3s failsafe clears it. */
-[data-intro="pending"] [data-intro] {
-  opacity: 0;
+/*
+ * Launch splash (components/motion/Splash.tsx, D-22). Plays only while the head script has set
+ * html[data-splash] (the first Home load of a session). Pure CSS from first paint, one timeline:
+ *   0.05–0.75s a drop swells at the top, stretches and falls
+ *   0.75–1.18s it lands and bursts into a crown that sinks back; specks fly; a droplet hops
+ *   1.00–1.85s the ink pools        1.60–2.42s the pool draws in as the crest rises out of it
+ *   2.20–3.01s "Lorebrary" writes itself (outline, then ink)      3.01–3.33s hold
+ *   3.33–3.80s the mark tightens and ink soaks across the screen in three stages; 3.80–3.90s full ink
+ *   3.90–4.42s a blot-shaped hole opens and uncovers the site, which enters as it opens
+ * The crown and the flood and hole shapes are the owner's AI proof-of-concept art (D-24, art/poc).
+ * The head script follows this timeline by its events (sp-sheet start = "reveal", end = "done"),
+ * so the two never drift apart. Reduced motion: the mark on paper, cross-faded to the site in 0.8s.
+ * Failsafe: hidden at 6s whatever happens.
+ */
+html {
+  scrollbar-gutter: stable; /* unlocking the scroll after the splash shifts nothing */
+}
+html[data-splash="play"] {
+  overflow: hidden;
+}
+.splash {
+  display: none;
+}
+[data-splash] .splash {
+  --s: clamp(
+    140px,
+    26vmin,
+    220px
+  ); /* crest size; everything on the stage scales from it */
+  /* The one place the flood's fill is set. Round 2: url(/art/poc/ink-wash.webp) center / cover,
+     then the colour as a fallback. */
+  --sp-ink-fill: var(--color-ink);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: block;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  animation: sp-gone 1ms 6s forwards;
+}
+.sp-paper {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    var(--paper-grain) repeat,
+    var(--color-paper);
+}
+.sp-stage {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--s) * 0.18);
+}
+.sp-mark {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+}
+.sp-mark > *,
+.sp-pool > * {
+  position: absolute;
+}
+.sp-pool,
+.sp-crest {
+  inset: 0;
+}
+.sp-crest {
+  width: 100%;
+  height: 100%;
+}
+.sp-word {
+  position: relative;
+  width: calc(var(--s) * 1.45);
+}
+.sp-word path {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+.sp-skip {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.sp-nib,
+.sp-flood {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The scrollbar gutter (scrollbar-gutter: stable while scroll is locked) shows the root
+     background, which no fixed element covers: it follows the ink so the flood reaches the edge. */
+  html[data-splash="play"],
+  html[data-splash="reveal"] {
+    animation: sp-gutter 4.2s linear forwards;
+  }
+  /* Impact point: the middle of the crest's base, where every piece of ink starts. */
+  .sp-stamp,
+  .sp-ink,
+  .sp-speck,
+  .sp-hop {
+    top: 55%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .sp-drop {
+    bottom: 45%;
+    left: 50%;
+    width: calc(var(--s) * 0.15);
+    transform-origin: 50% 100%;
+    translate: -50% -36vh;
+    scale: 0;
+    animation: sp-drop 950ms ease-out 50ms forwards;
+  }
+  /* Impact: the drop bursts into a crown standing on the impact point, which sinks into the pool. */
+  .sp-crown {
+    bottom: 45%;
+    left: 50%;
+    width: calc(var(--s) * 0.62);
+    transform-origin: 50% 100%;
+    translate: -50% 0;
+    opacity: 0;
+    mask-image: linear-gradient(
+      to top,
+      transparent,
+      #000 22%
+    ); /* its base sinks into the pool */
+    animation: sp-crown 320ms linear 750ms forwards;
+  }
+  .sp-stamp {
+    width: 45%;
+    opacity: 0;
+    scale: 0.2;
+    animation: sp-stamp 180ms ease-out 760ms forwards;
+  }
+  .sp-speck {
+    opacity: 0;
+    animation: sp-fly 440ms linear forwards;
+  }
+  .sp-speck-1 {
+    --x: calc(var(--s) * -0.56);
+    --y: calc(var(--s) * -0.12);
+    --h: calc(var(--s) * 0.32);
+    width: 9%;
+    animation-delay: 770ms;
+  }
+  .sp-speck-2 {
+    --x: calc(var(--s) * 0.52);
+    --y: calc(var(--s) * -0.34);
+    --h: calc(var(--s) * 0.26);
+    width: 7%;
+    animation-delay: 785ms;
+  }
+  .sp-speck-3 {
+    --x: calc(var(--s) * 0.46);
+    --y: calc(var(--s) * 0.3);
+    --h: calc(var(--s) * 0.22);
+    width: 6%;
+    animation-delay: 800ms;
+  }
+  .sp-speck-4 {
+    --x: calc(var(--s) * -0.4);
+    --y: calc(var(--s) * 0.36);
+    --h: calc(var(--s) * 0.18);
+    width: 4%;
+    animation-delay: 815ms;
+  }
+  .sp-hop {
+    width: 5%;
+    opacity: 0;
+    animation: sp-hop 300ms linear 880ms forwards;
+  }
+  .sp-ink {
+    width: 95%;
+    opacity: 0;
+    scale: 0.15;
+    animation: sp-pool var(--dur-settle) var(--ease-ink) 1s forwards;
+  }
+  .sp-ink-2 {
+    top: 40%;
+    left: 34%;
+    width: 78%;
+    rotate: 140deg;
+    animation-delay: 1.12s;
+  }
+  .sp-ink-3 {
+    top: 64%;
+    left: 64%;
+    width: 70%;
+    rotate: 250deg;
+    animation-delay: 1.24s;
+  }
+  /* The pool draws back in under the crest and stays as a faint stain. */
+  .sp-pool {
+    transform-origin: 50% 55%;
+    animation: sp-recede 650ms ease-in-out 1.72s forwards;
+  }
+  /* The crest rises out of the ink from its base: a feathered mask moving up. */
+  .sp-crest {
+    opacity: 0;
+    mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    mask-size: 100% 250%;
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+    animation: sp-crest 800ms var(--ease-ink) 1.62s forwards;
+  }
+  /* Each letter's outline is drawn by the pen, then ink fills it, letter after letter. */
+  .sp-word path {
+    fill-opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      sp-pen 320ms cubic-bezier(0.45, 0, 0.2, 1) 2.2s forwards,
+      sp-fill var(--dur-page) var(--ease-ink) 2.35s forwards;
+  }
+  .sp-word path:nth-child(2) {
+    animation-delay: 2.255s, 2.405s;
+  }
+  .sp-word path:nth-child(3) {
+    animation-delay: 2.31s, 2.46s;
+  }
+  .sp-word path:nth-child(4) {
+    animation-delay: 2.365s, 2.515s;
+  }
+  .sp-word path:nth-child(5) {
+    animation-delay: 2.42s, 2.57s;
+  }
+  .sp-word path:nth-child(6) {
+    animation-delay: 2.475s, 2.625s;
+  }
+  .sp-word path:nth-child(7) {
+    animation-delay: 2.53s, 2.68s;
+  }
+  .sp-word path:nth-child(8) {
+    animation-delay: 2.585s, 2.735s;
+  }
+  .sp-word path:nth-child(9) {
+    animation-delay: 2.64s, 2.79s;
+  }
+  .sp-nib {
+    position: absolute;
+    top: 64%;
+    left: 1%;
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    opacity: 0;
+    animation: sp-nib 760ms linear 2.2s forwards;
+  }
+  .sp-skip {
+    opacity: 0;
+    animation: sp-in var(--dur-page) var(--ease-ink) 300ms forwards;
+  }
+  /* The reveal: anticipation, flood, then the hole. */
+  .sp-stage {
+    animation: sp-tight 140ms cubic-bezier(0.4, 0, 1, 1) 3.33s forwards;
+  }
+  .sp-paper {
+    animation: sp-gone 1ms 3.81s forwards;
+  }
+  .sp-flood {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .sp-bleed,
+  .sp-sheet {
+    position: absolute;
+    background: var(--sp-ink-fill);
+  }
+  /* A 100vmax square on the centre of the mark, masked by one stage of the blot and scaled up. Each
+     stage starts where the one before it ends (same footprint), so the blot keeps soaking outward. */
+  .sp-bleed {
+    top: 50%;
+    left: 50%;
+    width: 100vmax;
+    height: 100vmax;
+    translate: -50% -50%;
+    scale: 0;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+  .sp-bleed-1 {
+    mask-image: url(/art/poc/ink-bleed-1.webp);
+    animation:
+      sp-bleed-1 130ms cubic-bezier(0.3, 0, 0.7, 1) 3.42s forwards,
+      sp-gone 1ms 3.91s forwards;
+  }
+  .sp-bleed-2 {
+    mask-image: url(/art/poc/ink-bleed-2.webp);
+    animation:
+      sp-bleed-2 160ms cubic-bezier(0.3, 0, 0.7, 1) 3.5s forwards,
+      sp-gone 1ms 3.91s forwards;
+  }
+  /* Stage 3 grows until its white corner pockets have left the screen. Round 2's ink-bleed-4 slots
+     in as .sp-bleed-4 (mask url, a 3.70s start) and reaches full cover at a smaller scale. */
+  .sp-bleed-3 {
+    mask-image: url(/art/poc/ink-bleed-3.webp);
+    animation:
+      sp-bleed-3 200ms cubic-bezier(0.4, 0, 0.8, 0.6) 3.6s forwards,
+      sp-gone 1ms 3.91s forwards; /* holds the full ink until the sheet takes over */
+  }
+  /* The ink sheet with a hole the shape of stage 2 of the blot: its satellite drops open small
+     windows ahead of the main hole, like paper showing through ink. */
+  .sp-sheet {
+    inset: 0;
+    visibility: hidden;
+    mask-image: url(/art/poc/ink-bleed-2.webp), linear-gradient(#000 0 0);
+    mask-position:
+      center,
+      0 0;
+    mask-repeat: no-repeat;
+    mask-size:
+      0vmax 0vmax,
+      100% 100%;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation:
+      sp-sheet 520ms linear 3.9s forwards,
+      sp-hole 520ms cubic-bezier(0.45, 0, 0.25, 1) 3.9s forwards;
+  }
+
+  /* The site enters as the hole opens: one easing, no bounce. Header from above; the headline line
+     by line out of a fixed window; crest and screens settle; the rest fades up. */
+  [data-splash="reveal"] body > header,
+  [data-splash="reveal"] body > nav {
+    /* After the ink has cleared the top edge, so the slide is seen. */
+    animation: sp-enter-down var(--dur-page) var(--ease-ink) 250ms backwards;
+  }
+  [data-splash="reveal"] [data-enter] {
+    animation: sp-enter-up var(--dur-page) var(--ease-ink) backwards;
+  }
+  [data-splash="reveal"] :is([data-enter="crest"], [data-enter="shot"]) {
+    animation-name: sp-settle;
+    animation-duration: var(--dur-settle);
+  }
+  /* The phone only moves: a fade would show the book through it. */
+  [data-splash="reveal"] [data-enter="shot"] {
+    animation-name: sp-settle-move;
+  }
+  [data-splash="reveal"] [data-enter="line"] {
+    animation-name: sp-line;
+    animation-duration: var(--dur-settle);
+  }
+  [data-splash="reveal"] [data-enter="line"]:nth-child(2) {
+    animation-delay: 80ms;
+  }
+  [data-splash="reveal"] [data-enter="line"]:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  [data-splash="reveal"] [data-enter="shot"] {
+    animation-delay: 200ms;
+  }
+  /* The city rises out of the book, as the crest rose out of the ink in the splash. */
+  [data-splash="reveal"] [data-enter="art"] {
+    animation: sp-rise 800ms var(--ease-ink) 100ms backwards;
+  }
+  [data-splash="reveal"] [data-enter="lead"] {
+    animation-delay: 120ms;
+  }
+  [data-splash="reveal"] [data-enter="form"] {
+    animation-delay: 180ms;
+  }
+  [data-splash="reveal"] [data-enter="more"] {
+    animation-delay: 220ms;
+  }
+  /* On phones the hole opens over the lead and form, so they start with it. */
+  @media (max-width: 767.98px) {
+    [data-splash="reveal"] [data-enter="lead"] {
+      animation-delay: 0ms;
+    }
+    [data-splash="reveal"] [data-enter="form"] {
+      animation-delay: 40ms;
+    }
+  }
+}
+
+/* Reduced motion: no drop, no flood, no movement. The mark is on the paper, then the paper fades. */
+@media (prefers-reduced-motion: reduce) {
+  [data-splash] .splash {
+    animation:
+      sp-calm 800ms linear forwards,
+      sp-gone 1ms 6s forwards;
+  }
+  .sp-pool,
+  .sp-speck,
+  .sp-hop,
+  .sp-crown,
+  .sp-drop {
+    display: none;
+  }
+  .sp-stage {
+    opacity: 0;
+    animation: sp-in 250ms var(--ease-ink) forwards;
+  }
+}
+
+/* End states, after the timelines above so they win. */
+[data-splash="reveal"] .splash {
+  pointer-events: none;
+}
+[data-splash="skip"] .splash {
+  pointer-events: none;
+  animation: sp-out var(--dur-page) var(--ease-ink) forwards;
+}
+[data-splash="done"] .splash {
+  display: none;
+}
+
+@keyframes sp-drop {
+  0% {
+    translate: -50% -36vh;
+    scale: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  32% {
+    translate: -50% -36vh;
+    scale: 0.92 1;
+    animation-timing-function: ease-in-out;
+  }
+  /* Anticipation: it stretches under its own weight, then lets go and accelerates. */
+  37% {
+    translate: -50% -35.4vh;
+    scale: 0.82 1.16;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.55);
+  }
+  74% {
+    translate: -50% 0;
+    scale: 0.78 1.3;
+    opacity: 1;
+  }
+  /* Impact: the crown (sp-crown) takes over from here. */
+  77%,
+  100% {
+    translate: -50% 0;
+    scale: 1.3 0.5;
+    opacity: 0;
+  }
+}
+/* Paper until the flood reaches the edges (~3.72s), ink until the hole passes them (~4.12s). */
+@keyframes sp-gutter {
+  0%,
+  88% {
+    background-color: var(--color-paper);
+  }
+  88.5%,
+  98% {
+    background-color: var(--color-ink);
+  }
+  98.5%,
+  100% {
+    background-color: var(--color-paper);
+  }
+}
+@keyframes sp-crown {
+  0% {
+    opacity: 1;
+    scale: 0.3 0.25;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  28% {
+    scale: 1;
+  }
+  48% {
+    opacity: 1;
+    scale: 1.04 0.96;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  100% {
+    opacity: 0;
+    scale: 1.15 0.12;
+  }
+}
+/* Opaque from its first frame: the pool grows under the crown, never shows as a grey smudge. */
+@keyframes sp-stamp {
+  from {
+    opacity: 0.95;
+    scale: 0.2;
+  }
+  to {
+    opacity: 0.95;
+    scale: 1;
+  }
+}
+
+@keyframes sp-fly {
+  0% {
+    translate: -50% -50%;
+    scale: 0.3;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    translate: calc(-50% + var(--x) * 0.6)
+      calc(-50% + var(--y) * 0.45 - var(--h));
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  100% {
+    translate: calc(-50% + var(--x)) calc(-50% + var(--y));
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes sp-hop {
+  0% {
+    translate: -50% -50%;
+    scale: 0.5;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    translate: -50% calc(-50% - var(--s) * 0.24);
+    scale: 0.9;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    translate: -50% -50%;
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+@keyframes sp-pool {
+  0% {
+    opacity: 0;
+    scale: 0.15;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0.92;
+    scale: 1;
+  }
+}
+@keyframes sp-recede {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0.12;
+    scale: 0.62;
+  }
+}
+@keyframes sp-crest {
+  0% {
+    opacity: 0;
+    scale: 1.06;
+    mask-position: 0 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    mask-position: 0 100%;
+  }
+}
+@keyframes sp-pen {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sp-fill {
+  to {
+    fill-opacity: 1;
+  }
+}
+@keyframes sp-nib {
+  0% {
+    left: 1%;
+    opacity: 0;
+    translate: 0 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    translate: 0 -7px;
+  }
+  45% {
+    translate: 0 3px;
+  }
+  65% {
+    translate: 0 -6px;
+  }
+  85% {
+    translate: 0 2px;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 98%;
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+@keyframes sp-tight {
+  to {
+    scale: 0.96;
+  }
+}
+@keyframes sp-bleed-1 {
+  from {
+    scale: 0.3;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes sp-bleed-2 {
+  from {
+    scale: 0.55;
+  }
+  to {
+    scale: 1.4;
+  }
+}
+/* 2.3: stage 3's solid core then reaches past the corners of any viewport. */
+@keyframes sp-bleed-3 {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 2.3;
+  }
+}
+@keyframes sp-sheet {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+/* 400vmax: the blot's concave pockets pass the screen corners about 200ms before the end, so no ink
+   is left to vanish when the splash is removed. */
+@keyframes sp-hole {
+  to {
+    mask-size:
+      400vmax 400vmax,
+      100% 100%;
+  }
+}
+@keyframes sp-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sp-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes sp-gone {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes sp-calm {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* The same distance for the header and the phone nav row under it (both clear of the top at the
+   start), so the two arrive as one unit. */
+@keyframes sp-enter-down {
+  from {
+    translate: 0 -8rem;
+  }
+}
+@keyframes sp-enter-up {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes sp-settle {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.98;
+  }
+}
+@keyframes sp-settle-move {
+  from {
+    translate: 0 16px;
+    scale: 0.98;
+  }
+}
+@keyframes sp-rise {
+  from {
+    mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    mask-size: 100% 250%;
+    mask-repeat: no-repeat;
+    mask-position: 0 0;
+  }
+  to {
+    mask-image: linear-gradient(to top, #000 40%, transparent 60%);
+    mask-size: 100% 250%;
+    mask-repeat: no-repeat;
+    mask-position: 0 100%;
+  }
+}
+/* Rises out of a fixed window: the clip's bottom edge moves with the line so it stays put. */
+@keyframes sp-line {
+  from {
+    opacity: 0;
+    translate: 0 calc(100% + 0.35em);
+    clip-path: inset(-0.3em -0.5em calc(100% + 0.05em) -0.5em);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-0.3em -0.5em -0.3em -0.5em);
+  }
 }
 
 /*
@@ -351,13 +1136,13 @@
   }
 }
 .lib-level:not([data-step]),
-.lib-progress {
+.lib-foot {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-js] .lib:not([data-static]) {
     .lib-track {
-      height: 220vh;
+      height: 150vh;
     }
     .lib-frame {
       /* Sticky makes the frame an isolated group, so the engravings multiply into this paper. */
@@ -395,8 +1180,10 @@
     .lib-caption {
       display: none;
     }
-    .lib-progress {
+    .lib-foot {
       display: block;
+    }
+    .lib-progress {
       height: 2px;
       margin-top: 1.25rem;
       background-color: var(--color-rule);
@@ -413,7 +1200,7 @@
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   [data-js] .lib:not([data-static]) {
     .lib-track {
-      height: 320vh;
+      height: 200vh;
     }
     .lib-frame {
       top: 72px;
@@ -422,16 +1209,26 @@
   }
 }
 
+/* City band (components/ink/CityScene.tsx): each layer fades out at its sides and foot, so the
+   drawing ends on the paper rather than at a box edge. */
+.city-layer {
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(#000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
 /* Building rises by stage (components/motion/StagesRise.tsx): unbuilt until scroll draws them. */
 @media (prefers-reduced-motion: no-preference) {
   [data-js] [data-stages]:not([data-static]) {
     [data-stage] {
-      clip-path: inset(100% 0 0 0);
+      mask-image: linear-gradient(transparent, transparent);
     }
     /* Readable while unbuilt (ink-3 is 5.1:1); inks to sepia with a small pop once built. */
     [data-stage-num] {
       transition-property: color, scale;
-      transition-duration: 300ms;
+      transition-duration: var(--dur-page);
       transform-origin: left bottom;
     }
     [data-stage-num]:not([data-built]) {
@@ -439,6 +1236,14 @@
       scale: 0.85;
     }
   }
+}
+
+/* While the Horror building rises (StagesRise sets [data-rising]), its genre tag is outlined in its ink. */
+[data-genre="horror"] {
+  transition: border-color var(--dur-page) var(--ease-ink);
+}
+[data-rising] [data-genre="horror"] {
+  border-color: currentColor;
 }
 
 /*
@@ -501,15 +1306,15 @@
     transform-origin: left center;
     backface-visibility: hidden;
     transition:
-      transform 720ms var(--ease-pencil),
+      transform var(--dur-settle) var(--ease-pencil),
       opacity 0ms;
   }
   .book-page[data-turned] {
     transform: rotateY(-178deg);
     opacity: 0;
     transition:
-      transform 720ms var(--ease-pencil),
-      opacity 120ms linear 640ms;
+      transform var(--dur-settle) var(--ease-pencil),
+      opacity var(--dur-quick) linear calc(var(--dur-settle) - var(--dur-quick));
   }
   .book-page:nth-child(1) {
     z-index: 6;
@@ -538,7 +1343,7 @@
     border-radius: var(--radius-pill);
     background-color: var(--color-card);
     color: var(--color-ink);
-    transition: scale 120ms var(--ease-ink);
+    transition: scale var(--dur-quick) var(--ease-ink);
   }
   .book-turn:active {
     scale: 0.97;
@@ -547,6 +1352,22 @@
     border-style: dashed;
     border-color: var(--color-rule-2);
     color: var(--color-ink-3);
+  }
+}
+/* Phones: the screen first with its controls under it, sized so the whole book fits the screen
+   below the header; with no spine to turn over, pages cross-dissolve. */
+@media (max-width: 767.98px) {
+  [data-js] .book {
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+  [data-js] .book-pages {
+    order: -1;
+    width: min(16rem, 70vw, calc((100svh - 22rem) * 540 / 1175));
+  }
+  [data-js] .book-page[data-turned] {
+    transform: none;
+    transition: opacity var(--dur-page) var(--ease-ink);
   }
 }
 @media (min-width: 768px) {

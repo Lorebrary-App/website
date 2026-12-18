@@ -29,7 +29,7 @@ pnpm start          # /out + functions via wrangler pages dev, http://localhost:
 - Use TodoWrite for multi-step tasks so progress is visible.
 - After visual changes, take Playwright screenshots and look at them before saying "done".
 - Keep `docs/` in sync: if you make a decision the docs don't cover, add it to `docs/10-open-decisions.md` (status: proposed) — don't silently decide.
-- Art and screenshots come from the app only (D-18, `docs/07-assets.md`). Never generate art.
+- Art and screenshots come from the app (D-18, `docs/07-assets.md`), plus the owner's AI proof-of-concept art in `public/art/poc/` (D-24). Never generate art yourself; only process the owner's files, and list each one in docs/07.
 - Do not run `git push`, `wrangler deploy`, or anything that touches Cloudflare or DNS.
 
 ## Definition of done

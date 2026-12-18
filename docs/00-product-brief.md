@@ -49,7 +49,7 @@ Five stage names (every building): **Idea → Structure → Established → Inst
 
 - Any exact number from the economy (words per K, talent costs, bonus sizes, level counts). Exception: none for v1.
 - Talent counts per tree, number of Grand Library levels.
-- Android, iPad, web app, desktop — not promised.
+- iPad, web app, desktop — not promised. (Android is a launch platform: owner, 2026-12-17, D-18.)
 - Physical (paper) book tracking — post-MVP idea only.
 - Social features, friends, leaderboards — not planned.
 - "Free", prices, subscriptions.

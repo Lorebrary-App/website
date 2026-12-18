@@ -6,8 +6,13 @@ export const hero = {
   eyebrow: "A reading app for iPhone and Android · In development",
   lead: "Lorebrary turns your reading into a hand-drawn library-city. Every genre grows its own building, and every book you finish leaves its mark.",
   secondary: "See how it works",
-  // Two app screens, front one first.
-  shots: ["world", "inklings"] as const,
+  // The book that grows a city: the owner's AI proof-of-concept art (D-24, docs/07), with the app's
+  // World screen standing in front of it.
+  art: {
+    src: "/art/poc/world-from-a-book.webp",
+    alt: "An open book with a hand-drawn library-city rising from its pages",
+  },
+  shot: "world" as const,
 };
 
 /** App screenshots (public/screens/<id>.webp, 540×1175, iPhone simulator, 2026-12-17). */

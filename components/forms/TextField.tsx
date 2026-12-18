@@ -24,7 +24,7 @@ type AreaProps = Common & { as: "textarea" } & Omit<
 // App LbInput: card fill, radius 12; ink border on focus, warn when invalid. Border is ink-3, not
 // the app's rule-2 (2.2:1), so the field edge meets WCAG 1.4.11 (3:1) on paper.
 const control =
-  "block w-full min-h-12 rounded-btn border-[1.5px] border-ink-3 bg-card px-4 py-2.5 text-body text-ink transition-[border-color] duration-200 placeholder:text-ink-3 focus:border-ink aria-invalid:border-warn aria-invalid:focus:border-warn";
+  "block w-full min-h-12 rounded-btn border-[1.5px] border-ink-3 bg-card px-4 py-2.5 text-body text-ink transition-[border-color] duration-(--dur-page) placeholder:text-ink-3 focus:border-ink aria-invalid:border-warn aria-invalid:focus:border-warn";
 
 /** Label above, bordered card-coloured control, message below linked by aria-describedby (docs/04). */
 export function TextField(props: InputProps | AreaProps) {

@@ -138,6 +138,8 @@ export function InklingsPath({
                 },
               })}
             >
+              {/* Invisible hit area, about 1.5× the splat, so a faint talent is a 44px target on phones. */}
+              {canLearn && <circle cx="50" cy="50" r="75" fill="transparent" />}
               <path
                 d={splatPath}
                 className={

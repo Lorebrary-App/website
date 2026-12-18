@@ -15,7 +15,7 @@ export function NavLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className="inline-flex min-h-11 items-center link"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center link"
     >
       {children}
     </Link>

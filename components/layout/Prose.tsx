@@ -41,7 +41,7 @@ export function Prose({ blocks }: { blocks: Block[] }) {
             </h3>
           );
         return (
-          <p key={i} className="mt-4 max-w-[38em]">
+          <p key={i} className="mt-4 max-w-[30em]">
             {withEmailLinks(b.text)}
           </p>
         );
